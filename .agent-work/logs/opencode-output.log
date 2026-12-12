@@ -1406,3 +1406,16 @@ b7c8c4af4 chore: recover OpenCode workspace [skip ci]
 [✓] Commit extraction scripts/manifests/logs and push
 [✓] Post final issue comment
 [0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && git add -A && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: update OpenCode run log for issue 32 [skip ci]" && git push origin HEAD:main 2>&1 | tail -5 && git ls-remote origin refs/heads/main
+[main d6c38c14d] chore: update OpenCode run log for issue 32 [skip ci]
+ 1 file changed, 75 insertions(+)
+To https://github.com/promikailamin/hyperos_haptic_ports
+   616533783..d6c38c14d  HEAD -> main
+d6c38c14d4519df17925c00573b76d64ab5c9337	refs/heads/main
+[0m
+Extracted `/system` and `/system_ext` for `flame` build `OS3.0.304.0.WGUINXM` (Android 16).
+
+- Full trees published as release assets (too large for direct Git): https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/flame-os3.0.304.0.WGUINXM-system
+- Repo commit `d6c38c14d` on `main`: manifests, per-file SHA-256 lists, extraction/verification scripts, and logs under `.agent-work/`
+- OTA was payload-based (no `super.img`); `system`/`system_ext` were dumped directly from `payload.bin`
+- Verification passed and issue #32 was commented with full details.
