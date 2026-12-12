@@ -1,0 +1,10 @@
+Archive:  ota.zip
+signed by SignApk
+    testing: META-INF/com/android/metadata   OK
+    testing: META-INF/com/android/metadata.pb   OK
+    testing: apex_info.pb             OK
+    testing: care_map.pb              OK
+    testing: payload.bin              OK
+    testing: payload_properties.txt   OK
+    testing: META-INF/com/android/otacert   OK
+No errors detected in compressed data of ota.zip.
