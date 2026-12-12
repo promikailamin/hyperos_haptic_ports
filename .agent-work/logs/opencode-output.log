@@ -1331,3 +1331,78 @@ M .agent-work/logs/opencode-output.log
 --- sizes ---
 1.4M	.agent-work
 [0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && git add -A && git status --short | head -30 && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Add flame OS3.0.304.0.WGUINXM system/system_ext extraction (#32)" && git push origin HEAD:main 2>&1 | tail -20
+A  .agent-work/logs/download.log
+M  .agent-work/logs/opencode-output.log
+A  .agent-work/logs/ota-zip-test.log
+A  .agent-work/logs/payload-dump.log
+A  .agent-work/logs/payload-partitions.log
+A  .agent-work/logs/release-create.log
+A  .agent-work/logs/release-upload.log
+A  .agent-work/logs/system_ext-extract.log
+A  .agent-work/outputs/flame-os3.0.304.0.WGUINXM/MANIFEST.md
+A  .agent-work/outputs/flame-os3.0.304.0.WGUINXM/SHA256SUMS-binaries.txt
+A  .agent-work/outputs/flame-os3.0.304.0.WGUINXM/release-notes.md
+A  .agent-work/outputs/flame-os3.0.304.0.WGUINXM/system-SHA256SUMS.txt
+A  .agent-work/outputs/flame-os3.0.304.0.WGUINXM/system-filelist.txt
+A  .agent-work/outputs/flame-os3.0.304.0.WGUINXM/system_ext-SHA256SUMS.txt
+A  .agent-work/outputs/flame-os3.0.304.0.WGUINXM/system_ext-filelist.txt
+A  .agent-work/tests/verify-flame-system-extraction.sh
+A  .agent-work/tools/extract-ota-system.sh
+A  .agent-work/tools/fetch-flame-system.sh
+A  .gitignore
+[main 616533783] Add flame OS3.0.304.0.WGUINXM system/system_ext extraction (#32)
+ 19 files changed, 18014 insertions(+)
+ create mode 100644 .agent-work/logs/download.log
+ create mode 100644 .agent-work/logs/ota-zip-test.log
+ create mode 100644 .agent-work/logs/payload-dump.log
+ create mode 100644 .agent-work/logs/payload-partitions.log
+ create mode 100644 .agent-work/logs/release-create.log
+ create mode 100644 .agent-work/logs/release-upload.log
+ create mode 100644 .agent-work/logs/system_ext-extract.log
+ create mode 100644 .agent-work/outputs/flame-os3.0.304.0.WGUINXM/MANIFEST.md
+ create mode 100644 .agent-work/outputs/flame-os3.0.304.0.WGUINXM/SHA256SUMS-binaries.txt
+ create mode 100644 .agent-work/outputs/flame-os3.0.304.0.WGUINXM/release-notes.md
+ create mode 100644 .agent-work/outputs/flame-os3.0.304.0.WGUINXM/system-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/flame-os3.0.304.0.WGUINXM/system-filelist.txt
+ create mode 100644 .agent-work/outputs/flame-os3.0.304.0.WGUINXM/system_ext-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/flame-os3.0.304.0.WGUINXM/system_ext-filelist.txt
+ create mode 100755 .agent-work/tests/verify-flame-system-extraction.sh
+ create mode 100755 .agent-work/tools/extract-ota-system.sh
+ create mode 100755 .agent-work/tools/fetch-flame-system.sh
+ create mode 100644 .gitignore
+To https://github.com/promikailamin/hyperos_haptic_ports
+   b7c8c4af4..616533783  HEAD -> main
+[0m
+[0m$ [0mcd /tmp && rm -rf relcheck && mkdir relcheck && cd relcheck && export GH_TOKEN="$PAT_TOKEN" && gh release download "flame-os3.0.304.0.WGUINXM-system" --repo promikailamin/hyperos_haptic_ports --pattern 'SHA256SUMS-binaries.txt' --clobber && diff -u out/SHA256SUMS-binaries.txt /tmp/romwork/out/SHA256SUMS-binaries.txt && echo "release checksum file matches local" && cat SHA256SUMS-binaries.txt
+diff: out/SHA256SUMS-binaries.txt: No such file or directory
+[0m
+[0m$ [0mcd /tmp/relcheck && diff -u SHA256SUMS-binaries.txt /tmp/romwork/out/SHA256SUMS-binaries.txt && echo "release checksum file matches local" && cat SHA256SUMS-binaries.txt
+release checksum file matches local
+7fbe48b020db9f71ccd3dc227af9c97780270041d54d9a460e3b15437b791c8a  ota.zip
+22b72b258f1426f77f341539301476593dfba94825a8d0ae39b2388aca2913f5  images/system.img
+32b657fa59df8bf2446be1a7dd76ef84237b932812f4971a1121e9c208eaf28d  images/system_ext.img
+68cba862eaec52cf9919ddf73600b17d9a161950d43920abca5bafdc1ef53b55  out/system.tar.zst
+132ed237380e12134f2f0f03de2913c661f2601f4cd02b7b0ba454f3c8481460  out/system_ext.tar.zst
+[0m
+[0m← [0mWrite /tmp/issue32-comment.md
+Wrote file successfully.
+[0m
+[0m$ [0mexport GH_TOKEN="$PAT_TOKEN"; gh issue comment 32 --repo promikailamin/hyperos_haptic_ports --body-file /tmp/issue32-comment.md 2>&1 | tail -5
+https://github.com/promikailamin/hyperos_haptic_ports/issues/32#issuecomment-7654161582
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && git status --short && git log --oneline -3 && git ls-remote origin refs/heads/main
+M .agent-work/logs/opencode-output.log
+616533783 Add flame OS3.0.304.0.WGUINXM system/system_ext extraction (#32)
+b7c8c4af4 chore: recover OpenCode workspace [skip ci]
+4f384d6d7 Update opencode.yml
+616533783ab234f7e9e93a62e5b5b42a3c7d0a78	refs/heads/main
+[0m
+[0m# [0mTodos
+[✓] Download OTA and extract system/system_ext images
+[✓] Extract full system and system_ext filesystems
+[✓] Create compressed archives, checksums and manifests
+[✓] Upload archives to GitHub Release
+[✓] Commit extraction scripts/manifests/logs and push
+[✓] Post final issue comment
+[0m
