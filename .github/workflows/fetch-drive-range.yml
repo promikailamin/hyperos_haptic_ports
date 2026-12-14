@@ -1,0 +1,66 @@
+name: Fetch Drive Range
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First byte offset (inclusive)
+        required: true
+      end:
+        description: Last byte offset (inclusive)
+        required: true
+      label:
+        description: Artifact label
+        required: false
+        default: chunk
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download byte range
+        env:
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: |
+          set -euo pipefail
+          DRIVE_ID="1OOwHlaSLPjzzRNiIhqatfx96ORr5ugOY"
+          TOTAL=5544277400
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+          expected=$((END - START + 1))
+          echo "Fetching bytes $START-$END ($expected bytes)"
+          ok=0
+          for attempt in $(seq 1 200); do
+            uuid="$(openssl rand -hex 8)"
+            url="https://drive.usercontent.google.com/download?id=$DRIVE_ID&export=download&authuser=0&confirm=t&uuid=$uuid"
+            rm -f chunk.bin chunk.hdr
+            if curl -sS -L --max-time 300 -A "$UA" -r "$START-$END" "$url" -o chunk.bin -D chunk.hdr; then
+              if grep -qi "^content-range: bytes $START-$END/$TOTAL" chunk.hdr \
+                  && [ "$(stat -c %s chunk.bin)" -eq "$expected" ]; then
+                echo "Success on attempt $attempt"
+                ok=1
+                break
+              fi
+            fi
+            echo "Quota/partial response on attempt $attempt; retrying"
+            sleep $(( (attempt % 5) + 2 ))
+          done
+          [ "$ok" = 1 ] || { echo "Failed to fetch range" >&2; exit 1; }
+          sha256sum chunk.bin > chunk.sha256
+          cat chunk.sha256
+
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: drive-range-${{ inputs.label }}
+          path: |
+            chunk.bin
+            chunk.hdr
+            chunk.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
