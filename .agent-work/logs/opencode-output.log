@@ -3569,3 +3569,97 @@ SKIP: extracted trees not present in .
 RESULT: OK
 rc=0
 [0m
+[0m$ [0mgit add -A && git status --short && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Extract veux ColorOS17 system, system_ext, product and vendor (issue 34)" && git push origin HEAD:main
+A  .agent-work/logs/chunk-a-download.log
+A  .agent-work/logs/chunk-b-download.log
+A  .agent-work/logs/chunk-c-download.log
+A  .agent-work/logs/fetch-all-test.log
+M  .agent-work/logs/opencode-output.log
+A  .agent-work/logs/release-edit.log
+A  .agent-work/logs/release-upload-manifests.log
+A  .agent-work/logs/release-upload-product-vendor.log
+A  .agent-work/logs/veux-all-verify-committed.log
+A  .agent-work/logs/veux-all-verify.log
+A  .agent-work/logs/veux-full-download.log
+A  .agent-work/logs/veux-full-extraction.log
+M  .agent-work/outputs/veux-CP2A.260605.016/MANIFEST.md
+M  .agent-work/outputs/veux-CP2A.260605.016/SHA256SUMS-binaries.txt
+A  .agent-work/outputs/veux-CP2A.260605.016/product-SHA256SUMS.txt
+A  .agent-work/outputs/veux-CP2A.260605.016/product-filelist.txt
+M  .agent-work/outputs/veux-CP2A.260605.016/release-notes.md
+M  .agent-work/outputs/veux-CP2A.260605.016/source-SHA256SUMS.txt
+A  .agent-work/outputs/veux-CP2A.260605.016/vendor-SHA256SUMS.txt
+A  .agent-work/outputs/veux-CP2A.260605.016/vendor-filelist.txt
+A  .agent-work/tests/verify-veux-all-partitions.sh
+M  .agent-work/tools/extract-veux-coloros17-partitions.sh
+A  .agent-work/tools/fetch-veux-all-partitions.sh
+[main 8eca71431] Extract veux ColorOS17 system, system_ext, product and vendor (issue 34)
+ 23 files changed, 17163 insertions(+), 47 deletions(-)
+ create mode 100644 .agent-work/logs/chunk-a-download.log
+ create mode 100644 .agent-work/logs/chunk-b-download.log
+ create mode 100644 .agent-work/logs/chunk-c-download.log
+ create mode 100644 .agent-work/logs/fetch-all-test.log
+ create mode 100644 .agent-work/logs/release-edit.log
+ create mode 100644 .agent-work/logs/release-upload-manifests.log
+ create mode 100644 .agent-work/logs/release-upload-product-vendor.log
+ create mode 100644 .agent-work/logs/veux-all-verify-committed.log
+ create mode 100644 .agent-work/logs/veux-all-verify.log
+ create mode 100644 .agent-work/logs/veux-full-download.log
+ create mode 100644 .agent-work/logs/veux-full-extraction.log
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/product-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/product-filelist.txt
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/vendor-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/vendor-filelist.txt
+ create mode 100755 .agent-work/tests/verify-veux-all-partitions.sh
+ create mode 100755 .agent-work/tools/fetch-veux-all-partitions.sh
+To https://github.com/promikailamin/hyperos_haptic_ports
+   e611beb43..8eca71431  HEAD -> main
+[0m
+[0m$ [0mgh issue comment 34 --repo promikailamin/hyperos_haptic_ports --body "$(cat <<'EOF'
+Done — extracted `/system`, `/system_ext`, `/product` and `/vendor` from the Google Drive package.
+
+**Source**
+- ZIP: `ColorOS17-v198-veux-integration-v8-FINAL` (5,544,277,400 bytes, SHA-256 `67008d49…690fef0`)
+- `super.img`: 9,126,805,504 bytes, SHA-256 `718648bd…9c495d83`
+- Dumped images match the ZIP's own `tools/installer/release-manifest.json`.
+
+**Results**
+| Partition | Files | Symlinks | Archive |
+| --- | ---: | ---: | --- |
+| system | 2,637 | 279 | `system.tar.zst` (668 MiB) |
+| system_ext | 2,803 | 11 | `system_ext.tar.zst` (635 MiB) |
+| product | 230 | 0 | `product.tar.zst` (124 MiB) |
+| vendor | 2,008 | 291 | `vendor.tar.zst` (485 MiB) |
+
+`system`, `system_ext` and `product` are EROFS. `vendor` is ext4 and was extracted with `debugfs`. Raw partition images and per-file SHA-256/filelist manifests are also published.
+
+**Published assets** (trees are >4 GiB, so GitHub release assets were used instead of repo files):
+https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/veux-CP2A.260605.016-system
+
+**Added tooling**
+- `.agent-work/tools/extract-veux-coloros17-partitions.sh` — full download/unpack/dump/extract pipeline for all four partitions
+- `.agent-work/tools/download-veux-coloros17.sh` — resumable Google Drive downloader with quota retry
+- `.agent-work/tools/fetch-veux-all-partitions.sh` — download/extract published assets
+- `.agent-work/tests/verify-veux-all-partitions.sh` — manifest, archive and per-file verification
+- `.github/workflows/fetch-drive-range.yml` — helper for Drive quota workaround via parallel runners
+
+**Verification**
+- `verify-veux-all-partitions.sh` → `RESULT: OK` (65 PASS), including full per-file checks for all four trees
+- End-to-end fetch script re-downloaded and re-extracted every published asset successfully
+
+**Commits**
+- `e611beb43` — tooling
+- `8eca71431` — extraction results, manifests, docs and tests
+
+**Remaining limitations:** extraction ran unprivileged, so Android uid/gid and extended attributes (`security.capability`) are not preserved; permission bits and symlinks are. `/vendor` includes the normal ext4 `lost+found` directory.
+EOF
+)"
+https://github.com/promikailamin/hyperos_haptic_ports/issues/34#issuecomment-7700134840
+[0m
+[0m$ [0mgit status --short; git log --oneline -3; gh release view veux-CP2A.260605.016-system --repo promikailamin/hyperos_haptic_ports --json assets --jq '.assets | length'
+M .agent-work/logs/opencode-output.log
+8eca71431 Extract veux ColorOS17 system, system_ext, product and vendor (issue 34)
+e611beb43 Add Google Drive range fetcher and full veux partition extraction tooling
+a5c867f9e chore: update OpenCode run log for issue 33 [skip ci]
+22
+[0m
