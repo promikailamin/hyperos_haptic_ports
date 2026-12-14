@@ -1956,3 +1956,77 @@ system_ext.tar.zst	sha256:7954df32813d2f82640abacc9b6e01ea190de2b88cf8780a67e2ca
 veux_CP2A.260605.016_system.img	sha256:46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104	819011584
 veux_CP2A.260605.016_system_ext.img	sha256:50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051	810786816
 [0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && cat >> .agent-work/logs/veux-extraction.log <<'EOF'
+
+## Release
+tag=veux-CP2A.260605.016-system
+url=https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/veux-CP2A.260605.016-system
+assets_uploaded=13
+remote_digests=verified via GitHub API (all match local SHA-256)
+
+## End-to-end fetch test
+cmd=.agent-work/tools/fetch-veux-system.sh .agent-work/tmp/fetch-test
+result=OK (archives verified, 2637 system files + 2803 system_ext files matched)
+verify_cmd=.agent-work/tests/verify-veux-system-extraction.sh .agent-work/tmp/fetch-test
+verify_result=OK
+EOF
+git add -A && git commit -m "Fix veux verify script subshell and log release validation" && git push origin main 2>&1 | tail -4
+[main e1df4f1b2] Fix veux verify script subshell and log release validation
+ 3 files changed, 255 insertions(+), 2 deletions(-)
+To https://github.com/promikailamin/hyperos_haptic_ports
+   ca463619c..e1df4f1b2  main -> main
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && git status --short && git log --oneline -3
+M .agent-work/logs/opencode-output.log
+e1df4f1b2 Fix veux verify script subshell and log release validation
+ca463619c Extract veux ColorOS17 CP2A.260605.016 system/system_ext (issue 33)
+f37b7e4a5 chore: recover OpenCode workspace [skip ci]
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && gh issue comment 33 --repo promikailamin/hyperos_haptic_ports --body "$(cat <<'EOF'
+Done. I downloaded the Google Drive package, unpacked `images/super.img`, dumped the `system` and `system_ext` logical partitions, and extracted both EROFS filesystems.
+
+## Source
+- Drive id: `1OOwHlaSLPjzzRNiIhqatfx96ORr5ugOY` (5,544,277,400 bytes)
+- ZIP SHA-256: `67008d496a9cad2c79204a7cbc1d72783f621ac3f3d5e07e51fd14576690fef0`
+- `super.img` SHA-256: `718648bd378197ce363472094c1d233e3e55fd4c21911dd699d41c6d9c495d83`
+- Device/build: OnePlus Nord CE 2 5G (`veux`, `CPH2573`), ColorOS 17, `CP2A.260605.016` / `1793246579074`, Android 17 (SDK 37), security patch `2026-11-01`
+
+## Extraction
+- `super.img` is a raw liblp image (metadata 10.2, 26 partition entries, 13 extents). A dependency-free parser was added at `.agent-work/tools/extract-super-partitions.py`.
+- `system.img` = 819,011,584 bytes, SHA-256 `46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104` (matches the hash inside the package's own `release-manifest.json`)
+- `system_ext.img` = 810,786,816 bytes, SHA-256 `50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051`
+- Both are EROFS (LZ4_0PADDING + BIG_PCLUSTER), extracted with `fsck.erofs`.
+- `/system`: 2,637 files, 279 symlinks, 189 dirs (~1.3 GiB)
+- `/system_ext`: 2,803 files, 11 symlinks, 396 dirs (~1.5 GiB)
+- Note: `system.img` is a system-as-root image, so the real `/system` tree is its inner `system/` directory. That tree is what `system.tar.zst` contains; the wrapper extras (2 init files + mount symlinks) are in `system-root-extras.tar.zst`.
+
+## Published (too large for a normal commit)
+Release: https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/veux-CP2A.260605.016-system
+
+- `system.tar.zst` — `500e991bb97dee87c3882ccae9bd6eea9f20cd15dc9556c0eb20dbe944d92a8b`
+- `system_ext.tar.zst` — `7954df32813d2f82640abacc9b6e01ea190de2b88cf8780a67e2ca9d216e1c9d`
+- `system-root-extras.tar.zst` — `13d4824f31c4f48d03004347d0c06516d2fa388e77abe259c1e95454f7142b47`
+- `veux_CP2A.260605.016_system.img` — `46f2178...`
+- `veux_CP2A.260605.016_system_ext.img` — `50bd851...`
+- Plus `MANIFEST.md`, `release-notes.md`, file lists and per-file SHA-256 manifests.
+
+Remote asset digests reported by the GitHub API match the local SHA-256 values.
+
+## Repo changes
+- `ca463619c` — extraction scripts, tests and output manifests
+- `e1df4f1b2` — verify-script fix + validation log
+- New tools: `.agent-work/tools/extract-super-partitions.py`, `extract-veux-coloros17-system.sh`, `fetch-veux-system.sh`
+- New test: `.agent-work/tests/verify-veux-system-extraction.sh`
+- Metadata: `.agent-work/outputs/veux-CP2A.260605.016/` (MANIFEST, file lists, SHA-256 manifests)
+- Log: `.agent-work/logs/veux-extraction.log`
+
+## Verification
+- Both archives pass `zstd -t`, `tar -tf`, and every extracted file matches its committed SHA-256 manifest.
+- `fetch-veux-system.sh` was run end-to-end from the published release: all 2,637 `/system` and 2,803 `/system_ext` files verified.
+- `verify-veux-system-extraction.sh` → `RESULT: OK`.
+
+Limitation: extraction ran unprivileged, so Android uid/gid and file capabilities (e.g. `security.capability`) are not preserved; permission bits and symlinks are.
+EOF
+)" 2>&1 | tail -5
+https://github.com/promikailamin/hyperos_haptic_ports/issues/33#issuecomment-7699184057
+[0m
