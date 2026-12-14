@@ -3663,3 +3663,17 @@ e611beb43 Add Google Drive range fetcher and full veux partition extraction tool
 a5c867f9e chore: update OpenCode run log for issue 33 [skip ci]
 22
 [0m
+[0m$ [0mgit add -A && git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "chore: update OpenCode run log for issue 34 [skip ci]" && git push origin HEAD:main && git status --short
+[main 910b7bfaa] chore: update OpenCode run log for issue 34 [skip ci]
+ 1 file changed, 94 insertions(+)
+To https://github.com/promikailamin/hyperos_haptic_ports
+   8eca71431..910b7bfaa  HEAD -> main
+[0m
+Extracted and published all four partitions from the Drive package.
+
+- Trees: `/system` (2,637 files), `/system_ext` (2,803), `/product` (230), `/vendor` (2,008 ext4)
+- Release assets: https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/veux-CP2A.260605.016-system
+- Tooling: full extraction script, resumable Drive downloader, fetch script, verification test, Drive range workflow
+- Verification: `RESULT: OK`, 65 checks passed; end-to-end release fetch/extract also passed
+- Commits: `e611beb43`, `8eca71431`, `910b7bfaa`
+- Issue #34 commented with full details.
