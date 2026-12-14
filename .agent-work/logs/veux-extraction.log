@@ -56,3 +56,15 @@ root_extras files=2 symlinks=21 dirs=38
 ## Verification
 system.tar.zst: zstd -t OK, tar -tf OK, extracted tree sha256sum -c OK
 system_ext.tar.zst: zstd -t OK, tar -tf OK, extracted tree sha256sum -c OK
+
+## Release
+tag=veux-CP2A.260605.016-system
+url=https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/veux-CP2A.260605.016-system
+assets_uploaded=13
+remote_digests=verified via GitHub API (all match local SHA-256)
+
+## End-to-end fetch test
+cmd=.agent-work/tools/fetch-veux-system.sh .agent-work/tmp/fetch-test
+result=OK (archives verified, 2637 system files + 2803 system_ext files matched)
+verify_cmd=.agent-work/tests/verify-veux-system-extraction.sh .agent-work/tmp/fetch-test
+verify_result=OK

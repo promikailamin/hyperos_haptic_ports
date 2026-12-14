@@ -1715,3 +1715,244 @@ root_extras files=2 symlinks=21 dirs=38
 system.tar.zst: zstd -t OK, tar -tf OK, extracted tree sha256sum -c OK
 system_ext.tar.zst: zstd -t OK, tar -tf OK, extracted tree sha256sum -c OK
 [0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && git add -A && git status --short && git diff --cached --stat | tail -20
+M  .agent-work/logs/opencode-output.log
+A  .agent-work/logs/veux-extraction.log
+A  .agent-work/outputs/veux-CP2A.260605.016/MANIFEST.md
+A  .agent-work/outputs/veux-CP2A.260605.016/SHA256SUMS-binaries.txt
+A  .agent-work/outputs/veux-CP2A.260605.016/release-notes.md
+A  .agent-work/outputs/veux-CP2A.260605.016/source-SHA256SUMS.txt
+A  .agent-work/outputs/veux-CP2A.260605.016/system-SHA256SUMS.txt
+A  .agent-work/outputs/veux-CP2A.260605.016/system-filelist.txt
+A  .agent-work/outputs/veux-CP2A.260605.016/system-root-extras-filelist.txt
+A  .agent-work/outputs/veux-CP2A.260605.016/system_ext-SHA256SUMS.txt
+A  .agent-work/outputs/veux-CP2A.260605.016/system_ext-filelist.txt
+A  .agent-work/tests/verify-veux-system-extraction.sh
+A  .agent-work/tools/extract-super-partitions.py
+A  .agent-work/tools/extract-veux-coloros17-system.sh
+A  .agent-work/tools/fetch-veux-system.sh
+ .agent-work/logs/opencode-output.log               | 2990 ++++++++++--------
+ .agent-work/logs/veux-extraction.log               |   58 +
+ .../outputs/veux-CP2A.260605.016/MANIFEST.md       |  180 ++
+ .../veux-CP2A.260605.016/SHA256SUMS-binaries.txt   |    5 +
+ .../outputs/veux-CP2A.260605.016/release-notes.md  |   39 +
+ .../veux-CP2A.260605.016/source-SHA256SUMS.txt     |    6 +
+ .../veux-CP2A.260605.016/system-SHA256SUMS.txt     | 2637 ++++++++++++++++
+ .../veux-CP2A.260605.016/system-filelist.txt       | 3105 +++++++++++++++++++
+ .../system-root-extras-filelist.txt                |   61 +
+ .../veux-CP2A.260605.016/system_ext-SHA256SUMS.txt | 2803 +++++++++++++++++
+ .../veux-CP2A.260605.016/system_ext-filelist.txt   | 3210 ++++++++++++++++++++
+ .agent-work/tests/verify-veux-system-extraction.sh |   84 +
+ .agent-work/tools/extract-super-partitions.py      |  253 ++
+ .agent-work/tools/extract-veux-coloros17-system.sh |  137 +
+ .agent-work/tools/fetch-veux-system.sh             |   56 +
+ 15 files changed, 14277 insertions(+), 1347 deletions(-)
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && git commit -m "Extract veux ColorOS17 CP2A.260605.016 system/system_ext (issue 33)" && git push origin main 2>&1 | tail -5
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <runner@runnervm5g69j.151sgvityohutmznxel33qikag.xx.internal.cloudapp.net>) not allowed
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git commit -m "Extract veux ColorOS17 CP2A.260605.016 system/system_ext (issue 33)" && git push origin main 2>&1 | tail -8
+[main ca463619c] Extract veux ColorOS17 CP2A.260605.016 system/system_ext (issue 33)
+ 15 files changed, 14277 insertions(+), 1347 deletions(-)
+ create mode 100644 .agent-work/logs/veux-extraction.log
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/MANIFEST.md
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/SHA256SUMS-binaries.txt
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/release-notes.md
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/source-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/system-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/system-filelist.txt
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/system-root-extras-filelist.txt
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/system_ext-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/veux-CP2A.260605.016/system_ext-filelist.txt
+ create mode 100755 .agent-work/tests/verify-veux-system-extraction.sh
+ create mode 100755 .agent-work/tools/extract-super-partitions.py
+ create mode 100755 .agent-work/tools/extract-veux-coloros17-system.sh
+ create mode 100755 .agent-work/tools/fetch-veux-system.sh
+To https://github.com/promikailamin/hyperos_haptic_ports
+   f37b7e4a5..ca463619c  main -> main
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && gh release create "veux-CP2A.260605.016-system" --repo promikailamin/hyperos_haptic_ports --title "veux ColorOS 17 CP2A.260605.016 system + system_ext" --notes-file .agent-work/outputs/veux-CP2A.260605.016/release-notes.md 2>&1 | tail -5
+https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/veux-CP2A.260605.016-system
+[0m
+[0m$ [0mcd .agent-work/tmp/extracted/out && ln -f ../images/system.img veux_CP2A.260605.016_system.img && ln -f ../images/system_ext.img veux_CP2A.260605.016_system_ext.img && ln -f ../../../outputs/veux-CP2A.260605.016/{SHA256SUMS-binaries.txt,system-SHA256SUMS.txt,system_ext-SHA256SUMS.txt,system-filelist.txt,system_ext-filelist.txt,system-root-extras-filelist.txt,MANIFEST.md,release-notes.md} . 2>/dev/null; ls -lh
+total 2.8G
+-rw-r--r-- 2 runner runner 6.6K Dec 14 12:36 MANIFEST.md
+-rw-r--r-- 2 runner runner  459 Dec 14 12:36 SHA256SUMS-binaries.txt
+-rw-r--r-- 2 runner runner 2.0K Dec 14 12:36 release-notes.md
+-rw-r--r-- 1 runner runner  288 Dec 14 12:35 source-SHA256SUMS.txt
+-rw-r--r-- 2 runner runner 265K Dec 14 12:36 system-SHA256SUMS.txt
+-rw-r--r-- 2 runner runner 154K Dec 14 12:36 system-filelist.txt
+-rw-r--r-- 2 runner runner 2.0K Dec 14 12:36 system-root-extras-filelist.txt
+-rw-r--r-- 1 runner runner 1.6K Dec 14 12:34 system-root-extras.tar.zst
+-rw-r--r-- 1 runner runner 668M Dec 14 12:33 system.tar.zst
+-rw-r--r-- 2 runner runner 310K Dec 14 12:36 system_ext-SHA256SUMS.txt
+-rw-r--r-- 2 runner runner 190K Dec 14 12:36 system_ext-filelist.txt
+-rw-r--r-- 1 runner runner 635M Dec 14 12:34 system_ext.tar.zst
+-rw-r--r-- 2 runner runner 782M Dec 14 12:32 veux_CP2A.260605.016_system.img
+-rw-r--r-- 2 runner runner 774M Dec 14 12:32 veux_CP2A.260605.016_system_ext.img
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/extracted/out && gh release upload "veux-CP2A.260605.016-system" --repo promikailamin/hyperos_haptic_ports --clobber system.tar.zst system_ext.tar.zst system-root-extras.tar.zst veux_CP2A.260605.016_system.img veux_CP2A.260605.016_system_ext.img SHA256SUMS-binaries.txt system-SHA256SUMS.txt system_ext-SHA256SUMS.txt system-filelist.txt system_ext-filelist.txt system-root-extras-filelist.txt MANIFEST.md release-notes.md 2>&1 | tail -30
+(no output)
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && gh release view "veux-CP2A.260605.016-system" --repo promikailamin/hyperos_haptic_ports --json tagName,name,assets --jq '.tagName, .name, (.assets[] | "\(.name)\t\(.size)")'
+veux-CP2A.260605.016-system
+veux ColorOS 17 CP2A.260605.016 system + system_ext
+MANIFEST.md	6724
+release-notes.md	2046
+SHA256SUMS-binaries.txt	459
+system-filelist.txt	157496
+system-root-extras-filelist.txt	1973
+system-root-extras.tar.zst	1633
+system-SHA256SUMS.txt	270362
+system.tar.zst	700314270
+system_ext-filelist.txt	194559
+system_ext-SHA256SUMS.txt	317364
+system_ext.tar.zst	665165317
+veux_CP2A.260605.016_system.img	819011584
+veux_CP2A.260605.016_system_ext.img	810786816
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && .agent-work/tests/verify-veux-system-extraction.sh .agent-work/tmp/extracted/out; echo "exit=$?"
+== Committed manifests ==
+PASS: MANIFEST.md exists and is non-empty
+PASS: release-notes.md exists and is non-empty
+PASS: SHA256SUMS-binaries.txt exists and is non-empty
+PASS: source-SHA256SUMS.txt exists and is non-empty
+PASS: system-SHA256SUMS.txt exists and is non-empty
+PASS: system_ext-SHA256SUMS.txt exists and is non-empty
+PASS: system-filelist.txt exists and is non-empty
+PASS: system_ext-filelist.txt exists and is non-empty
+PASS: system-root-extras-filelist.txt exists and is non-empty
+PASS: MANIFEST records the build id
+PASS: MANIFEST records the device
+PASS: system manifest has 2637 files
+PASS: system_ext manifest has 2803 files
+== Release assets ==
+PASS: release asset system.tar.zst is present
+PASS: release asset system_ext.tar.zst is present
+PASS: release asset system-root-extras.tar.zst is present
+PASS: release asset veux_CP2A.260605.016_system.img is present
+PASS: release asset veux_CP2A.260605.016_system_ext.img is present
+PASS: release asset SHA256SUMS-binaries.txt is present
+PASS: release asset system-SHA256SUMS.txt is present
+PASS: release asset system_ext-SHA256SUMS.txt is present
+PASS: release asset system-filelist.txt is present
+PASS: release asset system_ext-filelist.txt is present
+== Local archives (.agent-work/tmp/extracted/out) ==
+PASS: system.tar.zst checksum
+PASS: system_ext.tar.zst checksum
+PASS: system-root-extras.tar.zst checksum
+PASS: system.tar.zst is a valid tar
+PASS: system_ext.tar.zst is a valid tar
+PASS: system.tar.zst zstd integrity
+PASS: system_ext.tar.zst zstd integrity
+RESULT: OK
+exit=0
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && rm -rf .agent-work/tmp/fetch-test && mkdir -p .agent-work/tmp/fetch-test && GH_TOKEN="$GH_TOKEN" .agent-work/tools/fetch-veux-system.sh .agent-work/tmp/fetch-test 2>&1 | tail -20
+./priv-app/VirtualCommService/oat/arm64/VirtualCommService.vdex: OK
+./priv-app/VpnDialogs/VpnDialogs.apk: OK
+./priv-app/VpnDialogs/oat/arm64/VpnDialogs.vdex: OK
+./priv-app/WfdService/WfdService.apk: OK
+./priv-app/WfdService/oat/arm64/WfdService.odex: OK
+./priv-app/WfdService/oat/arm64/WfdService.vdex: OK
+./priv-app/WirelessSettings/WirelessSettings.apk: OK
+./priv-app/WirelessSettings/oat/arm64/WirelessSettings.vdex: OK
+./priv-app/com.qualcomm.location/com.qualcomm.location.apk: OK
+./priv-app/com.qualcomm.location/oat/arm64/com.qualcomm.location.odex: OK
+./priv-app/com.qualcomm.location/oat/arm64/com.qualcomm.location.vdex: OK
+./priv-app/dcf/dcf.apk: OK
+./priv-app/ims/ims.apk: OK
+./priv-app/qcrilmsgtunnel/oat/arm64/qcrilmsgtunnel.odex: OK
+./priv-app/qcrilmsgtunnel/oat/arm64/qcrilmsgtunnel.vdex: OK
+./priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk: OK
+==> Done: .agent-work/tmp/fetch-test/system, .agent-work/tmp/fetch-test/system_ext, .agent-work/tmp/fetch-test/system-root-extras
+1.3G	system
+1.5G	system_ext
+156K	system-root-extras
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && .agent-work/tests/verify-veux-system-extraction.sh .agent-work/tmp/fetch-test 2>&1 | tail -20; echo "exit=${PIPESTATUS[0]}"
+PASS: release asset veux_CP2A.260605.016_system.img is present
+PASS: release asset veux_CP2A.260605.016_system_ext.img is present
+PASS: release asset SHA256SUMS-binaries.txt is present
+PASS: release asset system-SHA256SUMS.txt is present
+PASS: release asset system_ext-SHA256SUMS.txt is present
+PASS: release asset system-filelist.txt is present
+PASS: release asset system_ext-filelist.txt is present
+== Local archives (.agent-work/tmp/fetch-test) ==
+PASS: system.tar.zst checksum
+PASS: system_ext.tar.zst checksum
+PASS: system-root-extras.tar.zst checksum
+PASS: system.tar.zst is a valid tar
+PASS: system_ext.tar.zst is a valid tar
+PASS: system.tar.zst zstd integrity
+PASS: system_ext.tar.zst zstd integrity
+== Extracted trees ==
+PASS: every /system file matches
+.agent-work/tests/verify-veux-system-extraction.sh: line 26: cd: .agent-work/tmp/fetch-test/system_ext: No such file or directory
+FAIL: every /system_ext file matches
+RESULT: FAILED
+exit=1
+[0m
+[0m← [0mEdit .agent-work/tests/verify-veux-system-extraction.sh
+Index: /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tests/verify-veux-system-extraction.sh
+===================================================================
+--- /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tests/verify-veux-system-extraction.sh
++++ /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tests/verify-veux-system-extraction.sh
+@@ -70,11 +70,11 @@
+ fi
+ 
+ if [ -d "$DIR/system" ] && [ -d "$DIR/system_ext" ]; then
+     echo "== Extracted trees =="
+-    check "cd '$DIR/system' && sha256sum -c '$OUT/system-SHA256SUMS.txt' >/dev/null" \
++    check "(cd '$DIR/system' && sha256sum -c '$OUT/system-SHA256SUMS.txt' >/dev/null)" \
+         "every /system file matches"
+-    check "cd '$DIR/system_ext' && sha256sum -c '$OUT/system_ext-SHA256SUMS.txt' >/dev/null" \
++    check "(cd '$DIR/system_ext' && sha256sum -c '$OUT/system_ext-SHA256SUMS.txt' >/dev/null)" \
+         "every /system_ext file matches"
+ fi
+ 
+ if [ "$fail" -ne 0 ]; then
+
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && .agent-work/tests/verify-veux-system-extraction.sh .agent-work/tmp/fetch-test 2>&1 | tail -12; echo "exit=${PIPESTATUS[0]}"
+== Local archives (.agent-work/tmp/fetch-test) ==
+PASS: system.tar.zst checksum
+PASS: system_ext.tar.zst checksum
+PASS: system-root-extras.tar.zst checksum
+PASS: system.tar.zst is a valid tar
+PASS: system_ext.tar.zst is a valid tar
+PASS: system.tar.zst zstd integrity
+PASS: system_ext.tar.zst zstd integrity
+== Extracted trees ==
+PASS: every /system file matches
+PASS: every /system_ext file matches
+RESULT: OK
+exit=0
+[0m
+[0m$ [0mcd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports && gh api repos/promikailamin/hyperos_haptic_ports/releases/tags/veux-CP2A.260605.016-system --jq '.assets[] | "\(.name)\t\(.digest // "no-digest")\t\(.size)"' 2>&1 | head -20
+MANIFEST.md	sha256:005ca12cace3f39a48e16dca32a1886bc650bec761c983713a6cd2a36b4e4031	6724
+release-notes.md	sha256:9d1561d76defec702e114e2b0b49f269a4d59f4325cfdeec87ee50670594eaaf	2046
+SHA256SUMS-binaries.txt	sha256:d84e0ae05c412dbca55731cffcc07c72c699b4771ef4bc1982111a38bf475004	459
+system-filelist.txt	sha256:2a10b9cc173edc47c6aa8434b36f725d93bf98ebd75035538cece8e056168623	157496
+system-root-extras-filelist.txt	sha256:2009dfa224ac6664543de3021847cdf9ef0fe71299b054ab09b4dbf497cfba85	1973
+system-root-extras.tar.zst	sha256:13d4824f31c4f48d03004347d0c06516d2fa388e77abe259c1e95454f7142b47	1633
+system-SHA256SUMS.txt	sha256:c8f634978b7e14da3b6ed4565df90ac2bd7dd95be2ce2a3f8e94b3a29ac63f08	270362
+system.tar.zst	sha256:500e991bb97dee87c3882ccae9bd6eea9f20cd15dc9556c0eb20dbe944d92a8b	700314270
+system_ext-filelist.txt	sha256:d608247263733dba4e75a95bc88f611d7802b14139a9b6729df31171035bfe59	194559
+system_ext-SHA256SUMS.txt	sha256:7e21e67cdf3bbc551917867ec660dcb7ccf67351fdb630415b2291ca9a1a780e	317364
+system_ext.tar.zst	sha256:7954df32813d2f82640abacc9b6e01ea190de2b88cf8780a67e2ca9d216e1c9d	665165317
+veux_CP2A.260605.016_system.img	sha256:46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104	819011584
+veux_CP2A.260605.016_system_ext.img	sha256:50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051	810786816
+[0m

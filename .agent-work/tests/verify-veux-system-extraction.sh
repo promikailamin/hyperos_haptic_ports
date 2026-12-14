@@ -71,9 +71,9 @@ fi
 
 if [ -d "$DIR/system" ] && [ -d "$DIR/system_ext" ]; then
     echo "== Extracted trees =="
-    check "cd '$DIR/system' && sha256sum -c '$OUT/system-SHA256SUMS.txt' >/dev/null" \
+    check "(cd '$DIR/system' && sha256sum -c '$OUT/system-SHA256SUMS.txt' >/dev/null)" \
         "every /system file matches"
-    check "cd '$DIR/system_ext' && sha256sum -c '$OUT/system_ext-SHA256SUMS.txt' >/dev/null" \
+    check "(cd '$DIR/system_ext' && sha256sum -c '$OUT/system_ext-SHA256SUMS.txt' >/dev/null)" \
         "every /system_ext file matches"
 fi
 
