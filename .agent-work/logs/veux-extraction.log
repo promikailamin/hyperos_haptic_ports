@@ -1,0 +1,58 @@
+# veux ColorOS17 CP2A.260605.016 extraction log
+Mon Dec 14 12:37:07 UTC 2026
+
+## Source
+drive_id=1OOwHlaSLPjzzRNiIhqatfx96ORr5ugOY
+zip_bytes=5544277400
+zip_sha256=67008d496a9cad2c79204a7cbc1d72783f621ac3f3d5e07e51fd14576690fef0
+super_bytes=9126805504
+super_sha256=718648bd378197ce363472094c1d233e3e55fd4c21911dd699d41c6d9c495d83
+
+## super.img liblp metadata
+liblp metadata version 10.2: 26 partitions, 13 extents, 3 groups, 1 block device(s)
+system_a                    819011584 bytes  1 extent(s)
+system_b                            0 bytes  0 extent(s)
+system_ext_a                810786816 bytes  1 extent(s)
+system_ext_b                        0 bytes  0 extent(s)
+product_a                   147206144 bytes  1 extent(s)
+product_b                           0 bytes  0 extent(s)
+my_product_a               1278488576 bytes  1 extent(s)
+my_product_b                        0 bytes  0 extent(s)
+my_stock_a                 2143088640 bytes  1 extent(s)
+my_stock_b                          0 bytes  0 extent(s)
+my_region_a                  11968512 bytes  1 extent(s)
+my_region_b                         0 bytes  0 extent(s)
+my_manifest_a                  614400 bytes  1 extent(s)
+my_manifest_b                       0 bytes  0 extent(s)
+my_engineering_a               335872 bytes  1 extent(s)
+my_engineering_b                    0 bytes  0 extent(s)
+my_carrier_a                   335872 bytes  1 extent(s)
+my_carrier_b                        0 bytes  0 extent(s)
+my_bigball_a                   335872 bytes  1 extent(s)
+my_bigball_b                        0 bytes  0 extent(s)
+my_heytap_a                    335872 bytes  1 extent(s)
+my_heytap_b                         0 bytes  0 extent(s)
+vendor_a                   1163350016 bytes  1 extent(s)
+vendor_b                            0 bytes  0 extent(s)
+odm_a                        28520448 bytes  1 extent(s)
+odm_b                               0 bytes  0 extent(s)
+
+## Extracted partition images
+system.img 819011584 46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104
+system_ext.img 810786816 50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051
+
+## Extraction counts
+system files=2637 symlinks=279 dirs=189
+system_ext files=2803 symlinks=11 dirs=396
+root_extras files=2 symlinks=21 dirs=38
+
+## Archives
+46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104  veux_CP2A.260605.016_system.img
+50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051  veux_CP2A.260605.016_system_ext.img
+500e991bb97dee87c3882ccae9bd6eea9f20cd15dc9556c0eb20dbe944d92a8b  system.tar.zst
+7954df32813d2f82640abacc9b6e01ea190de2b88cf8780a67e2ca9d216e1c9d  system_ext.tar.zst
+13d4824f31c4f48d03004347d0c06516d2fa388e77abe259c1e95454f7142b47  system-root-extras.tar.zst
+
+## Verification
+system.tar.zst: zstd -t OK, tar -tf OK, extracted tree sha256sum -c OK
+system_ext.tar.zst: zstd -t OK, tar -tf OK, extracted tree sha256sum -c OK
