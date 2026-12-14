@@ -1,0 +1,2448 @@
+d 700 4096 ./lost+found -> 
+d 751 12288 ./bin -> 
+d 751 4096 ./bin/hw -> 
+d 755 20480 ./lib -> 
+d 755 36864 ./lib64 -> 
+d 755 4096 . -> 
+d 755 4096 ./app -> 
+d 755 4096 ./app/CACertService -> 
+d 755 4096 ./app/CneApp -> 
+d 755 4096 ./app/CneApp/lib -> 
+d 755 4096 ./app/CneApp/lib/arm64 -> 
+d 755 4096 ./app/IWlanService -> 
+d 755 4096 ./app/SoterService -> 
+d 755 4096 ./app/TimeService -> 
+d 755 4096 ./bt_firmware -> 
+d 755 4096 ./camera -> 
+d 755 4096 ./camera/fonts -> 
+d 755 4096 ./dsp -> 
+d 755 4096 ./etc -> 
+d 755 4096 ./etc/XiaomiCamera -> 
+d 755 4096 ./etc/acdbdata -> 
+d 755 4096 ./etc/acdbdata/QRD -> 
+d 755 4096 ./etc/acdbdata/QRD/global -> 
+d 755 4096 ./etc/acdbdata/QRD/global/aw882xx -> 
+d 755 4096 ./etc/acdbdata/QRD/global/fs19xx -> 
+d 755 4096 ./etc/acdbdata/QRD/holi-qrdsku1-snd-card -> 
+d 755 4096 ./etc/acdbdata/QRD/india -> 
+d 755 4096 ./etc/acdbdata/QRD/india/aw882xx -> 
+d 755 4096 ./etc/acdbdata/QRD/india/fs19xx -> 
+d 755 4096 ./etc/acdbdata/nn_ns_models -> 
+d 755 4096 ./etc/acdbdata/nn_vad_models -> 
+d 755 4096 ./etc/aconfig -> 
+d 755 4096 ./etc/aidl -> 
+d 755 4096 ./etc/aidl/hfp -> 
+d 755 4096 ./etc/aidl/le_audio -> 
+d 755 4096 ./etc/audio -> 
+d 755 4096 ./etc/audio/sku_holi -> 
+d 755 4096 ./etc/bpf -> 
+d 755 4096 ./etc/camera -> 
+d 755 4096 ./etc/camera/model -> 
+d 755 4096 ./etc/camera/model/cap_model -> 
+d 755 4096 ./etc/camera/model/depth_model -> 
+d 755 4096 ./etc/camera/model/pre_model -> 
+d 755 4096 ./etc/camera/model/rt_model -> 
+d 755 4096 ./etc/cne -> 
+d 755 4096 ./etc/cne/wqeclient -> 
+d 755 4096 ./etc/cne/wqeclient/ATT -> 
+d 755 4096 ./etc/cne/wqeclient/ROW -> 
+d 755 4096 ./etc/cne/wqeclient/VZW -> 
+d 755 4096 ./etc/data -> 
+d 755 4096 ./etc/default-permissions -> 
+d 755 4096 ./etc/device_features -> 
+d 755 4096 ./etc/display -> 
+d 755 4096 ./etc/displayconfig -> 
+d 755 4096 ./etc/dolby -> 
+d 755 4096 ./etc/init -> 
+d 755 4096 ./etc/init/hw -> 
+d 755 4096 ./etc/media_blair -> 
+d 755 4096 ./etc/permissions -> 
+d 755 4096 ./etc/qcril_database -> 
+d 755 4096 ./etc/qcril_database/upgrade -> 
+d 755 4096 ./etc/qcril_database/upgrade/config -> 
+d 755 4096 ./etc/qcril_database/upgrade/other -> 
+d 755 4096 ./etc/res -> 
+d 755 4096 ./etc/res/images -> 
+d 755 4096 ./etc/res/images/charger -> 
+d 755 4096 ./etc/res/values -> 
+d 755 4096 ./etc/res/values/charger -> 
+d 755 4096 ./etc/seccomp_policy -> 
+d 755 4096 ./etc/selinux -> 
+d 755 4096 ./etc/sensors -> 
+d 755 4096 ./etc/sensors/config -> 
+d 755 4096 ./etc/ssg -> 
+d 755 4096 ./etc/sysconfig -> 
+d 755 4096 ./etc/vintf -> 
+d 755 4096 ./etc/vintf/manifest -> 
+d 755 4096 ./etc/wifi -> 
+d 755 4096 ./firmware -> 
+d 755 4096 ./firmware/wlan -> 
+d 755 4096 ./firmware/wlan/qca_cld -> 
+d 755 4096 ./firmware_mnt -> 
+d 755 4096 ./gpu -> 
+d 755 4096 ./gpu/kbc -> 
+d 755 4096 ./lib/egl -> 
+d 755 4096 ./lib/hw -> 
+d 755 4096 ./lib/mediacas -> 
+d 755 4096 ./lib/mediadrm -> 
+d 755 4096 ./lib/rfsa -> 
+d 755 4096 ./lib/rfsa/adsp -> 
+d 755 4096 ./lib/soundfx -> 
+d 755 4096 ./lib64/camera -> 
+d 755 4096 ./lib64/camera/components -> 
+d 755 4096 ./lib64/egl -> 
+d 755 4096 ./lib64/hw -> 
+d 755 4096 ./lib64/mediacas -> 
+d 755 4096 ./lib64/mediadrm -> 
+d 755 4096 ./lib64/soundfx -> 
+d 755 4096 ./odm_dlkm -> 
+d 755 4096 ./odm_dlkm/etc -> 
+d 755 4096 ./overlay -> 
+d 755 4096 ./overlay/config -> 
+d 755 4096 ./rfs -> 
+d 755 4096 ./rfs/apq -> 
+d 755 4096 ./rfs/apq/gnss -> 
+d 755 4096 ./rfs/apq/gnss/readonly -> 
+d 755 4096 ./rfs/apq/gnss/readonly/vendor -> 
+d 755 4096 ./rfs/mdm -> 
+d 755 4096 ./rfs/mdm/adsp -> 
+d 755 4096 ./rfs/mdm/adsp/readonly -> 
+d 755 4096 ./rfs/mdm/adsp/readonly/vendor -> 
+d 755 4096 ./rfs/mdm/cdsp -> 
+d 755 4096 ./rfs/mdm/cdsp/readonly -> 
+d 755 4096 ./rfs/mdm/cdsp/readonly/vendor -> 
+d 755 4096 ./rfs/mdm/mpss -> 
+d 755 4096 ./rfs/mdm/mpss/readonly -> 
+d 755 4096 ./rfs/mdm/mpss/readonly/vendor -> 
+d 755 4096 ./rfs/mdm/ois -> 
+d 755 4096 ./rfs/mdm/ois/readonly -> 
+d 755 4096 ./rfs/mdm/ois/readonly/vendor -> 
+d 755 4096 ./rfs/mdm/slpi -> 
+d 755 4096 ./rfs/mdm/slpi/readonly -> 
+d 755 4096 ./rfs/mdm/slpi/readonly/vendor -> 
+d 755 4096 ./rfs/mdm/tn -> 
+d 755 4096 ./rfs/mdm/tn/readonly -> 
+d 755 4096 ./rfs/mdm/tn/readonly/vendor -> 
+d 755 4096 ./rfs/mdm/wpss -> 
+d 755 4096 ./rfs/mdm/wpss/readonly -> 
+d 755 4096 ./rfs/mdm/wpss/readonly/vendor -> 
+d 755 4096 ./rfs/msm -> 
+d 755 4096 ./rfs/msm/adsp -> 
+d 755 4096 ./rfs/msm/adsp/readonly -> 
+d 755 4096 ./rfs/msm/adsp/readonly/vendor -> 
+d 755 4096 ./rfs/msm/cdsp -> 
+d 755 4096 ./rfs/msm/cdsp/readonly -> 
+d 755 4096 ./rfs/msm/cdsp/readonly/vendor -> 
+d 755 4096 ./rfs/msm/mpss -> 
+d 755 4096 ./rfs/msm/mpss/readonly -> 
+d 755 4096 ./rfs/msm/mpss/readonly/vendor -> 
+d 755 4096 ./rfs/msm/ois -> 
+d 755 4096 ./rfs/msm/ois/readonly -> 
+d 755 4096 ./rfs/msm/ois/readonly/vendor -> 
+d 755 4096 ./rfs/msm/slpi -> 
+d 755 4096 ./rfs/msm/slpi/readonly -> 
+d 755 4096 ./rfs/msm/slpi/readonly/vendor -> 
+d 755 4096 ./rfs/msm/wpss -> 
+d 755 4096 ./rfs/msm/wpss/readonly -> 
+d 755 4096 ./rfs/msm/wpss/readonly/vendor -> 
+d 755 4096 ./vendor_dlkm -> 
+d 755 4096 ./vendor_dlkm/etc -> 
+f 444 0 ./etc/fs_config_dirs -> 
+f 444 1304 ./etc/fs_config_files -> 
+f 600 16063 ./build.prop -> 
+f 644 0 ./etc/selinux/selinux_denial_metadata -> 
+f 644 100268 ./lib/libcodec2_hidl@1.2.so -> 
+f 644 100336 ./lib64/camera/components/com.qti.node.dewarp.so -> 
+f 644 100752 ./lib64/libcamerapostproc.so -> 
+f 644 100780 ./lib/libmedia_helper.so -> 
+f 644 100976 ./lib64/libdrm.so -> 
+f 644 101004 ./etc/acdbdata/QRD/global/fs19xx/QRD_global_fs19xx_Bluetooth_cal.acdb -> 
+f 644 101005 ./etc/acdbdata/QRD/global/aw882xx/QRD_global_aw882xx_Bluetooth_cal.acdb -> 
+f 644 101005 ./etc/acdbdata/QRD/india/aw882xx/QRD_india_aw882xx_Bluetooth_cal.acdb -> 
+f 644 101632 ./lib/vendor.qti.hardware.display.mapperextensions@1.1.so -> 
+f 644 101776 ./lib64/android.hardware.audio.common@7.0.so -> 
+f 644 101960 ./lib64/libbluetooth_audio_session.so -> 
+f 644 102560 ./lib64/android.hardware.power-V7-ndk.so -> 
+f 644 102648 ./lib64/android.hardware.boot@1.1.so -> 
+f 644 102704 ./lib64/android.hardware.secure_element@1.2.so -> 
+f 644 102720 ./lib64/android.hardware.power@1.2.so -> 
+f 644 102752 ./lib64/vendor.xiaomi.hardware.mlipay@1.0.so -> 
+f 644 102784 ./lib64/android.hardware.power@1.1.so -> 
+f 644 102872 ./lib/camera.device@3.5-external-impl.so -> 
+f 644 1028784 ./lib64/lib-imsxml.so -> 
+f 644 102880 ./lib64/vendor.xiaomi.hardware.mlipay@1.1.so -> 
+f 644 102888 ./lib64/android.hardware.gatekeeper@1.0.so -> 
+f 644 102888 ./lib64/vendor.qti.hardware.btconfigstore@2.0.so -> 
+f 644 102904 ./lib64/android.system.keystore2-V1-ndk.so -> 
+f 644 102976 ./lib64/android.hardware.camera.provider@2.4-external.so -> 
+f 644 103168 ./lib/rfsa/adsp/bm2n14.bin -> 
+f 644 10392 ./lib/libcld80211.so -> 
+f 644 103996 ./lib/libacdbloader.so -> 
+f 644 10404 ./lib/libfmq.so -> 
+f 644 104408 ./lib/android.hardware.graphics.mapper@4.0.so -> 
+f 644 1045 ./etc/permissions/android.hardware.camera.full.xml -> 
+f 644 1052 ./etc/permissions/android.hardware.camera.flash-autofocus.xml -> 
+f 644 10532 ./etc/camera/vidhance_kernel2.bin -> 
+f 644 1054640 ./lib64/libc++_shared.so -> 
+f 644 1057016 ./lib64/soundfx/libaudiopreprocessing.so -> 
+f 644 10601024 ./lib/libllvm-glnext.so -> 
+f 644 106048 ./lib64/vendor.qti.hardware.bluetooth_sar@1.0.so -> 
+f 644 106256 ./lib64/libtinyxml2_1.so -> 
+f 644 1064468 ./lib/libprotobuf-cpp-lite-6.33.5.so -> 
+f 644 106464 ./lib/android.hardware.soundtrigger@2.3.so -> 
+f 644 106552 ./lib64/vendor.display.postproc@1.0.so -> 
+f 644 10656 ./lib64/camera/components/libdepthmapwrapper.so -> 
+f 644 10656 ./lib64/libcodec2.so -> 
+f 644 10656 ./lib64/libcrypto_shim.so -> 
+f 644 10656 ./lib64/libhidltransport.so -> 
+f 644 10656 ./lib64/libhwbinder.so -> 
+f 644 106624 ./lib64/android.hardware.biometrics.fingerprint-V4-ndk.so -> 
+f 644 10672 ./lib64/android.hidl.manager@1.0.so -> 
+f 644 10672 ./lib64/libavservices_minijail_vendor.so -> 
+f 644 10680 ./lib64/libcodec2_hidl_shim.so -> 
+f 644 10680 ./lib64/libcodec2_shim.so -> 
+f 644 10680 ./lib64/libpiex_shim.so -> 
+f 644 106840 ./lib64/vendor.qti.latency@2.1.so -> 
+f 644 10688 ./lib64/libcomprcapture.so -> 
+f 644 10688 ./lib64/libqti-perfd-client.so -> 
+f 644 10701360 ./lib64/libwa_rtdof.so -> 
+f 644 107016 ./lib64/android.hardware.graphics.mapper@2.0.so -> 
+f 644 107120 ./lib64/android.hardware.camera.device@3.3.so -> 
+f 644 107144 ./lib64/android.hardware.graphics.mapper@2.1.so -> 
+f 644 1072 ./etc/sensors/config/sns_pedometer.json -> 
+f 644 10720 ./lib64/android.hardware.graphics.common@1.0.so -> 
+f 644 10720 ./lib64/android.hidl.safe_union@1.0.so -> 
+f 644 10736 ./lib64/android.hardware.graphics.common@1.1.so -> 
+f 644 10736 ./lib64/android.hardware.health@1.0.so -> 
+f 644 10736 ./lib64/android.hidl.memory.block@1.0.so -> 
+f 644 1074 ./etc/init/android.hardware.drm@1.3-service.widevine.rc -> 
+f 644 10752 ./lib64/android.hardware.media@1.0.so -> 
+f 644 10752 ./lib64/libqti_vndfwk_detect.so -> 
+f 644 10760 ./lib64/android.hardware.audio.common@2.0.so -> 
+f 644 10760 ./lib64/android.hardware.camera.common@1.0.so -> 
+f 644 10763968 ./lib64/libwa_depth.so -> 
+f 644 10768 ./lib64/android.hardware.graphics.common@1.2.so -> 
+f 644 107756 ./lib/libexpat.so -> 
+f 644 10784 ./lib64/libqtivibratoreffectoffload.so -> 
+f 644 10816 ./lib64/libvibratorutils.so -> 
+f 644 1082824 ./lib/rfsa/adsp/bm2n13.bin -> 
+f 644 1082856 ./lib/rfsa/adsp/bm2n15.bin -> 
+f 644 10880 ./lib64/libqtivibratoreffect.so -> 
+f 644 109344 ./lib64/libdisplayqos.so -> 
+f 644 10966832 ./lib64/libwa_dof.so -> 
+f 644 1096904 ./lib64/libwqe.so -> 
+f 644 109808 ./lib64/libz.so -> 
+f 644 10992 ./lib64/libhardware.so -> 
+f 644 11000 ./lib64/android.hardware.sensors@2.0-ScopedWakelock.so -> 
+f 644 1100448 ./lib64/lib-imsrcsservice.so -> 
+f 644 11008 ./lib/libhdmiedid.so -> 
+f 644 110136 ./lib64/libdisplayconfig.qti.so -> 
+f 644 11021696 ./lib64/libopencv.so -> 
+f 644 110240 ./lib64/vendor.qti.hardware.alarm@1.0.so -> 
+f 644 1104 ./firmware/goodix_cfg_group.bin -> 
+f 644 110528 ./lib64/android.hardware.radio.modem-V5-ndk.so -> 
+f 644 110720 ./lib64/android.system.net.netd@1.1.so -> 
+f 644 11076 ./etc/vintf/manifest.xml -> 
+f 644 110934 ./overlay/SettingsOverlay2201116SR.apk -> 
+f 644 110992 ./lib64/android.hardware.soundtrigger@2.2.so -> 
+f 644 111048 ./lib64/vendor.qti.hardware.bluetooth_sar@1.1.so -> 
+f 644 1111623 ./gpu/kbc/unified_kbcs_32.bin -> 
+f 644 111496 ./lib64/vendor.qti.hardware.display.mapper@3.0.so -> 
+f 644 11172 ./lib/soundfx/libeffectproxy.so -> 
+f 644 1118328 ./lib64/libremosaiclib.so -> 
+f 644 111944 ./lib/vendor.qti.hardware.display.mapperextensions@1.2.so -> 
+f 644 1119960 ./lib/android.hardware.audio.effect@7.0.so -> 
+f 644 112 ./etc/aconfig/package.map -> 
+f 644 112254 ./etc/res/images/charger/battery_scale.png -> 
+f 644 11233768 ./lib64/libcamera_scene.so -> 
+f 644 11256 ./lib/soundfx/libvisualizer.so -> 
+f 644 112688 ./lib/camera.device@1.0-impl.so -> 
+f 644 1127599 ./gpu/kbc/unified_kbcs_64.bin -> 
+f 644 1128 ./etc/acdbdata/adsp_avs_config.acdb -> 
+f 644 1135 ./etc/sensors/config/sns_distance_bound.json -> 
+f 644 11352 ./lib64/android.hardware.biometrics.common.thread.so -> 
+f 644 1135640 ./lib64/android.hardware.gnss@1.0.so -> 
+f 644 1144 ./etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml -> 
+f 644 11464 ./lib/server_configurable_flags.so -> 
+f 644 114648 ./lib64/android.hardware.radio.ims.media-V4-ndk.so -> 
+f 644 114664 ./lib64/liblocation_api.so -> 
+f 644 115112 ./lib64/libOpenCL.so -> 
+f 644 11520 ./lib64/liboem_specific.so -> 
+f 644 115208 ./lib64/android.hardware.boot@1.0.so -> 
+f 644 115360 ./lib64/android.hardware.neuralnetworks@1.1.so -> 
+f 644 1154016 ./lib64/libc++.so -> 
+f 644 115444 ./lib/android.hardware.camera.provider@2.4.so -> 
+f 644 115680 ./lib64/vendor.qti.qspmhal@1.0.so -> 
+f 644 115896 ./lib64/vendor.qti.esepowermanager@1.1.so -> 
+f 644 1159096 ./lib64/egl/libq3dtools_esx.so -> 
+f 644 115928 ./lib64/libcamximageformatutils.so -> 
+f 644 1164136 ./lib/libcrypto.so -> 
+f 644 116840 ./lib/vendor.qti.hardware.display.mapperextensions@1.0.so -> 
+f 644 116848 ./lib/libaconfig_storage_read_api_cc.so -> 
+f 644 117024 ./lib64/android.hardware.security.keymint-V1-ndk.so -> 
+f 644 117488 ./lib64/libdsutils.so -> 
+f 644 1176 ./etc/sensors/config/sensor_devinfo.json -> 
+f 644 11772 ./lib/libavservices_minijail.so -> 
+f 644 1177940 ./lib/rfsa/adsp/libhexagon_nn_skel.so -> 
+f 644 117860 ./lib/camera.device@3.4-impl.so -> 
+f 644 1179808 ./lib64/libxml2.so -> 
+f 644 118 ./etc/public.libraries.txt -> 
+f 644 11802 ./etc/gps.conf -> 
+f 644 11803 ./etc/sensors/config/veux_qrd_sx933x.json -> 
+f 644 11814680 ./lib64/hw/camera.qcom.real.so -> 
+f 644 11818 ./etc/cne/profileMwqem.xml -> 
+f 644 11818 ./etc/cne/wqeclient/ROW/ROW_profile15.xml -> 
+f 644 11818 ./etc/cne/wqeclient/ROW/ROW_profile16.xml -> 
+f 644 11818 ./etc/cne/wqeclient/ROW/ROW_profile17.xml -> 
+f 644 11818 ./etc/cne/wqeclient/ROW/ROW_profile18.xml -> 
+f 644 11818 ./etc/cne/wqeclient/ROW/ROW_profile19.xml -> 
+f 644 11818 ./etc/cne/wqeclient/ROW/ROW_profile20.xml -> 
+f 644 11818 ./etc/cne/wqeclient/ROW/ROW_profile21.xml -> 
+f 644 11823 ./etc/cne/wqeclient/ATT/ATT_profile3.xml -> 
+f 644 11823 ./etc/cne/wqeclient/ATT/ATT_profile5.xml -> 
+f 644 11823 ./etc/cne/wqeclient/ATT/ATT_profile6.xml -> 
+f 644 11823 ./etc/cne/wqeclient/ROW/ROW_profile4.xml -> 
+f 644 11823 ./etc/cne/wqeclient/ROW/ROW_profile5.xml -> 
+f 644 11823 ./etc/cne/wqeclient/ROW/ROW_profile6.xml -> 
+f 644 11823 ./etc/cne/wqeclient/ROW/ROW_profile7.xml -> 
+f 644 11823 ./etc/cne/wqeclient/VZW/VZW_profile5.xml -> 
+f 644 11846 ./etc/cne/wqeclient/ROW/ROW_profile32.xml -> 
+f 644 11851 ./etc/cne/wqeclient/ROW/ROW_profile1.xml -> 
+f 644 11851 ./etc/cne/wqeclient/ROW/ROW_profile2.xml -> 
+f 644 11851 ./etc/cne/wqeclient/ROW/ROW_profile3.xml -> 
+f 644 11851 ./etc/cne/wqeclient/VZW/VZW_profile1.xml -> 
+f 644 11851 ./etc/cne/wqeclient/VZW/VZW_profile2.xml -> 
+f 644 11851 ./etc/cne/wqeclient/VZW/VZW_profile3.xml -> 
+f 644 11851 ./etc/cne/wqeclient/VZW/VZW_profile4.xml -> 
+f 644 11851 ./etc/cne/wqeclient/VZW/VZW_profile6.xml -> 
+f 644 11858 ./etc/init/hw/init.target.rc -> 
+f 644 11863 ./etc/cne/wqeclient/ATT/ATT_profile1.xml -> 
+f 644 11863 ./etc/cne/wqeclient/ATT/ATT_profile2.xml -> 
+f 644 11863 ./etc/cne/wqeclient/ATT/ATT_profile4.xml -> 
+f 644 118736 ./lib64/libsynergy_loc_api.so -> 
+f 644 118760 ./lib64/vendor.qti.esepowermanager@1.0.so -> 
+f 644 1188652 ./lib/libbluetooth_audio_session_aidl.so -> 
+f 644 119552 ./lib64/android.hardware.graphics.mapper@3.0.so -> 
+f 644 119688 ./lib64/vendor.qti.hardware.display.mapper@2.0.so -> 
+f 644 119776 ./lib64/vendor.qti.hardware.radio.qcriNvOpt@1.0.so -> 
+f 644 1198 ./etc/sensors/config/sns_basic_gestures.json -> 
+f 644 119800 ./lib/camera.device@3.5-impl.so -> 
+f 644 119920 ./etc/NOTICE.xml.gz -> 
+f 644 120000 ./firmware/aw8624_osc_rtp_24K_5s.bin -> 
+f 644 120000 ./firmware/osc_rtp_24K_5s.bin -> 
+f 644 120136 ./lib64/libssc.so -> 
+f 644 1204000 ./lib64/vendor.qti.gnss@2.1.so -> 
+f 644 120504 ./lib64/sensors.touch.detect.so -> 
+f 644 120792 ./lib/android.hardware.soundtrigger@2.0.so -> 
+f 644 1208 ./etc/displayconfig/display_id_4630947081618265473.xml -> 
+f 644 1209 ./etc/sensors/config/sns_geomag_rv.json -> 
+f 644 1212 ./etc/sensors/config/sns_bring_to_ear.json -> 
+f 644 121464 ./lib64/vendor.dolby.dvs@1.0.so -> 
+f 644 1220 ./etc/sensors/config/sns_device_orient.json -> 
+f 644 12204 ./lib/rfsa/adsp/misound_karaoke_res.bin -> 
+f 644 12204 ./lib/rfsa/adsp/misound_karaokemix_res.bin -> 
+f 644 122120 ./lib/rfsa/adsp/libadsp_jpege_skel.so -> 
+f 644 1222 ./etc/sensors/config/sns_ccd_v3_walk.json -> 
+f 644 1224 ./etc/permissions/android.hardware.telephony.gsm.xml -> 
+f 644 12255 ./etc/sensors/config/veux_qrd_lsm6dso_0.json -> 
+f 644 1226 ./etc/permissions/android.hardware.telephony.cdma.xml -> 
+f 644 122752 ./lib/android.hardware.audio.common@7.0-util.so -> 
+f 644 122908 ./lib/android.hardware.camera.device@3.4.so -> 
+f 644 123368 ./lib/android.hardware.health@2.1.so -> 
+f 644 123904 ./lib64/vendor.qti.hardware.data.connection@1.1.so -> 
+f 644 1240384 ./lib64/libchrome.so -> 
+f 644 12432 ./lib/android.hardware.audio.common@5.0.so -> 
+f 644 12432 ./lib/hw/gralloc.default.so -> 
+f 644 1245072 ./lib64/libflatbuffers-cpp.so -> 
+f 644 1247240 ./lib64/libHalSuperSensorServer.so -> 
+f 644 1247352 ./lib64/libvideofilter_only.so -> 
+f 644 125 ./etc/init/cnd.rc -> 
+f 644 125 ./etc/init/init.dolby.rc -> 
+f 644 125 ./etc/init/vendor.display.color@1.0-service.rc -> 
+f 644 1250 ./etc/camera/camxoverridesettings.txt -> 
+f 644 12506 ./etc/selinux/vendor_hwservice_contexts -> 
+f 644 12511 ./app/TimeService/TimeService.apk -> 
+f 644 125828 ./etc/selinux/vendor_file_contexts -> 
+f 644 125876 ./lib/libminijail.so -> 
+f 644 126272 ./lib64/libtinyxml2.so -> 
+f 644 1266 ./etc/sensors/config/sns_ccd_v3_1_walk.json -> 
+f 644 126732 ./lib/libjsoncpp.so -> 
+f 644 1273020 ./lib/rfsa/adsp/libfastcvadsp.so -> 
+f 644 12760 ./etc/camera/model/rt_model/preview_policy -> 
+f 644 127600 ./lib/libgps.utils.so -> 
+f 644 127712 ./lib64/android.hardware.sensors@1.0.so -> 
+f 644 128 ./etc/init/radio-compat.rc -> 
+f 644 128 ./firmware/ipa_fws.b03 -> 
+f 644 128048 ./lib64/libcamxswispiqmodule.so -> 
+f 644 1280656 ./lib64/libgpudataproducer.so -> 
+f 644 12828 ./lib/libacdb-fts.so -> 
+f 644 128448 ./lib/android.hardware.bluetooth.audio@2.1.so -> 
+f 644 12880 ./lib/libaudioroute.so -> 
+f 644 12884 ./lib/hw/android.hidl.memory@1.0-impl.so -> 
+f 644 12968 ./lib/hw/android.hardware.camera.provider@2.4-impl.so -> 
+f 644 130 ./etc/init/vendor.lineage.health-service.default.rc -> 
+f 644 130244 ./lib/android.hardware.health@2.0.so -> 
+f 644 131 ./etc/init/vendor.xiaomi.hardware.misys@4.0-service.rc -> 
+f 644 131104 ./lib/android.hardware.soundtrigger@2.1.so -> 
+f 644 131200 ./lib64/android.hardware.radio.messaging-V5-ndk.so -> 
+f 644 1312504 ./lib64/libmmcamera_faceproc.so -> 
+f 644 131696 ./lib64/libreference-ril.so -> 
+f 644 132 ./etc/aconfig/flag.map -> 
+f 644 132112 ./lib64/libkcl.so -> 
+f 644 132440 ./lib64/libcodec2_hidl@1.1.so -> 
+f 644 13248 ./lib/soundfx/libvolumelistener.so -> 
+f 644 133048 ./lib64/vendor.qti.hardware.radio.uim_remote_client@1.1.so -> 
+f 644 133460 ./etc/init/hw/init.qcom.usb.rc -> 
+f 644 1335 ./etc/init/android.hardware.power-service.lineage-libperfmgr.rc -> 
+f 644 1335028 ./lib64/camera/com.qti.tuned.veux_aac_imx355.bin -> 
+f 644 1335033 ./lib64/camera/com.qti.tuned.veux_qtech_imx355.bin -> 
+f 644 134065 ./lib64/c2.dolby.egl.so -> 
+f 644 134176 ./lib64/libmedia_helper.so -> 
+f 644 1343 ./etc/sensors/config/sns_smd.json -> 
+f 644 1346180 ./lib/soundfx/libv4a_re.so -> 
+f 644 135 ./etc/init/android.hardware.gatekeeper@1.0-service-qti.rc -> 
+f 644 1351680 ./lib/android.hardware.radio@1.0.so -> 
+f 644 13521 ./etc/media_codecs_blair.xml -> 
+f 644 135872 ./lib64/android.hardware.gnss.measurement_corrections@1.0.so -> 
+f 644 136 ./etc/init/memtrack_qti.rc -> 
+f 644 1361456 ./lib64/com.fingerprints.extension@1.0.so -> 
+f 644 13632 ./etc/init/hw/init.qcom.rc -> 
+f 644 1363817 ./lib64/libdpps.so -> 
+f 644 136480 ./lib64/vendor.qti.hardware.display.mapper@4.0.so -> 
+f 644 1365 ./etc/init/init.batterysecret.rc -> 
+f 644 136856 ./lib64/libcamxifestriping.so -> 
+f 644 13741 ./lib/soundfx/libdlbvol.so -> 
+f 644 137616 ./lib/libstagefright_aidl_bufferpool2.so -> 
+f 644 137992 ./lib64/libexif.so -> 
+f 644 138 ./etc/init/vendor.qti.hardware.qteeconnector@1.0-service.rc -> 
+f 644 1380136 ./lib64/libxml2_vendor.so -> 
+f 644 139 ./etc/init/vendor.lineage.livedisplay-service.sdm.rc -> 
+f 644 13925 ./etc/sec_config -> 
+f 644 139264 ./etc/qcril_database/qcrilNr.db -> 
+f 644 139752 ./lib64/camera.device@3.5-external-impl.so -> 
+f 644 139992 ./lib64/android.hardware.gnss.visibility_control@1.0.so -> 
+f 644 140 ./etc/init/nfc-service-nxp.rc -> 
+f 644 140040 ./lib/libstagefright_bufferpool@2.0.1.so -> 
+f 644 140072 ./lib64/vendor.xiaomi.hardware.mtdservice@1.0.so -> 
+f 644 140408 ./lib64/libutils.so -> 
+f 644 140496 ./lib/libbase.so -> 
+f 644 140520 ./lib64/vendor.qti.ims.factory@1.0.so -> 
+f 644 140680 ./lib64/libcodec2_hidl@1.2.so -> 
+f 644 1409640 ./lib64/vendor.qti.gnss@1.1.so -> 
+f 644 141 ./etc/sensors/config/sns_aont.json -> 
+f 644 141324 ./lib/android.hardware.camera.provider@2.4-legacy.so -> 
+f 644 141660 ./lib/android.hardware.media.c2@1.1.so -> 
+f 644 1416816 ./lib64/android.hardware.radio@1.1.so -> 
+f 644 1419168 ./lib64/libmmcamera_faceproc2.so -> 
+f 644 142032 ./lib/hw/audio.bluetooth.default.so -> 
+f 644 14228 ./etc/qcril_database/upgrade/other/5_version_update_ecc_table_qcrilnr.sql -> 
+f 644 14240 ./etc/audio/sku_holi/sound_trigger_mixer_paths.xml -> 
+f 644 142440 ./lib64/vendor.qti.hardware.radio.uim_remote_client@1.2.so -> 
+f 644 1427888 ./lib64/vendor.qti.gnss@1.0.so -> 
+f 644 1431296 ./lib64/libcne.so -> 
+f 644 144 ./etc/init/android.hardware.gnss@2.1-service-qti.rc -> 
+f 644 144 ./etc/init/vendor.silead.hardware.fingerprintext@1.0-service.rc -> 
+f 644 144072 ./lib/libbluetooth_audio_session_qti.so -> 
+f 644 14408 ./firmware/ipa_fws.b02 -> 
+f 644 144092 ./lib/soundfx/libspatialaudio.so -> 
+f 644 144312 ./lib64/libsdm-disp-vndapis.so -> 
+f 644 144344 ./lib64/android.media.audio.common.types-V5-ndk.so -> 
+f 644 144384 ./lib64/android.hardware.usb.gadget@1.0.so -> 
+f 644 14440 ./lib64/libshim_dolby.so -> 
+f 644 1444518 ./firmware/aw8624_rtp.bin -> 
+f 644 1444518 ./firmware/aw8624_rtp_lighthouse.bin -> 
+f 644 1444518 ./firmware/aw8624_rtp_silk.bin -> 
+f 644 14448 ./lib64/android.hardware.common.fmq-V1-ndk.so -> 
+f 644 14448 ./lib64/android.hardware.drm.common-V1-ndk.so -> 
+f 644 144552 ./lib64/vendor.display.config@2.0.so -> 
+f 644 144564 ./lib/libC2D2.so -> 
+f 644 1446 ./etc/qcril_database/upgrade/other/24_version_update_ecc_table.sql -> 
+f 644 14464 ./lib64/android.hardware.radio-V5-ndk.so -> 
+f 644 14488 ./lib64/libwifi-hal-ctrl.so -> 
+f 644 145048 ./lib64/vendor.qti.ims.factory@1.1.so -> 
+f 644 14512 ./etc/camera/morpho_lowlight_2.0_aac_ov16a1q_front_ii.xml -> 
+f 644 14512 ./etc/camera/morpho_lowlight_2.0_sunny_ov16a1q_front_i.xml -> 
+f 644 1452 ./etc/sensors/config/sns_fmv.json -> 
+f 644 145308 ./lib/android.hardware.cas@1.1.so -> 
+f 644 14536 ./lib64/libdisplaydebug.so -> 
+f 644 14557 ./etc/camera/morpho_lowlight_2.0_India_aac_ov16a1q_front_ii.xml -> 
+f 644 14557 ./etc/camera/morpho_lowlight_2.0_India_sunny_ov16a1q_front_i.xml -> 
+f 644 145808 ./lib64/soundfx/libhapticgenerator.so -> 
+f 644 1460424 ./lib64/android.hardware.radio@1.3.so -> 
+f 644 1460440 ./lib64/libprotobuf-cpp-lite-6.33.5.so -> 
+f 644 14632 ./lib64/android.hardware.wifi.common-V2-ndk.so -> 
+f 644 14664 ./lib64/libvndfwk_detect_jni.qti.so -> 
+f 644 14689048 ./lib64/libllvm-glnext.so -> 
+f 644 14728 ./lib64/soundfx/libqcomvoiceprocessing.so -> 
+f 644 14752 ./lib64/hw/local_time.default.so -> 
+f 644 148 ./firmware/a615_zap.b00 -> 
+f 644 148224 ./lib64/android.hardware.bluetooth@1.0.so -> 
+f 644 148280 ./lib64/android.hidl.memory@1.0.so -> 
+f 644 14832 ./lib64/hw/vibrator.default.so -> 
+f 644 148480 ./lib64/libqseed3.so -> 
+f 644 14856 ./lib64/hw/power.default.so -> 
+f 644 1486 ./firmware/fs1958.fsm -> 
+f 644 148672 ./lib64/vendor.qti.hardware.display.mapperextensions@1.1.so -> 
+f 644 14872 ./lib64/libhdmiedid.so -> 
+f 644 14875 ./etc/audio/sku_holi/audio_policy_volumes.xml -> 
+f 644 14880 ./lib64/android.hardware.audio.common-util.so -> 
+f 644 148824 ./lib64/vendor.qti.hardware.display.mapper@1.0.so -> 
+f 644 14888 ./lib64/librilutils.so -> 
+f 644 1491672 ./lib/libVkLayer_q3dtools.so -> 
+f 644 14931 ./etc/wifi/WCNSS_qcom_cfg.ini -> 
+f 644 149880 ./lib64/vendor.xiaomi.hardware.misys@3.0.so -> 
+f 644 1500296 ./lib64/libsnsapi.so -> 
+f 644 1501352 ./lib64/libsqlite.so -> 
+f 644 15024 ./lib64/vendor.qti.hardware.data.cne.internal.constants@1.0.so -> 
+f 644 15032 ./lib64/libqsocket.so -> 
+f 644 15056 ./lib64/libril-qc-ltedirectdisc.so -> 
+f 644 15088 ./lib64/android.hardware.audio.effect@7.0-util.so -> 
+f 644 151056 ./lib64/vendor.qti.latency@2.0.so -> 
+f 644 151608 ./lib64/libcodec2_soft_dolby.so -> 
+f 644 151768 ./lib64/camera.device@1.0-impl.so -> 
+f 644 15192 ./lib/android.hardware.audio.common-V5-ndk.so -> 
+f 644 151944 ./lib64/libjpege.so -> 
+f 644 15200 ./lib64/libsystem_health_mon.so -> 
+f 644 15216 ./lib64/hw/audio.primary.default.so -> 
+f 644 152256 ./lib64/android.hardware.radio.data-V5-ndk.so -> 
+f 644 152472 ./lib64/camera.device@3.4-impl.so -> 
+f 644 152520 ./lib64/android.hardware.soundtrigger@2.3.so -> 
+f 644 152600 ./lib64/android.hardware.secure_element@1.1.so -> 
+f 644 152804 ./lib/vendor.qti.hardware.bluetooth_audio@2.0.so -> 
+f 644 15300 ./lib/libtinycompress.so -> 
+f 644 153004 ./lib/android.hardware.media.c2@1.2.so -> 
+f 644 153004 ./lib/camera.device@3.6-external-impl.so -> 
+f 644 153320 ./lib/android.hardware.graphics.bufferqueue@2.0.so -> 
+f 644 153424 ./lib64/camera/components/com.qti.node.gpu.so -> 
+f 644 153552 ./lib64/soundfx/libreverbwrapper.so -> 
+f 644 15368 ./lib64/libsns_fastRPC_util.so -> 
+f 644 153736 ./lib64/vendor.qti.ims.callinfo@1.0.so -> 
+f 644 15376 ./lib64/libsns_registry_skel.so -> 
+f 644 1539 ./etc/ssg/tz_whitelist.json -> 
+f 644 15392 ./lib64/libcpion.so -> 
+f 644 154024 ./lib/libstagefright_foundation-v33.so -> 
+f 644 154164 ./lib/android.hardware.cas@1.2.so -> 
+f 644 154312 ./lib/camera.device@3.2-impl.so -> 
+f 644 1543180 ./etc/camera/model/depth_model/capture_cache -> 
+f 644 15432 ./lib64/libril-qc-radioconfig.so -> 
+f 644 15440 ./lib64/libsensorslog.so -> 
+f 644 1544472 ./lib64/libbluetooth_audio_session_aidl.so -> 
+f 644 15448 ./lib64/libfmq.so -> 
+f 644 15448 ./lib64/libqmi_common_so.so -> 
+f 644 1545 ./etc/seccomp_policy/vendor.qti.hardware.dsp.policy -> 
+f 644 1546896 ./lib64/android.hardware.radio@1.2.so -> 
+f 644 154696 ./lib64/vendor.qti.data.mwqem@1.0.so -> 
+f 644 1547 ./etc/XiaomiCamera/general_config.json -> 
+f 644 154712 ./lib64/vendor.qti.data.slm@1.0.so -> 
+f 644 154812 ./lib/android.hardware.media.bufferpool@2.0.so -> 
+f 644 154816 ./lib64/libcneapiclient.so -> 
+f 644 15512 ./lib/soundfx/libqcomvisualizer.so -> 
+f 644 15536 ./lib64/libtime_genoff.so -> 
+f 644 15544 ./lib/hw/camera.qcom.so -> 
+f 644 15564 ./lib/libqdMetaData.so -> 
+f 644 155648 ./lib64/vendor.lineage.livedisplay-V1-ndk.so -> 
+f 644 155710 ./etc/camera/dof_mecp.bin -> 
+f 644 15576 ./lib64/libadsp_default_listener.so -> 
+f 644 15576 ./lib64/libcdsp_default_listener.so -> 
+f 644 15576 ./lib64/libssc_default_listener.so -> 
+f 644 155944 ./lib64/android.hardware.audio.common@7.0-util.so -> 
+f 644 155991 ./overlay/SettingsOverlayVEUX.apk -> 
+f 644 156000 ./lib64/vendor.qti.hardware.soter@1.0.so -> 
+f 644 156464 ./lib64/camera.device@3.5-impl.so -> 
+f 644 15647 ./etc/task_profiles.json -> 
+f 644 15655680 ./lib64/libarcsoft_portrait_lighting.so -> 
+f 644 156635865 ./lib64/camera/components/com.qti.node.mialgocontrol.so -> 
+f 644 15664 ./lib64/camera/components/com.qti.hvx.binning.so -> 
+f 644 15680 ./lib64/libsns_device_mode_stub.so -> 
+f 644 156880 ./lib64/com.dsi.ant@1.0.so -> 
+f 644 157016 ./lib64/vendor.qti.hardware.display.mapperextensions@1.2.so -> 
+f 644 15712 ./lib64/libssd.so -> 
+f 644 157160 ./lib64/android.hardware.graphics.mapper@4.0.so -> 
+f 644 1573 ./etc/seccomp_policy/qspm.policy -> 
+f 644 157416 ./lib/vendor.qti.hardware.bluetooth_audio@2.1.so -> 
+f 644 157464 ./lib64/camera/components/com.qti.stats.afd.so -> 
+f 644 15752 ./lib64/com.qualcomm.mcx.distortionmapper.so -> 
+f 644 15760 ./lib64/libqrtr.so -> 
+f 644 15768 ./lib64/libbtnv.so -> 
+f 644 157760 ./lib64/vendor.qti.hardware.fm@1.0.so -> 
+f 644 158 ./etc/init/mutualex.rc -> 
+f 644 158136 ./lib64/vendor.qti.hardware.dsp@1.0.so -> 
+f 644 1583800 ./lib64/libqcodec2_v4l2codec.so -> 
+f 644 158472 ./lib64/libqmiservices.so -> 
+f 644 1585 ./etc/sensors/config/sns_tilt_to_wake.json -> 
+f 644 159076 ./lib/libstagefright_foundation.so -> 
+f 644 15929 ./etc/powerhint.json -> 
+f 644 1596 ./etc/sensors/config/sns_fmv_legacy.json -> 
+f 644 159720 ./lib64/libmctfengine_stub.so -> 
+f 644 15976 ./lib/libspeexresampler.so -> 
+f 644 160896 ./lib64/android.hardware.drm@1.3.so -> 
+f 644 161144 ./lib64/android.hardware.secure_element@1.0.so -> 
+f 644 161320 ./lib64/vendor.display.color@1.1.so -> 
+f 644 16147 ./etc/res/images/charger/percent_font.png -> 
+f 644 1615760 ./lib64/android.hardware.audio.effect@7.0.so -> 
+f 644 161888 ./lib64/vendor.qti.diaghal@1.0.so -> 
+f 644 162040 ./lib64/vendor.silead.hardware.fingerprintext@1.0.so -> 
+f 644 16208 ./lib/libdapparamstorage.so -> 
+f 644 162168 ./lib64/android.hardware.keymaster@4.1.so -> 
+f 644 162184 ./lib64/vendor.qti.ims.callcapability@1.0.so -> 
+f 644 163 ./etc/init/init-qcril-data.rc -> 
+f 644 163208 ./lib64/libqll10.so -> 
+f 644 163256 ./lib/rfsa/adsp/misound_res.bin -> 
+f 644 16340 ./etc/apns-conf.xml -> 
+f 644 163408 ./lib64/vendor.qti.hardware.qseecom@1.0.so -> 
+f 644 16368 ./lib/libhardware_legacy.so -> 
+f 644 16381 ./etc/aidl/le_audio/aidl_default_audio_set_scenarios.json -> 
+f 644 164 ./etc/sensors/config/sns_direct_channel.json -> 
+f 644 1640 ./etc/qcril_database/upgrade/other/25_version_update_ecc_table.sql -> 
+f 644 164225 ./etc/audio/sku_holi/mixer_paths_qrdsku1_FS1962.xml -> 
+f 644 164588 ./etc/audio/sku_holi/mixer_paths_qrdsku1_AW88261.xml -> 
+f 644 16464 ./lib64/libsns_low_lat_stream_stub.so -> 
+f 644 164680 ./lib/android.hardware.camera.device@3.2.so -> 
+f 644 1647456 ./lib64/libdepthcomputation.so -> 
+f 644 164920 ./lib64/com.qti.settings.kamorta.so -> 
+f 644 164920 ./lib64/com.qti.settings.kodiak.so -> 
+f 644 164920 ./lib64/com.qti.settings.mannar.so -> 
+f 644 164920 ./lib64/com.qti.settings.sdm865.so -> 
+f 644 164920 ./lib64/com.qti.settings.sm8350.so -> 
+f 644 165316 ./lib/egl/libq3dtools_adreno.so -> 
+f 644 1654748 ./etc/selinux/vendor_sepolicy.cil -> 
+f 644 165552 ./lib64/vendor.qti.hardware.display.mapperextensions@1.0.so -> 
+f 644 165728 ./lib64/libqdi.so -> 
+f 644 16600 ./lib/libkernelmanager.so -> 
+f 644 16614 ./overlay/FrameworkOverlayVEUX.apk -> 
+f 644 166708 ./etc/data/netmgr_config.xml -> 
+f 644 166848 ./lib64/vendor.qti.hardware.radio.am@1.0.so -> 
+f 644 1672728 ./lib64/android.hardware.radio@1.4.so -> 
+f 644 1675 ./etc/init/vendor.qti.audio-adsprpc-service.rc -> 
+f 644 16816 ./lib64/hw/vendor.xiaomi.hardware.misys@4.0-impl.so -> 
+f 644 1685 ./etc/display/DPU720.xml -> 
+f 644 168544 ./lib64/libexpat.so -> 
+f 644 168664 ./lib64/liblbs_core.so -> 
+f 644 1688633 ./lib64/camera/com.qti.tuned.default.bin -> 
+f 644 1689 ./etc/display/DPU7__.xml -> 
+f 644 169072 ./lib64/libstagefright_aidl_bufferpool2.so -> 
+f 644 16940 ./lib/libalsautils.so -> 
+f 644 169488 ./lib/libcapiv2svarnn.so -> 
+f 644 169680 ./lib64/android.hardware.camera.provider@2.4.so -> 
+f 644 169756 ./lib/android.hardware.bluetooth.audio@2.0.so -> 
+f 644 17 ./etc/linker.config.pb -> 
+f 644 170 ./etc/selinux/vendor_tee_service_contexts -> 
+f 644 1710648 ./lib64/soundfx/libv4a_re.so -> 
+f 644 1711 ./etc/snapdragon_color_libs_config.xml -> 
+f 644 1712 ./etc/thermal-arvr.conf -> 
+f 644 1712 ./etc/thermal-mgame.conf -> 
+f 644 1714185 ./etc/camera/model/rt_model/preview_model -> 
+f 644 171464 ./lib64/vendor.display.color@1.2.so -> 
+f 644 171480 ./lib64/liblzma.so -> 
+f 644 17154 ./etc/camera/morpho_lowlight_2.0_India_aac_s5khm2_main_ii_8x.xml -> 
+f 644 17154 ./etc/camera/morpho_lowlight_2.0_India_sunny_s5khm2_main_i_8x.xml -> 
+f 644 17192 ./lib64/librilqmimiscservices.so -> 
+f 644 17192 ./lib64/librilqmiservices.so -> 
+f 644 172 ./etc/init/vendor.dolbyvision.media.c2@1.0-service.rc -> 
+f 644 172 ./etc/selinux/vendor_keystore2_key_contexts -> 
+f 644 172072 ./lib64/lib-rtpsl.so -> 
+f 644 172544 ./lib/hw/android.hardware.audio@7.0-impl.so -> 
+f 644 172648 ./lib64/android.hardware.radio.sim-V5-ndk.so -> 
+f 644 1728384 ./lib/hw/vulkan.adreno.so -> 
+f 644 172992 ./lib64/android.hardware.drm-V2-ndk.so -> 
+f 644 173 ./etc/init/ipa_fws.rc -> 
+f 644 173 ./etc/init/vendor.qti.diag.rc -> 
+f 644 173476 ./lib/libbluetooth_audio_session_qti_2_1.so -> 
+f 644 173712 ./lib64/vendor.qti.hardware.display.mapper@1.1.so -> 
+f 644 173752 ./lib64/android.hardware.tetheroffload.control@1.1.so -> 
+f 644 173952 ./lib64/android.hardware.thermal@2.0.so -> 
+f 644 174720 ./lib64/vendor.qti.hardware.cacert@1.0.so -> 
+f 644 17568 ./lib/libgralloc.qti.so -> 
+f 644 176064 ./lib/android.hardware.graphics.bufferqueue@1.0.so -> 
+f 644 177016 ./lib64/libgps.utils.so -> 
+f 644 17720 ./lib/libadm.so -> 
+f 644 177536 ./lib64/android.hardware.soundtrigger@2.0.so -> 
+f 644 177784 ./lib64/android.hardware.radio.config@1.2.so -> 
+f 644 177784 ./lib64/android.hardware.sensors@2.0.so -> 
+f 644 177800 ./lib64/android.hardware.sensors@2.1.so -> 
+f 644 177932 ./lib/libaudcal.so -> 
+f 644 177968 ./lib64/android.hardware.camera.provider@2.4-legacy.so -> 
+f 644 178460 ./lib/libnl.so -> 
+f 644 1785 ./etc/init/vendor.qti.adsprpc-guestos-service.rc -> 
+f 644 178544 ./lib64/libaconfig_storage_read_api_cc.so -> 
+f 644 17960 ./lib/libhidlmemory.so -> 
+f 644 1796876 ./lib/liblistensoundmodel2.so -> 
+f 644 17980 ./lib/libqtigef.so -> 
+f 644 180 ./etc/init/vendor.dolby.media.dvs-service-vision.rc -> 
+f 644 180376 ./lib64/libwms.so -> 
+f 644 18060 ./lib/libgcs-osal.so -> 
+f 644 180744 ./lib64/vendor.display.color@1.3.so -> 
+f 644 1808 ./etc/display/DPU670.xml -> 
+f 644 1810 ./etc/init/ipacm.rc -> 
+f 644 181144 ./lib64/libnetmgr.so -> 
+f 644 181408 ./lib/rfsa/adsp/capi_v2_aptX_CLHDAD_Speech_Decoder.so -> 
+f 644 18160 ./lib64/soundfx/libdlbvol.so -> 
+f 644 18178344 ./lib64/libarcsoft_portrait_lighting_c.so -> 
+f 644 181840 ./lib64/android.hardware.camera.device@3.4.so -> 
+f 644 18268 ./lib/libaudio_log_utils.so -> 
+f 644 1826840 ./lib64/libcrypto.so -> 
+f 644 182968 ./lib64/libminijail.so -> 
+f 644 18420 ./lib/android.hardware.graphics.common-V7-ndk.so -> 
+f 644 1844272 ./lib64/libSuperSensorCPU.so -> 
+f 644 18443 ./etc/camera/morpho_lowlight_2.0_India_aac_s5khm2_main_ii_10x.xml -> 
+f 644 18443 ./etc/camera/morpho_lowlight_2.0_India_sunny_s5khm2_main_i_10x.xml -> 
+f 644 18444 ./lib/soundfx/libdownmix.so -> 
+f 644 18447 ./etc/camera/morpho_lowlight_2.0_aac_s5khm2_main_ii_8x.xml -> 
+f 644 18447 ./etc/camera/morpho_lowlight_2.0_sunny_s5khm2_main_i_8x.xml -> 
+f 644 1845 ./etc/vintf/manifest/vendor.xiaomi.hardware.misys@1.0.xml -> 
+f 644 1845 ./etc/vintf/manifest/vendor.xiaomi.hardware.misys@2.0.xml -> 
+f 644 1845 ./etc/vintf/manifest/vendor.xiaomi.hardware.misys@3.0.xml -> 
+f 644 1845 ./etc/vintf/manifest/vendor.xiaomi.hardware.misys@4.0.xml -> 
+f 644 18451 ./etc/camera/morpho_lowlight_2.0_aac_imx355_ultra_i.xml -> 
+f 644 18451 ./etc/camera/morpho_lowlight_2.0_qtech_imx355_ultra_ii.xml -> 
+f 644 1846 ./etc/seccomp_policy/qti-systemd.policy -> 
+f 644 18467 ./etc/camera/morpho_lowlight_2.0_India_aac_imx355_ultra_i.xml -> 
+f 644 18467 ./etc/camera/morpho_lowlight_2.0_India_qtech_imx355_ultra_ii.xml -> 
+f 644 184672 ./lib/soundfx/libhapticgenerator.so -> 
+f 644 184800 ./lib64/vendor.qti.hardware.radio.uim@1.1.so -> 
+f 644 185008 ./lib64/android.hardware.radio.voice-V5-ndk.so -> 
+f 644 185320 ./lib64/vendor.qti.hardware.vpp@1.2.so -> 
+f 644 18536 ./lib64/libion.so -> 
+f 644 1854 ./etc/vintf/manifest/manifest_vendor.xiaomi.hardware.mlipay.xml -> 
+f 644 185436 ./lib/vendor.dolby.hardware.dms@2.0.so -> 
+f 644 185960 ./lib64/com.qualcomm.qti.mcx.usecase.extension.so -> 
+f 644 186 ./etc/init/vendor.dolby.hardware.dms@2.0-service.rc -> 
+f 644 186064 ./lib64/android.hardware.bluetooth.audio@2.1.so -> 
+f 644 186112 ./lib/libqcodec2_utils.so -> 
+f 644 1864 ./etc/init/vendor.qti.cdsprpc-service.rc -> 
+f 644 186424 ./lib64/android.hardware.health@2.1.so -> 
+f 644 186520 ./lib64/libril-db.so -> 
+f 644 186536 ./lib/egl/libGLESv1_CM_adreno.so -> 
+f 644 186696 ./lib64/vendor.display.color@1.4.so -> 
+f 644 186800 ./lib64/android.hardware.tetheroffload.control@1.0.so -> 
+f 644 1868376 ./lib64/android.hardware.wifi.supplicant@1.0.so -> 
+f 644 187 ./etc/init/android.hardware.keymaster@4.1-service-qti.rc -> 
+f 644 1870 ./etc/display/DPU660.xml -> 
+f 644 1872 ./etc/thermal-phone.conf -> 
+f 644 1873605 ./lib64/camera/com.qti.sensormodule.veux_aac_s5khm2.bin -> 
+f 644 1873606 ./lib64/camera/com.qti.sensormodule.veux_sunny_s5khm2.bin -> 
+f 644 18744 ./lib64/libdrmutils.so -> 
+f 644 18752 ./lib64/android.hardware.keymaster-V4-ndk.so -> 
+f 644 18760 ./lib64/soundfx/libeffectproxy.so -> 
+f 644 18784 ./lib/libnbaio_mono.so -> 
+f 644 18856 ./lib64/android.hardware.common-V2-ndk.so -> 
+f 644 188632 ./lib/android.hardware.cas@1.0.so -> 
+f 644 1888 ./etc/thermal-video.conf -> 
+f 644 188812 ./lib/android.hardware.camera.device@3.6.so -> 
+f 644 189 ./etc/group -> 
+f 644 18944 ./lib64/android.hardware.biometrics.common.util.so -> 
+f 644 189448 ./lib64/vendor.qti.hardware.radio.lpa@1.1.so -> 
+f 644 1895 ./etc/vintf/compatibility_matrix.xml -> 
+f 644 189968 ./lib64/android.hardware.soundtrigger@2.1.so -> 
+f 644 190048 ./lib64/liboemcrypto.so -> 
+f 644 19032 ./lib/libaudioparsers.so -> 
+f 644 190488 ./lib64/com.qti.feature2.derivedoffline.so -> 
+f 644 190624 ./lib64/com.qti.feature2.qcfa.so -> 
+f 644 19064 ./lib64/vendor.qti.hardware.vibratorSel.impl.so -> 
+f 644 19116 ./lib/libsndmonitor.so -> 
+f 644 1914 ./etc/SVIConfig.xml -> 
+f 644 191468 ./lib/libdiag.so -> 
+f 644 191536 ./lib/libcodec2_hidl@1.0.so -> 
+f 644 1920 ./etc/thermal-class0.conf -> 
+f 644 1920 ./etc/thermal-tgame.conf -> 
+f 644 1922 ./etc/init/vendor.sensors.sscrpcd.rc -> 
+f 644 192384 ./lib64/libjsoncpp.so -> 
+f 644 1926 ./etc/vintf/manifest/c2_manifest_vendor.xml -> 
+f 644 192736 ./lib64/vendor.qti.data.factory@2.1.so -> 
+f 644 1927480 ./lib64/android.hardware.radio@1.5.so -> 
+f 644 1929 ./etc/flp.conf -> 
+f 644 193 ./etc/init/init.veux.nfc.rc -> 
+f 644 1930 ./etc/seccomp_policy/imsrtp.policy -> 
+f 644 193280 ./lib64/soundfx/libbundlewrapper.so -> 
+f 644 19368 ./lib64/libsoc_helper.so -> 
+f 644 1939 ./etc/msm_irqbalance.conf -> 
+f 644 19392 ./lib64/libcld80211.so -> 
+f 644 194 ./etc/boringssl_self_test.zygote64_32.rc -> 
+f 644 194040 ./lib64/libC2D2.so -> 
+f 644 194056 ./lib64/android.hardware.radio.config@1.0.so -> 
+f 644 194624 ./lib64/libstagefright_bufferpool@2.0.1.so -> 
+f 644 194912 ./lib64/libqdp.so -> 
+f 644 194948 ./lib/android.hardware.camera.device@3.5.so -> 
+f 644 195744 ./lib64/vendor.qti.hardware.slmadapter@1.0.so -> 
+f 644 1959 ./etc/init/vendor.sensors.qti.rc -> 
+f 644 19624 ./lib64/libwifi-system-iface.so -> 
+f 644 1969404 ./lib/libgsl.so -> 
+f 644 19696 ./lib64/libidl.so -> 
+f 644 197 ./etc/wifi/wpa_supplicant.conf -> 
+f 644 197096 ./lib64/hw/audio.bluetooth.default.so -> 
+f 644 19739 ./etc/camera/morpho_lowlight_2.0_aac_s5khm2_main_ii_10x.xml -> 
+f 644 19739 ./etc/camera/morpho_lowlight_2.0_sunny_s5khm2_main_i_10x.xml -> 
+f 644 19746 ./etc/camera/morpho_lowlight_2.0_aac_s5khm2_main_ii_6x.xml -> 
+f 644 19746 ./etc/camera/morpho_lowlight_2.0_sunny_s5khm2_main_i_6x.xml -> 
+f 644 19747 ./etc/camera/morpho_lowlight_2.0_India_aac_s5khm2_main_ii_2x.xml -> 
+f 644 19747 ./etc/camera/morpho_lowlight_2.0_India_sunny_s5khm2_main_i_2x.xml -> 
+f 644 197480 ./lib64/vendor.qti.data.factory@2.2.so -> 
+f 644 19749 ./etc/camera/morpho_lowlight_2.0_aac_s5khm2_main_ii_2x.xml -> 
+f 644 19749 ./etc/camera/morpho_lowlight_2.0_sunny_s5khm2_main_i_2x.xml -> 
+f 644 19750 ./etc/camera/morpho_lowlight_2.0_India_aac_s5khm2_main_ii_6x.xml -> 
+f 644 19750 ./etc/camera/morpho_lowlight_2.0_India_sunny_s5khm2_main_i_6x.xml -> 
+f 644 1978 ./etc/media_codecs_dolby_audio.xml -> 
+f 644 197824 ./lib64/deviceInfoServiceModuleNr.so -> 
+f 644 197944 ./lib64/android.hardware.biometrics.fingerprint@2.1.so -> 
+f 644 1981 ./etc/thermal-nevigation.conf -> 
+f 644 198128 ./lib64/android.hardware.radio.deprecated@1.0.so -> 
+f 644 198249 ./etc/camera/109_Rome.png -> 
+f 644 1984 ./etc/thermal-youtube.conf -> 
+f 644 1984 ./firmware/a615_zap.b02 -> 
+f 644 19868 ./lib/soundfx/libldnhncr.so -> 
+f 644 198912 ./lib64/android.hardware.media.c2@1.1.so -> 
+f 644 199016 ./lib64/com.qti.feature2.stub.so -> 
+f 644 199144 ./lib64/android.hardware.health@2.0.so -> 
+f 644 199172 ./lib/libqcodec2_basecodec.so -> 
+f 644 19917840 ./lib64/libqcrilNr.so -> 
+f 644 19928 ./etc/qcril_database/upgrade/config/6.0_config.sql -> 
+f 644 199308 ./etc/camera/127_Creamy.png -> 
+f 644 19936 ./lib64/server_configurable_flags.so -> 
+f 644 19968 ./lib/hw/audio.r_submix.default.so -> 
+f 644 19968 ./lib64/liblogwrap_vendor.so -> 
+f 644 1997 ./etc/seccomp_policy/codec2.vendor.base-arm.policy -> 
+f 644 199840 ./lib64/vendor.qti.hardware.mwqemadapter@1.0.so -> 
+f 644 200728 ./lib64/android.hardware.keymaster@3.0.so -> 
+f 644 201336 ./lib64/libqtikeymaster4.so -> 
+f 644 201369 ./lib/libstagefright_foundation-swiitchoff.so -> 
+f 644 202128 ./lib64/libbase.so -> 
+f 644 202272 ./lib64/camera.device@3.2-impl.so -> 
+f 644 202512 ./lib64/camera.device@3.6-external-impl.so -> 
+f 644 202512 ./lib64/vendor.qti.hardware.camera.postproc@1.0.so -> 
+f 644 202680 ./lib64/vendor.qti.ims.rcsconfig@2.1.so -> 
+f 644 202824 ./lib64/android.hardware.radio.config@1.3.so -> 
+f 644 202832 ./lib64/com.qualcomm.mcx.policy.mfl.so -> 
+f 644 2030776 ./lib64/android.hardware.radio@1.0.so -> 
+f 644 2032 ./etc/thermal-normal.conf -> 
+f 644 20328 ./lib64/libxtadapter.so -> 
+f 644 203632 ./lib64/com.qti.feature2.memcpy.so -> 
+f 644 20376 ./lib64/libpdnotifier.so -> 
+f 644 204038 ./etc/camera/128_Sepia.png -> 
+f 644 2041248 ./lib64/lib-imsqimf.so -> 
+f 644 204152 ./lib64/soundfx/libspatialaudio.so -> 
+f 644 20416 ./lib64/libnbaio_mono.so -> 
+f 644 204324 ./etc/camera/121_Bleach.png -> 
+f 644 204448 ./lib/hw/sound_trigger.primary.holi.so -> 
+f 644 204464 ./lib64/com.qti.feature2.rawhdr.so -> 
+f 644 204525 ./etc/camera/122_Thriller.png -> 
+f 644 2053 ./etc/init/android.hardware.thermal-service.qti.rc -> 
+f 644 2056 ./etc/XiaomiCamera/peux.json -> 
+f 644 2056 ./etc/XiaomiCamera/veux.json -> 
+f 644 205720 ./lib64/vendor.qti.ims.rcsconfig@1.0.so -> 
+f 644 206504 ./lib64/libsn100u_fw.so -> 
+f 644 206816 ./lib64/libsdm-diag.so -> 
+f 644 206867 ./etc/camera/124_JapaneseStyle.png -> 
+f 644 20736 ./lib/rfsa/adsp/libdsp_streamer_binning.so -> 
+f 644 207488 ./lib64/libstagefright_foundation-v33.so -> 
+f 644 20776 ./lib64/hw/vendor.qti.hardware.alarm@1.0-impl.so -> 
+f 644 2080192 ./lib64/libVkLayer_q3dtools.so -> 
+f 644 208072 ./lib64/qcrilMarshal.so -> 
+f 644 20824 ./lib/rfsa/adsp/libsns_device_mode_skel.so -> 
+f 644 208696 ./lib/soundfx/libreverbwrapper.so -> 
+f 644 208880 ./lib64/hw/android.hardware.audio@7.0-impl.so -> 
+f 644 20924 ./lib/android.hardware.soundtrigger@2.0-core.so -> 
+f 644 20960 ./lib64/hw/android.hidl.memory@1.0-impl.so -> 
+f 644 209768 ./lib64/vendor.qti.data.factory@2.0.so -> 
+f 644 2099 ./etc/audio/sku_holi/bluetooth_audio_policy_configuration_7_0.xml -> 
+f 644 210 ./etc/init/android.hardware.cas@1.2-service.rc -> 
+f 644 21009 ./etc/camera/morpho_lowlight_2.0_ofilm_s5kgw3_main_i_10x.xml -> 
+f 644 21009 ./etc/camera/morpho_lowlight_2.0_ofilm_s5kgw3_main_i_2x.xml -> 
+f 644 21009 ./etc/camera/morpho_lowlight_2.0_ofilm_s5kgw3_main_i_4x.xml -> 
+f 644 21009 ./etc/camera/morpho_lowlight_2.0_ofilm_s5kgw3_main_i_6x.xml -> 
+f 644 21009 ./etc/camera/morpho_lowlight_2.0_ofilm_s5kgw3_main_i_8x.xml -> 
+f 644 210168 ./lib64/libdisp-aba.so -> 
+f 644 21045 ./etc/camera/morpho_lowlight_2.0_aac_s5khm2_main_ii_4x.xml -> 
+f 644 21045 ./etc/camera/morpho_lowlight_2.0_sunny_s5khm2_main_i_4x.xml -> 
+f 644 21047 ./etc/camera/morpho_lowlight_2.0_India_aac_s5khm2_main_ii_4x.xml -> 
+f 644 21047 ./etc/camera/morpho_lowlight_2.0_India_sunny_s5khm2_main_i_4x.xml -> 
+f 644 2105 ./etc/audio/sku_holi/r_submix_audio_policy_configuration.xml -> 
+f 644 210753 ./lib64/c2.dolby.client.so -> 
+f 644 210888 ./lib64/vendor.qti.data.factory@2.3.so -> 
+f 644 210920 ./lib64/vendor.qti.hardware.radio.uim@1.0.so -> 
+f 644 2111 ./etc/qcril_database/upgrade/other/14_version_update_ecc_table.sql -> 
+f 644 211204 ./lib/libmediautils_vendor.so -> 
+f 644 211552 ./lib64/vendor.qti.hardware.data.latency@1.0.so -> 
+f 644 212 ./firmware/ipa_fws.b00 -> 
+f 644 2129 ./etc/gpfspath_oem_config.xml -> 
+f 644 213 ./etc/init/vendor.dolby.media.c2@1.0-service.rc -> 
+f 644 213604 ./lib/libril.so -> 
+f 644 213648 ./lib64/vendor.display.color@1.5.so -> 
+f 644 213664 ./lib64/com.qti.feature2.swmf.so -> 
+f 644 213724 ./lib64/camera/com.qti.sensormodule.veux_aac_ov16a1q.bin -> 
+f 644 213729 ./lib64/camera/com.qti.sensormodule.veux_sunny_ov16a1q.bin -> 
+f 644 2138384 ./lib64/libgsl.so -> 
+f 644 213880 ./lib64/vendor.qti.hardware.radio.qtiradio@1.0.so -> 
+f 644 2144 ./etc/qcril_database/upgrade/other/21_version_update_ecc_table.sql -> 
+f 644 215280 ./lib64/android.hardware.media.c2@1.2.so -> 
+f 644 215497 ./etc/camera/125_Latin.png -> 
+f 644 21584 ./lib/egl/libEGL_adreno.so -> 
+f 644 216 ./etc/init/vendor.qti.media.c2@1.0-service.rc -> 
+f 644 21644 ./lib/libcamxexternalformatutils.so -> 
+f 644 216552 ./lib64/vendor.qti.hardware.radio.uim@1.2.so -> 
+f 644 216719 ./etc/camera/123_TealOrange.png -> 
+f 644 218 ./etc/init/android.hardware.bluetooth@1.0-service-qti.rc -> 
+f 644 218048 ./lib64/vendor.qti.hardware.radio.qcrilhook@1.0.so -> 
+f 644 218490 ./etc/camera/127_DustDream.png -> 
+f 644 219320 ./lib64/com.qti.feature2.rawsupernight.so -> 
+f 644 219712 ./lib64/vendor.qti.hardware.data.lce@1.0.so -> 
+f 644 2199440 ./lib/soundfx/libswgamedap.so -> 
+f 644 220232 ./lib64/vendor.qti.hardware.vpp@1.3.so -> 
+f 644 22049 ./lib/libdlbpreg.so -> 
+f 644 22298 ./etc/camera/morpho_lowlight_2.0_ofilm_s5kgw3_main_i.xml -> 
+f 644 223120 ./lib/libqcodec2_core.so -> 
+f 644 2232960 ./lib64/hw/vulkan.adreno.so -> 
+f 644 223672 ./lib64/libcdfw.so -> 
+f 644 223972 ./lib/hw/android.hardware.audio.effect@7.0-impl.so -> 
+f 644 224 ./etc/init/android.hardware.wifi-service.rc -> 
+f 644 2240 ./etc/qcril_database/upgrade/other/23_version_update_ecc_table.sql -> 
+f 644 224056 ./lib64/android.hardware.graphics.bufferqueue@2.0.so -> 
+f 644 224143 ./etc/camera/128_MongKok.png -> 
+f 644 224328 ./lib64/com.qti.feature2.ml.so -> 
+f 644 224472 ./lib64/com.qti.feature2.serializer.so -> 
+f 644 224656 ./lib64/com.qti.feature2.demux.so -> 
+f 644 225169 ./etc/camera/121_BBP.png -> 
+f 644 22556 ./lib/hw/audio.usb.default.so -> 
+f 644 2256 ./etc/thermal-camera.conf -> 
+f 644 226084 ./lib/libloc_core.so -> 
+f 644 2269928 ./lib64/android.hardware.radio@1.6.so -> 
+f 644 227664 ./lib64/android.hardware.media.bufferpool@2.0.so -> 
+f 644 228368 ./lib/libgnss.so -> 
+f 644 2286440 ./lib64/libprotobuf-cpp-full-3.9.1.so -> 
+f 644 229 ./etc/wifi/wpa_supplicant_overlay.conf -> 
+f 644 229024 ./lib64/com.qti.feature2.realtimeserializer.so -> 
+f 644 22904 ./lib64/vendor.qti.hardware.vibrator.impl.so -> 
+f 644 22912 ./lib64/soundfx/libvisualizer.so -> 
+f 644 229196 ./lib/android.hardware.bluetooth.audio-V6-ndk.so -> 
+f 644 229592 ./lib64/vendor.qti.hardware.qccsyshal@1.0.so -> 
+f 644 2304636 ./lib/libCB.so -> 
+f 644 230800 ./lib64/liblowi_wifihal.so -> 
+f 644 231200 ./lib64/libpng.so -> 
+f 644 232200 ./lib64/libscveObjectSegmentation.so -> 
+f 644 232344 ./lib64/libstagefright_foundation.so -> 
+f 644 23240 ./lib64/hw/android.hardware.camera.provider@2.4-impl.so -> 
+f 644 23266828 ./lib/libllvm-qcom.so -> 
+f 644 23280 ./lib64/android.hardware.audio.common@5.0.so -> 
+f 644 232896 ./lib64/com.qti.feature2.frameselect.so -> 
+f 644 23296 ./lib64/soundfx/libdownmix.so -> 
+f 644 233824 ./lib64/egl/libGLESv1_CM_adreno.so -> 
+f 644 233928 ./lib64/com.qti.feature2.statsregeneration.so -> 
+f 644 23408 ./lib/libgcs-ipc.so -> 
+f 644 234280 ./lib/libmemunreachable.so -> 
+f 644 23448 ./lib64/soundfx/libvolumelistener.so -> 
+f 644 234512 ./lib64/libizat_client_api.so -> 
+f 644 2345569 ./lib/soundfx/libswdap.so -> 
+f 644 234640 ./lib64/android.hardware.keymaster@4.0.so -> 
+f 644 234678 ./etc/camera/126_Fantasy2.png -> 
+f 644 23496 ./lib64/libpower.so -> 
+f 644 234960 ./lib64/vendor.qti.hardware.data.connection@1.0.so -> 
+f 644 235344 ./lib64/vendor.qti.hardware.vpp@1.1.so -> 
+f 644 235368 ./lib64/vendor.qti.hardware.radio.internal.deviceinfo@1.0.so -> 
+f 644 235408 ./lib64/com.qti.feature2.mux.so -> 
+f 644 235784 ./lib64/android.hardware.radio.config@1.1.so -> 
+f 644 236 ./etc/init/vendor.qti.hardware.display.allocator-service.rc -> 
+f 644 236 ./etc/qcril_database/upgrade/other/13_version_update_ecc_table.sql -> 
+f 644 23616 ./lib64/libaudioroute.so -> 
+f 644 23692 ./lib/libadiertac.so -> 
+f 644 237264 ./lib64/vendor.display.color@1.0.so -> 
+f 644 2374480 ./lib64/libdolbyottcameracontrol.so -> 
+f 644 23768 ./lib64/hw/gralloc.default.so -> 
+f 644 23780 ./lib/android.hardware.audio@7.0-util.so -> 
+f 644 23844 ./lib/libhfp.so -> 
+f 644 2389 ./etc/audio_tuning_mixer.txt -> 
+f 644 239 ./etc/qcril_database/upgrade/other/17_version_update_ecc_table.sql -> 
+f 644 239 ./etc/qcril_database/upgrade/other/18_version_update_ecc_table.sql -> 
+f 644 239 ./etc/qcril_database/upgrade/other/20_version_update_ecc_table.sql -> 
+f 644 23912 ./lib64/libqmi_encdec.so -> 
+f 644 23984 ./lib64/libdapparamstorage.so -> 
+f 644 239856 ./lib64/egl/libq3dtools_adreno.so -> 
+f 644 24048 ./lib64/libavservices_minijail.so -> 
+f 644 24072 ./lib64/qcrild_libqcrilnrutils.so -> 
+f 644 240816 ./lib64/android.hardware.camera.device@3.2.so -> 
+f 644 241880 ./lib/android.hardware.camera.device@1.0.so -> 
+f 644 242 ./etc/init/vendor.qti.hardware.vibrator.service.rc -> 
+f 644 24200 ./lib64/libGPreqcancel.so -> 
+f 644 24224 ./lib64/libcamxstatscore.so -> 
+f 644 24256 ./lib64/libmdmdetect.so -> 
+f 644 24280 ./lib64/libchilog.so -> 
+f 644 24288 ./lib64/libGPreqcancel_svc.so -> 
+f 644 243028 ./lib/soundfx/libbundlewrapper.so -> 
+f 644 24304 ./lib/libeffects.so -> 
+f 644 243640 ./lib64/vendor.qti.hardware.data.qmi@1.0.so -> 
+f 644 243816 ./lib64/android.hardware.neuralnetworks@1.0.so -> 
+f 644 243841 ./lib64/libsnapdragoncolor-manager.so -> 
+f 644 244 ./etc/init/android.hardware.boot-service.qti.rc -> 
+f 644 24408 ./lib64/camera/com.qti.flash.lm36011.so -> 
+f 644 24416 ./lib64/camera/com.qti.flash.ktd2691.so -> 
+f 644 24416 ./lib64/camera/com.qti.flash.lm3644.so -> 
+f 644 24416 ./lib64/camera/com.qti.sensor.veux_aac_imx355_ultra.so -> 
+f 644 24416 ./lib64/vendor.qti.gnss@4.0-service.so -> 
+f 644 244184 ./lib64/vendor.qti.hardware.radio.lpa@1.0.so -> 
+f 644 24424 ./lib64/camera/com.qti.eeprom.gt24p128c2csli_imx766.so -> 
+f 644 24424 ./lib64/camera/com.qti.eeprom.truly_cmb433.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.imx362.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.imx386.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.imx476.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.max7366_6dof.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.max7366_eyetrack.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.max7366_ov6211.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.max7366_ov9282.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.ov12a10.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.ov12a10_front.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.ov13855.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.ov6211_master.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.ov6211_slave.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.ov7251.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.ov8856_master.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.ov8856_slave.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.ov9282_master.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.ov9282_slave.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.s5k3m5.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.s5k3p9.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.s5k4h7.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.s5k5e9yu05.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.s5k5e9yx04.so -> 
+f 644 24424 ./lib64/camera/com.qti.sensor.veux_qtech_imx355_ultra.so -> 
+f 644 24424 ./lib64/camera/components/libdepthmapwrapper_secure.so -> 
+f 644 24432 ./lib64/camera/com.qti.sensor.ov13880.so -> 
+f 644 24432 ./lib64/camera/com.qti.sensor.ov8856.so -> 
+f 644 24432 ./lib64/camera/com.qti.sensor.s5k2l7.so -> 
+f 644 24432 ./lib64/camera/com.qti.sensor.veux_ofilm_s5kgw3_main.so -> 
+f 644 244400 ./lib64/com.qualcomm.qti.imscmservice@2.2.so -> 
+f 644 24448 ./lib64/camera/com.qti.sensor.imx334.so -> 
+f 644 24456 ./lib64/camera/com.qti.sensor.veux_aac_ov16a1q_front.so -> 
+f 644 24456 ./lib64/camera/com.qti.sensor.veux_sunny_ov16a1q_front.so -> 
+f 644 244624 ./lib64/vendor.qti.ims.rcsconfig@1.1.so -> 
+f 644 24464 ./lib64/camera/com.qti.sensor.veux_aac_s5khm2_main.so -> 
+f 644 24464 ./lib64/camera/com.qti.sensor.veux_sunny_s5khm2_main.so -> 
+f 644 24496 ./lib64/qtiwakelock.so -> 
+f 644 24544 ./lib64/libops.so -> 
+f 644 24576 ./etc/acdbdata/nn_vad_models/fai_3.0.0_0.0_eai_1.00.pmd -> 
+f 644 24648 ./lib64/libscveCommon_stub.so -> 
+f 644 24664 ./lib/camera.device@3.3-impl.so -> 
+f 644 246688 ./lib/rfsa/adsp/capi_v2_aptX_CLHDADV_Encoder.so -> 
+f 644 2476 ./etc/seccomp_policy/qcrilnr@2.0.policy -> 
+f 644 247928 ./lib64/android.hardware.bluetooth.audio@2.0.so -> 
+f 644 24832 ./lib64/libcheckpid.so -> 
+f 644 24876 ./lib/libthermalclient.so -> 
+f 644 249 ./etc/init/vendor.xiaomi.hardware.misys@2.0-service.rc -> 
+f 644 249 ./etc/init/vendor.xiaomi.hardware.misys@3.0-service.rc -> 
+f 644 2492 ./lib/libcodec2.so -> 
+f 644 2492 ./lib/libhidltransport.so -> 
+f 644 2492 ./lib/libhwbinder.so -> 
+f 644 24928 ./etc/camera/morpho_lowlight_2.0_India_aac_s5khm2_main_ii.xml -> 
+f 644 24928 ./etc/camera/morpho_lowlight_2.0_India_sunny_s5khm2_main_i.xml -> 
+f 644 24928 ./lib64/libnetmgr_nr_fusion.so -> 
+f 644 24952 ./lib64/libqcmaputils.so -> 
+f 644 250 ./etc/init/vendor.xiaomi.hardware.misys@1.0-service.rc -> 
+f 644 2500936 ./lib64/soundfx/libswgamedap.so -> 
+f 644 25024 ./lib/libhdmipassthru.so -> 
+f 644 25041 ./etc/selinux/vendor_property_contexts -> 
+f 644 250427 ./etc/camera/122_Mysterious.png -> 
+f 644 251188 ./lib/hw/android.hardware.gnss@2.1-impl-qti.so -> 
+f 644 25176 ./lib64/libmlipay.so -> 
+f 644 2526 ./etc/excluded-input-devices.xml -> 
+f 644 2529312 ./lib/libprotobuf-cpp-full-6.33.5.so -> 
+f 644 252952 ./lib64/camera/components/com.qti.node.eisv2.so -> 
+f 644 2532 ./lib/android.hidl.manager@1.0.so -> 
+f 644 253440 ./lib64/android.hardware.graphics.bufferqueue@1.0.so -> 
+f 644 254840 ./lib64/com.qti.feature2.fusion.so -> 
+f 644 255 ./etc/init/vendor.qti.rmt_storage.rc -> 
+f 644 255 ./etc/seccomp_policy/codec2.vendor.ext-arm.policy -> 
+f 644 255 ./etc/vintf/manifest/memtrack_qti.xml -> 
+f 644 255088 ./lib64/libfastcvdsp_stub.so -> 
+f 644 256 ./etc/vintf/manifest/boot-service.qti.xml -> 
+f 644 256908 ./lib/libprocessgroup.so -> 
+f 644 257 ./etc/sensors/config/sns_amd_sw_disabled.json -> 
+f 644 257208 ./lib64/vendor.qti.hardware.radio.uim_remote_client@1.0.so -> 
+f 644 25796 ./lib/libmmosal.so -> 
+f 644 258392 ./lib64/android.hardware.graphics.composer@2.2.so -> 
+f 644 25848 ./lib/libacdbrtac.so -> 
+f 644 25856 ./lib64/libmlipay@1.1.so -> 
+f 644 2588 ./lib/android.hidl.safe_union@1.0.so -> 
+f 644 258816 ./lib64/libmdsprpc.so -> 
+f 644 258816 ./lib64/libsdsprpc.so -> 
+f 644 258824 ./lib64/libadsprpc.so -> 
+f 644 258856 ./lib64/libcdsprpc.so -> 
+f 644 259 ./etc/init/android.hardware.drm-service.clearkey.rc -> 
+f 644 259448 ./lib64/com.qti.feature2.anchorsync.so -> 
+f 644 260032 ./lib/android.hardware.gnss@1.1.so -> 
+f 644 2604 ./lib/android.hardware.graphics.common@1.0.so -> 
+f 644 261 ./etc/init/vendor.qti.hardware.soter@1.0-service.rc -> 
+f 644 261280 ./lib64/android.frameworks.sensorservice@1.0.so -> 
+f 644 2615328 ./lib64/soundfx/libswdap.so -> 
+f 644 261824 ./lib64/vendor.dolby.hardware.dms@2.0.so -> 
+f 644 2623528 ./lib/rfsa/adsp/bm2n12.bin -> 
+f 644 26264 ./lib64/libqmi_client_helper.so -> 
+f 644 2628 ./lib/android.hidl.memory.block@1.0.so -> 
+f 644 26320 ./lib/android.system.suspend-V1-ndk.so -> 
+f 644 2636 ./etc/qcril_database/upgrade/other/12_version_update_ecc_table.sql -> 
+f 644 264 ./etc/sensors/config/strait_power_0.json -> 
+f 644 2644 ./lib/android.hardware.graphics.common@1.1.so -> 
+f 644 266 ./etc/sensors/config/sns_tilt_sw_disabled.json -> 
+f 644 266960 ./lib64/vendor.qti.imsrtpservice@3.0.so -> 
+f 644 267 ./etc/sensors/config/holi_power_0.json -> 
+f 644 26728 ./lib/libcap.so -> 
+f 644 268560 ./lib64/libdiag.so -> 
+f 644 268908 ./lib/android.hardware.bluetooth.audio-impl.so -> 
+f 644 269944 ./lib64/libnl.so -> 
+f 644 270016 ./lib64/android.hardware.camera.device@3.6.so -> 
+f 644 271 ./etc/init/android.hardware.sensors-service.xiaomi-multihal.rc -> 
+f 644 271 ./etc/vintf/manifest/android.hardware.ir-service.lineage.xml -> 
+f 644 271553 ./lib64/c2.dolby.avc.dec.so -> 
+f 644 271553 ./lib64/c2.dolby.hevc.dec.so -> 
+f 644 271561 ./lib64/c2.dolby.avc.sec.dec.so -> 
+f 644 271561 ./lib64/c2.dolby.hevc.sec.dec.so -> 
+f 644 27160 ./lib64/libqdMetaData.so -> 
+f 644 271744 ./lib64/com.qualcomm.qti.dpm.api@1.0.so -> 
+f 644 27184 ./lib64/libsndmonitor.so -> 
+f 644 271849 ./lib64/c2.dolby.hevc.enc.so -> 
+f 644 27216 ./lib64/libspeexresampler.so -> 
+f 644 272272 ./lib64/libcodec2_hidl@1.0.so -> 
+f 644 27280 ./lib64/soundfx/libldnhncr.so -> 
+f 644 27296 ./lib/libaudioconfigstore.so -> 
+f 644 27296 ./lib64/libtinycompress.so -> 
+f 644 273117 ./etc/acdbdata/QRD/holi-qrdsku1-snd-card/QRD_SKU1_Headset_cal.acdb -> 
+f 644 274 ./etc/vintf/manifest/radio-compat.xml -> 
+f 644 274148 ./lib/camera.device@3.4-external-impl.so -> 
+f 644 274568 ./lib64/libizat_core.so -> 
+f 644 27464 ./lib64/libbatterylistener.so -> 
+f 644 27493 ./etc/camera/morpho_lowlight_2.0_sunny_s5khm2_main_i.xml -> 
+f 644 27497 ./etc/camera/morpho_lowlight_2.0_aac_s5khm2_main_ii.xml -> 
+f 644 27520 ./lib64/soundfx/libqcomvisualizer.so -> 
+f 644 2754960 ./lib64/libcodec2_soft_ac4dec.so -> 
+f 644 27584 ./lib64/libnfnetlink.so -> 
+f 644 27600 ./lib64/libhidlmemory.so -> 
+f 644 2760896 ./lib64/libspectre.so -> 
+f 644 27760 ./lib/libexthwplugin.so -> 
+f 644 278432 ./lib64/android.hardware.camera.device@3.5.so -> 
+f 644 27856 ./lib64/hw/camera.qcom.so -> 
+f 644 279 ./etc/sensors/config/holi_dynamic_sensors.json -> 
+f 644 279 ./etc/vintf/manifest/android.hardware.thermal-service.qti.xml -> 
+f 644 2790 ./etc/init/init.vendor.sensors.rc -> 
+f 644 279496 ./lib64/com.qti.feature2.hdr.so -> 
+f 644 280 ./etc/init/qseecomd.rc -> 
+f 644 28032 ./lib/android.hardware.security.secureclock-V1-ndk.so -> 
+f 644 28080 ./lib64/libalsautils.so -> 
+f 644 28104 ./lib64/libqcbor.so -> 
+f 644 28160 ./lib/android.hardware.graphics.allocator-V2-ndk.so -> 
+f 644 282 ./etc/vintf/manifest/android.hardware.usb.gadget-service.qti.xml -> 
+f 644 282189 ./etc/camera/113_BlackIce.png -> 
+f 644 28288 ./lib64/libdrmtime.so -> 
+f 644 28328 ./lib64/libkeymasterdeviceutils.so -> 
+f 644 28344 ./lib64/libhistogram.so -> 
+f 644 28384 ./lib64/libkernelmanager.so -> 
+f 644 28392 ./lib64/camera/components/com.qti.hvx.addconstant.so -> 
+f 644 28424 ./lib64/libcneoplookup.so -> 
+f 644 284712 ./lib64/libsdedrm.so -> 
+f 644 28528 ./lib64/camera/com.qti.sensor.imx376.so -> 
+f 644 28528 ./lib64/camera/com.qti.sensor.s5kjd1sp.so -> 
+f 644 28536 ./lib64/camera/com.qti.sensor.veux_ofilm_gc02m1_macro.so -> 
+f 644 285392 ./lib64/android.hardware.radio.network-V5-ndk.so -> 
+f 644 28544 ./lib64/camera/com.qti.sensor.imx577.so -> 
+f 644 28544 ./lib64/camera/com.qti.sensor.veux_aac_gc02m1_macro.so -> 
+f 644 28552 ./lib64/camera/com.qti.sensor.imx481.so -> 
+f 644 28552 ./lib64/camera/com.qti.sensor.imx519.so -> 
+f 644 28560 ./lib64/camera/com.qti.sensor.imx318.so -> 
+f 644 28584 ./lib64/camera/com.qti.sensor.imx576.so -> 
+f 644 28608 ./lib/libqcodec2_base.so -> 
+f 644 286424 ./lib64/camera/components/com.qti.node.eisv3.so -> 
+f 644 28688 ./lib64/libGPTEE_vendor.so -> 
+f 644 28736 ./lib64/camera/com.qti.sensor.imx586.so -> 
+f 644 28747 ./etc/ueventd.rc -> 
+f 644 28768 ./lib64/libsnsdiaglog.so -> 
+f 644 287872 ./lib64/camera/components/com.qti.stats.af.so -> 
+f 644 2879 ./etc/camera/intsense_config_undistort.bin -> 
+f 644 288 ./etc/init/qdcmss.rc -> 
+f 644 28856 ./lib64/libpdmapper.so -> 
+f 644 28888 ./lib64/camera/com.qti.sensor.imx766.so -> 
+f 644 28895 ./app/SoterService/SoterService.apk -> 
+f 644 29 ./etc/aconfig/flag.info -> 
+f 644 29 ./etc/aconfig/flag.val -> 
+f 644 2900145 ./lib64/mediadrm/libwvdrmengine.so -> 
+f 644 29064 ./lib/libkeystore-engine-wifi-hidl.so -> 
+f 644 29076 ./lib/libtinyalsa.so -> 
+f 644 2908 ./lib/libqti_vndfwk_detect.so -> 
+f 644 291 ./etc/vintf/manifest/android.hardware.usb-service.qti.xml -> 
+f 644 291384 ./lib64/vendor.qti.gnss@2.0.so -> 
+f 644 29208 ./lib64/libscveObjectSegmentation_stub.so -> 
+f 644 29250720 ./lib64/libarcsoft_beautyshot.so -> 
+f 644 292720 ./lib64/vendor.qti.hardware.data.iwlan@1.0.so -> 
+f 644 29348 ./lib/libgeofencing.so -> 
+f 644 293520 ./lib64/libqmi_legacy.so -> 
+f 644 293688 ./lib64/libhdr_tm.so -> 
+f 644 293856 ./lib64/vendor.qti.hardware.qteeconnector@1.0.so -> 
+f 644 294576 ./lib64/vendor.qti.hardware.data.cne.internal.api@1.0.so -> 
+f 644 29488 ./lib64/libqcc_file_agent.so -> 
+f 644 2953 ./etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml -> 
+f 644 295865 ./etc/camera/110_BlackGold.png -> 
+f 644 29592 ./lib64/libdlbpreg.so -> 
+f 644 29628 ./lib/rfsa/adsp/libsns_low_lat_stream_skel.so -> 
+f 644 296720 ./lib64/camera/components/com.qti.eisv2.so -> 
+f 644 297 ./etc/vintf/manifest/android.hardware.wifi-service.xml -> 
+f 644 297000 ./lib64/vendor.qti.hardware.radio.uim_remote_server@1.0.so -> 
+f 644 297040 ./lib64/libgoodixhwfingerprint.so -> 
+f 644 297208 ./lib64/camera/components/com.qti.stats.aec.so -> 
+f 644 29740 ./lib/libnetutils.so -> 
+f 644 2980 ./lib/hw/power.default.so -> 
+f 644 298104 ./lib64/com.qti.feature2.mcreprocrt.so -> 
+f 644 298625 ./etc/aidl/le_audio/aidl_default_audio_set_configurations.json -> 
+f 644 298808 ./lib64/libqcodec2_utils.so -> 
+f 644 2990592 ./etc/acdbdata/nn_ns_models/fai__2.2.0_0.1__3.0.0_0.0__eai_1.00.pmd -> 
+f 644 2996 ./lib/libqti-perfd-client.so -> 
+f 644 299896 ./lib64/vendor.qti.hardware.radio.qtiradio@2.3.so -> 
+f 644 300024 ./lib64/vendor.qti.hardware.data.cne.internal.server@1.0.so -> 
+f 644 300048 ./lib64/libdataitems.so -> 
+f 644 300281 ./lib64/libstagefright_foundation-swiitchoff.so -> 
+f 644 3013456 ./lib64/unnhal-acc-common.so -> 
+f 644 301976 ./lib64/libqmi.so -> 
+f 644 302475 ./etc/camera/108_NorthernEurope.png -> 
+f 644 30270 ./etc/acdbdata/QRD/global/fs19xx/QRD_global_fs19xx_General_cal.acdb -> 
+f 644 30271 ./etc/acdbdata/QRD/global/aw882xx/QRD_global_aw882xx_General_cal.acdb -> 
+f 644 30271 ./etc/acdbdata/QRD/india/aw882xx/QRD_india_aw882xx_General_cal.acdb -> 
+f 644 3028 ./etc/camera/vidhance_calibration -> 
+f 644 30280 ./etc/acdbdata/QRD/holi-qrdsku1-snd-card/QRD_SKU1_General_cal.acdb -> 
+f 644 30282 ./etc/acdbdata/QRD/india/fs19xx/QRD_india_fs19xx_General_cal.acdb -> 
+f 644 30293792 ./lib64/libanc_dc_base.so -> 
+f 644 3031000 ./lib64/libCB.so -> 
+f 644 303672 ./lib64/android.hardware.drm@1.1.so -> 
+f 644 304 ./etc/thermal-map.conf -> 
+f 644 304 ./etc/vintf/manifest/android.hardware.wifi.hostapd.xml -> 
+f 644 305 ./etc/vintf/manifest/android.hardware.sensors.xiaomi-multihal.xml -> 
+f 644 30522520 ./lib64/libllvm-qcom.so -> 
+f 644 305288 ./lib64/libril.so -> 
+f 644 305728 ./lib64/vendor.qti.hardware.radio.qtiradio@2.4.so -> 
+f 644 305912 ./lib64/libqcodec2_basecodec.so -> 
+f 644 306 ./etc/sensors/config/sns_mag_cal_legacy.json -> 
+f 644 30644 ./etc/audio/sku_holi/audio_policy_configuration.xml -> 
+f 644 3070561 ./lib64/libwvhidl.so -> 
+f 644 307368 ./lib64/camera/components/com.vidhance.node.processing.so -> 
+f 644 308 ./etc/init/android.hardware.ir-service.lineage.rc -> 
+f 644 308 ./etc/init/vendor.qti.hardware.qseecom@1.0-service.rc -> 
+f 644 308 ./etc/init/vendor.qti.tftp.rc -> 
+f 644 308296 ./lib64/vendor.qti.hardware.display.composer@3.0.so -> 
+f 644 308569 ./lib64/hw/fingerprint.fpc.default.so -> 
+f 644 30896 ./lib64/libipanat.so -> 
+f 644 309 ./etc/vintf/manifest/android.hardware.health-service.qti.xml -> 
+f 644 309 ./etc/vintf/manifest/vendor.lineage.livedisplay-service.sdm-pa.xml -> 
+f 644 3091896 ./lib/rfsa/adsp/bm2n08.bin -> 
+f 644 309769 ./lib64/sensors.elliptic.so -> 
+f 644 310408 ./lib64/libmediautils_vendor.so -> 
+f 644 311 ./etc/init/vndservicemanager.rc -> 
+f 644 311 ./etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml -> 
+f 644 3114136 ./lib64/libcodec2_soft_ddpdec.so -> 
+f 644 312 ./etc/init/vendor.qti.hardware.display.composer-service.rc -> 
+f 644 312184 ./lib64/vendor.qti.hardware.vpp@2.0.so -> 
+f 644 312368 ./lib/libui.so -> 
+f 644 312696 ./lib64/hw/android.hardware.audio.effect@7.0-impl.so -> 
+f 644 31288 ./lib64/libgralloc.qti.so -> 
+f 644 314 ./etc/qcril_database/upgrade/other/3_version_update_wps_config_qcrilnr.sql -> 
+f 644 31408 ./lib64/libwpa_client.so -> 
+f 644 31440 ./lib64/libnetmgr_rmnet_ext.so -> 
+f 644 31512 ./lib64/android.hardware.graphics.common-V7-ndk.so -> 
+f 644 3152 ./lib/libcomprcapture.so -> 
+f 644 31604 ./lib/libgcs.so -> 
+f 644 316328 ./lib64/vendor.qti.hardware.radio.qtiradio@2.0.so -> 
+f 644 31648 ./lib64/libutilscallstack.so -> 
+f 644 31688 ./lib64/libhardware_legacy.so -> 
+f 644 317496 ./lib64/libloc_core.so -> 
+f 644 3175 ./etc/sensors/config/veux_qrd_bu27030.json -> 
+f 644 31808 ./lib64/android.hardware.audio.common-V5-ndk.so -> 
+f 644 3187992 ./etc/qdcm_calib_data_xiaomi_k6s_38_0c_0a_fhd_dsc_video_dsi_panel.xml -> 
+f 644 31880 ./lib/btaudio_offload_if.so -> 
+f 644 31932 ./etc/libnfc-pn557.conf -> 
+f 644 319711 ./app/CneApp/CneApp.apk -> 
+f 644 319824 ./lib64/libqcrilNrQtiBus.so -> 
+f 644 320 ./etc/vintf/manifest/android.hardware.power-service.lineage.xml -> 
+f 644 320408 ./lib64/android.hardware.graphics.composer@2.1.so -> 
+f 644 32108 ./lib/soundfx/libqcompostprocbundle.so -> 
+f 644 322 ./etc/vintf/manifest/android.hardware.drm-service.clearkey.xml -> 
+f 644 32272 ./lib64/hw/audio.r_submix.default.so -> 
+f 644 323992 ./lib64/libgnss.so -> 
+f 644 324 ./etc/passwd -> 
+f 644 32432 ./lib64/android.hardware.soundtrigger@2.0-core.so -> 
+f 644 3244 ./lib/android.hardware.media@1.0.so -> 
+f 644 324472 ./lib64/libevent.so -> 
+f 644 32456 ./firmware/a630_sqe.fw -> 
+f 644 324581 ./etc/camera/105_WindSing.png -> 
+f 644 324640 ./lib64/com.qti.feature2.rt.so -> 
+f 644 325 ./etc/vintf/manifest/android.hardware.wifi.supplicant.xml -> 
+f 644 325024 ./lib64/android.hardware.bluetooth.audio-V6-ndk.so -> 
+f 644 32688 ./lib64/camera/components/com.qti.node.formatconversion.so -> 
+f 644 327 ./etc/init/android.hardware.usb.gadget-service.qti.rc -> 
+f 644 327 ./etc/init/android.hardware.wifi.supplicant-service.rc -> 
+f 644 32728 ./lib64/libGPQTEEC_vendor.so -> 
+f 644 327808 ./lib64/com.qti.feature2.mfsr.so -> 
+f 644 32848 ./lib64/camera/com.qti.sensor.s5k2x5sp.so -> 
+f 644 3294576 ./lib/egl/libGLESv2_adreno.so -> 
+f 644 329544 ./lib64/android.hardware.graphics.composer@2.3.so -> 
+f 644 330 ./etc/vintf/manifest/bluetooth_audio.xml -> 
+f 644 33000 ./lib64/camera/components/com.qti.node.stich.so -> 
+f 644 33032 ./lib64/libscveObjectTracker_stub.so -> 
+f 644 33056 ./lib64/libqisl.so -> 
+f 644 33108 ./lib/libbatterylistener.so -> 
+f 644 33136 ./lib64/libcamxswprocessalgo.so -> 
+f 644 33208 ./lib64/camera/com.qti.eeprom.irs2381c_polar.so -> 
+f 644 3323664 ./lib64/hw/com.qti.chi.override.so -> 
+f 644 3324 ./etc/qcril_database/upgrade/other/8_version_update_ecc_table.sql -> 
+f 644 332552 ./lib64/vendor.qti.hardware.radio.qtiradio@2.1.so -> 
+f 644 33308 ./lib/rfsa/adsp/libdspCV_skel.so -> 
+f 644 33352 ./lib64/camera/components/com.qti.stats.pdlibwrapper.so -> 
+f 644 3336 ./lib/android.hardware.graphics.common@1.2.so -> 
+f 644 334348 ./lib/rfsa/adsp/libscveT2T_skel.so -> 
+f 644 33464 ./lib64/camera/components/com.qti.stats.afwrapper.so -> 
+f 644 33480 ./lib64/camera/components/com.qti.stats.aecwrapper.so -> 
+f 644 33536 ./lib64/libcacertclient.so -> 
+f 644 33576 ./lib/rfsa/adsp/libscveObjectSegmentation_skel.so -> 
+f 644 33576 ./lib64/camera/components/com.qtistatic.stats.pdlib.so -> 
+f 644 33616 ./lib64/libqcrildatactl.so -> 
+f 644 336816 ./lib64/hw/android.hardware.gnss@2.1-impl-qti.so -> 
+f 644 33736 ./firmware/ipa_fws.elf -> 
+f 644 338110 ./etc/camera/104_Meet.png -> 
+f 644 33828 ./lib/libeffectsconfig.so -> 
+f 644 338808 ./lib/android.hardware.media.omx@1.0.so -> 
+f 644 339 ./etc/vintf/manifest/android.hardware.cas@1.2-service.xml -> 
+f 644 339328 ./lib64/vendor.qti.hardware.data.dynamicdds@1.0.so -> 
+f 644 34054 ./etc/res/images/charger/battery_fail.png -> 
+f 644 3408144 ./lib64/libprotobuf-cpp-full-6.33.5.so -> 
+f 644 341 ./etc/init/vendor.qti.hardware.alarm@1.0-service.rc -> 
+f 644 341351 ./etc/camera/111_GreenOrange.png -> 
+f 644 341351 ./etc/camera/123_GreenOrange.png -> 
+f 644 342 ./etc/vintf/manifest/android.hardware.biometrics.fingerprint-service.xiaomi.xml -> 
+f 644 342032 ./lib64/libjpeg.so -> 
+f 644 342865 ./etc/camera/103_Fantasy.png -> 
+f 644 342865 ./etc/camera/126_Fantasy.png -> 
+f 644 342896 ./lib64/android.hardware.camera.device@1.0.so -> 
+f 644 34296 ./lib64/camera.device@3.3-impl.so -> 
+f 644 343536 ./lib64/vendor.qti.hardware.radio.qtiradio@2.6.so -> 
+f 644 34376 ./lib64/hw/vendor.xiaomi.hardware.misys@2.0-impl.so -> 
+f 644 343990 ./etc/camera/107_Central.png -> 
+f 644 344 ./etc/init/android.hardware.camera.provider@2.4-service_64.rc -> 
+f 644 3440 ./firmware/aw882xx_pid_2113_acf.bin -> 
+f 644 346952 ./lib64/libmemunreachable.so -> 
+f 644 347048 ./lib64/com.qualcomm.qti.imscmservice@2.1.so -> 
+f 644 34962 ./etc/libnfc-sn100.conf -> 
+f 644 3499 ./etc/aidl/hfp/hfp_codec_capabilities.xml -> 
+f 644 349922 ./etc/camera/102_SummerDay.png -> 
+f 644 349922 ./etc/camera/124_SummerDay.png -> 
+f 644 350752 ./lib64/nfc_nci_nxp_snxxx.so -> 
+f 644 351904 ./lib64/vendor.qti.hardware.radio.qtiradio@2.2.so -> 
+f 644 35328 ./lib64/libexthwplugin.so -> 
+f 644 353944 ./lib64/libarcsoft_hdr_detection.so -> 
+f 644 354 ./etc/sensors/hals.conf -> 
+f 644 3548 ./lib/libmulawdec.so -> 
+f 644 354896 ./lib64/com.qualcomm.qti.imscmservice@1.0.so -> 
+f 644 35496 ./lib64/libqdutils.so -> 
+f 644 355824 ./lib/libjpeg.so -> 
+f 644 355892 ./etc/camera/106_Lost.png -> 
+f 644 35640 ./lib64/libhfp.so -> 
+f 644 356576 ./lib64/camera/components/com.qti.stats.haf.so -> 
+f 644 35736 ./lib64/libeffects.so -> 
+f 644 3585 ./etc/sensors/config/sns_heart_rate.json -> 
+f 644 35880 ./lib64/android.hardware.power-V1-ndk.so -> 
+f 644 358808 ./lib/libaudioutils.so -> 
+f 644 359008 ./lib64/com.qti.feature2.rtmcx.so -> 
+f 644 35904 ./lib64/pixel-power-ext-V1-ndk.so -> 
+f 644 35920 ./lib64/vendor.nxp.nxpnfc_aidl-V1-ndk.so -> 
+f 644 359527 ./etc/camera/112_CyberPunk.png -> 
+f 644 36000 ./lib64/android.hardware.ir-V1-ndk.so -> 
+f 644 360104 ./lib64/camera.device@3.4-external-impl.so -> 
+f 644 360144 ./lib/libpasn.so -> 
+f 644 36016 ./lib64/android.hardware.memtrack-V1-ndk.so -> 
+f 644 360916 ./lib/libcapiv2vop.so -> 
+f 644 361352 ./lib64/com.qualcomm.qti.imscmservice@2.0.so -> 
+f 644 36216 ./lib64/android.hardware.audio@7.0-util.so -> 
+f 644 36296 ./lib/libbatching.so -> 
+f 644 364 ./etc/vintf/manifest/android.hardware.gnss@2.1-service-qti.xml -> 
+f 644 364504 ./lib64/camera/components/com.qti.stats.aecxcore.so -> 
+f 644 365 ./etc/init/init.time_daemon.rc -> 
+f 644 36560 ./lib64/libcamera_nn_stub.so -> 
+f 644 3656952 ./camera/fonts/MI+LanTing_GB+Outside+YS_V2.3_20160322.ttf -> 
+f 644 366 ./etc/vintf/manifest/nfc-service-nxp.xml -> 
+f 644 3665520 ./lib64/unnhal-acc-gpu.so -> 
+f 644 367272 ./lib64/android.hardware.gnss@1.1.so -> 
+f 644 367384 ./lib64/android.hardware.bluetooth.audio-impl.so -> 
+f 644 369696 ./lib64/libsl_fp_impl.so -> 
+f 644 37096 ./lib64/jcos_nq_client.so -> 
+f 644 371 ./etc/vintf/manifest/vendor.lineage.health-service.default.xml -> 
+f 644 371296 ./lib64/libprocessgroup.so -> 
+f 644 37136 ./lib64/libcamxexternalformatutils.so -> 
+f 644 3717 ./etc/init/netmgrd.rc -> 
+f 644 37176 ./lib64/camera/components/com.qti.node.swregistration.so -> 
+f 644 37216 ./lib64/camera/components/com.qti.node.memcpy.so -> 
+f 644 37328 ./lib64/com.qualcomm.mcx.linearmapper.so -> 
+f 644 37368 ./lib64/camera/components/com.qti.stats.hafoverride.so -> 
+f 644 37386 ./lib64/libpn557_fw.so -> 
+f 644 37400 ./lib64/camera/components/com.qti.camx.chiiqutils.so -> 
+f 644 374448 ./lib64/libscveObjectTracker.so -> 
+f 644 37560 ./lib64/libmfec.so -> 
+f 644 375616 ./lib64/lib-imsvtcore.so -> 
+f 644 37608 ./lib64/libmmcamera_bestats.so -> 
+f 644 37640 ./lib64/camera/components/com.qtistatic.stats.aec.so -> 
+f 644 37648 ./lib64/camera/components/com.qtistatic.stats.awb.so -> 
+f 644 37648 ./lib64/librmnetctl.so -> 
+f 644 37672 ./lib64/camera/components/com.qti.stats.awbwrapper.so -> 
+f 644 37760 ./lib64/libconfigdb.so -> 
+f 644 3786520 ./lib64/libarcsoft_high_dynamic_range.so -> 
+f 644 379232 ./lib64/vendor.qti.hardware.radio.ims@1.1.so -> 
+f 644 37968 ./lib64/libscveCommon.so -> 
+f 644 380 ./etc/qcril_database/upgrade/other/9_version_update_ecc_table.sql -> 
+f 644 38024 ./lib64/camera/components/com.qtistatic.stats.af.so -> 
+f 644 38080 ./lib64/libthermalclient.so -> 
+f 644 382 ./etc/qcril_database/upgrade/other/6_version_change_property_table_qcrilnr.sql -> 
+f 644 38216 ./lib64/libloc_socket.so -> 
+f 644 3832 ./lib/libvibratorutils.so -> 
+f 644 38360 ./lib64/libdpmqmihal.so -> 
+f 644 384 ./etc/thermald-devices.conf -> 
+f 644 386 ./etc/init/dataadpl.rc -> 
+f 644 3874968 ./lib64/camera/com.qti.tuned.veux_aac_ov16a1q.bin -> 
+f 644 388 ./etc/init/vendor.qti.hardware.dsp@1.0-service.rc -> 
+f 644 3882724 ./lib64/camera/com.qti.tuned.veux_sunny_ov16a1q.bin -> 
+f 644 389 ./etc/mkshrc -> 
+f 644 3916 ./lib/hw/local_time.default.so -> 
+f 644 39164 ./lib/egl/eglSubDriverAndroid.so -> 
+f 644 392096 ./lib64/libcamxfdengine.so -> 
+f 644 395592 ./etc/acdbdata/QRD/india/fs19xx/QRD_india_fs19xx_Headset_cal.acdb -> 
+f 644 3956 ./lib/android.hardware.health@1.0.so -> 
+f 644 396 ./etc/init/android.hardware.biometrics.fingerprint-service.xiaomi.rc -> 
+f 644 396624 ./lib/libyuv.so -> 
+f 644 39864 ./lib64/egl/libEGL_adreno.so -> 
+f 644 398984 ./lib64/vendor.qti.ims.rcsconfig@2.0.so -> 
+f 644 39912 ./lib/libspkrprot.so -> 
+f 644 3992 ./lib/android.hardware.audio.common@2.0.so -> 
+f 644 39920 ./lib64/libnetutils.so -> 
+f 644 39972 ./lib/hw/android.hardware.graphics.mapper@3.0-impl-qti-display.so -> 
+f 644 3998416 ./lib/rfsa/adsp/libbitml_nsp_skel.so -> 
+f 644 40000 ./lib64/hw/audio.usb.default.so -> 
+f 644 4004 ./etc/usb_compositions.conf -> 
+f 644 40080 ./lib64/android.hardware.boot-V1-ndk.so -> 
+f 644 4016 ./etc/thermal-extreme.conf -> 
+f 644 4016 ./etc/thermal-high.conf -> 
+f 644 4016 ./etc/thermal-nolimits.conf -> 
+f 644 40336 ./lib64/android.hardware.security.secureclock-V1-ndk.so -> 
+f 644 403528 ./lib64/libaudioutils.so -> 
+f 644 404332 ./lib/android.hardware.gnss@2.1.so -> 
+f 644 404688 ./lib64/android.hardware.graphics.composer@2.4.so -> 
+f 644 40512 ./etc/acdbdata/QRD/holi-qrdsku1-snd-card/QRD_SKU1_Global_cal.acdb -> 
+f 644 40592 ./lib64/libkeystore-engine-wifi-hidl.so -> 
+f 644 4070513 ./lib64/camera/com.qti.tuned.veux_sunny_s5khm2.bin -> 
+f 644 407144 ./lib64/libalLDC.so -> 
+f 644 4080 ./lib/android.hardware.common.fmq-V1-ndk.so -> 
+f 644 408976 ./lib/libssl.so -> 
+f 644 409064 ./lib64/camera/components/com.qti.eisv3.so -> 
+f 644 4095342 ./lib64/camera/com.qti.tuned.veux_aac_s5khm2.bin -> 
+f 644 41048 ./lib64/camera/components/com.qti.node.swcac.so -> 
+f 644 41183 ./app/CACertService/CACertService.apk -> 
+f 644 412 ./etc/init/ims_rtp_daemon.rc -> 
+f 644 413432 ./lib64/libperfmgr.so -> 
+f 644 41360 ./lib64/camera/components/com.qti.node.swpreprocess.so -> 
+f 644 41584 ./lib64/camera/components/com.qti.node.mimovie.so -> 
+f 644 416384 ./etc/acdbdata/QRD/global/fs19xx/QRD_global_fs19xx_Headset_cal.acdb -> 
+f 644 416385 ./etc/acdbdata/QRD/global/aw882xx/QRD_global_aw882xx_Headset_cal.acdb -> 
+f 644 416385 ./etc/acdbdata/QRD/india/aw882xx/QRD_india_aw882xx_Headset_cal.acdb -> 
+f 644 41656 ./lib64/libqllengine.so -> 
+f 644 417864 ./lib64/libipebpsstriping170.so -> 
+f 644 417880 ./lib64/libipebpsstriping.so -> 
+f 644 41816 ./lib64/libmmcamera_lscv35.so -> 
+f 644 41824 ./lib64/camera/components/com.qti.stats.tracker.so -> 
+f 644 41824 ./lib64/hw/vendor.qti.hardware.btconfigstore@2.0-impl.so -> 
+f 644 41880 ./lib64/camera/components/com.mi.node.mipitounpacketraw.so -> 
+f 644 41886 ./etc/acdbdata/QRD/india/fs19xx/QRD_india_fs19xx_Global_cal.acdb -> 
+f 644 419 ./etc/camera/com.xiaomi.dcal.wu.golden_i -> 
+f 644 419 ./etc/camera/com.xiaomi.dcal.wu.golden_ii -> 
+f 644 419 ./etc/camera/com.xiaomi.dcal.wu.golden_in_i -> 
+f 644 4191 ./etc/IPACM_cfg.xml -> 
+f 644 41928 ./lib64/libdisplayskuutils.so -> 
+f 644 4196 ./camera/fonts/MIUI_Time.ttf -> 
+f 644 4196 ./lib/libvndfwk_detect_jni.qti.so -> 
+f 644 41992 ./lib64/libaidenoiser.so -> 
+f 644 42037 ./etc/acdbdata/QRD/global/aw882xx/QRD_global_aw882xx_Global_cal.acdb -> 
+f 644 42037 ./etc/acdbdata/QRD/india/aw882xx/QRD_india_aw882xx_Global_cal.acdb -> 
+f 644 42100 ./lib/mediadrm/libdrmclearkeyplugin.so -> 
+f 644 42124 ./etc/acdbdata/QRD/global/fs19xx/QRD_global_fs19xx_Global_cal.acdb -> 
+f 644 42226 ./etc/media_profiles_blair.xml -> 
+f 644 423184 ./lib64/vendor.qti.gnss@1.2.so -> 
+f 644 42328 ./lib64/libqmi_csi.so -> 
+f 644 423432 ./lib64/libsdm-color.so -> 
+f 644 42436 ./lib/hw/android.hardware.soundtrigger@2.3-impl.so -> 
+f 644 4275624 ./lib64/libarcsoft_dualcam_refocus_image.so -> 
+f 644 42768 ./lib64/hw/vendor.xiaomi.hardware.misys@1.0-impl.so -> 
+f 644 431000 ./lib64/vendor.qti.hardware.radio.qtiradio@2.5.so -> 
+f 644 4317 ./etc/init/hw/init.qti.kernel.rc -> 
+f 644 432512 ./lib/android.hardware.media.c2@1.0.so -> 
+f 644 432956 ./lib/libsfplugin_ccodec_utils.so -> 
+f 644 43328 ./lib64/hw/vendor.xiaomi.hardware.misys@3.0-impl.so -> 
+f 644 43424 ./lib64/libqmi_client_qmux.so -> 
+f 644 43508 ./lib/libgrallocutils.so -> 
+f 644 43528 ./lib64/libcap.so -> 
+f 644 439 ./etc/qcril_database/upgrade/other/2_version_add_wps_config_qcrilnr.sql -> 
+f 644 4391024 ./lib64/libswregistrationalgo.so -> 
+f 644 440520 ./lib64/libui.so -> 
+f 644 44130 ./etc/audio/sku_holi/sound_trigger_platform_info.xml -> 
+f 644 4417184 ./lib64/libmorpho_Lowlight.so -> 
+f 644 44176 ./lib64/android.system.suspend-V1-ndk.so -> 
+f 644 442 ./etc/sensors/config/sns_ccd_v2_walk.json -> 
+f 644 443088 ./lib64/libloc_api_v02.so -> 
+f 644 44408 ./lib64/android.hardware.graphics.allocator-V2-ndk.so -> 
+f 644 445928 ./lib64/com.qti.feature2.generic.so -> 
+f 644 447 ./etc/qcril_database/upgrade/config/8.0_config.sql -> 
+f 644 447496 ./lib64/vendor.qti.gnss@3.0.so -> 
+f 644 4481504 ./lib64/libcamxfacialfeatures.so -> 
+f 644 4501488 ./lib64/egl/libGLESv2_adreno.so -> 
+f 644 45296 ./lib64/libdrmfs.so -> 
+f 644 45352 ./lib64/camera/components/com.qti.node.dummyrtb.so -> 
+f 644 454 ./etc/init/android.hardware.neuralnetworks@1.3-service-qti.rc -> 
+f 644 45408 ./lib64/libQSEEComAPI.so -> 
+f 644 45452 ./lib/android.hardware.audio.common@7.0-enums.so -> 
+f 644 45496 ./lib/libqcodec2_platform.so -> 
+f 644 45536 ./lib64/librcmask.so -> 
+f 644 456568 ./lib64/android.hardware.neuralnetworks@1.2.so -> 
+f 644 45696 ./lib64/libcom.qti.chinodeutils.so -> 
+f 644 457616 ./lib64/android.hardware.drm@1.2.so -> 
+f 644 458 ./etc/init/android.hardware.health-service.qti.rc -> 
+f 644 45896 ./lib64/libminksocket.so -> 
+f 644 459 ./etc/qcril_database/upgrade/other/10_version_update_ecc_table.sql -> 
+f 644 460 ./etc/vintf/manifest/android.hardware.neuralnetworks@1.3-service-qti.xml -> 
+f 644 46048 ./lib64/ls_nq_client.so -> 
+f 644 461416 ./lib64/android.hardware.drm@1.0.so -> 
+f 644 46192 ./lib64/camera/components/com.qti.node.swec.so -> 
+f 644 46212 ./lib/liba2dpoffload.so -> 
+f 644 46280 ./lib64/libofflinedump.so -> 
+f 644 46302 ./etc/audio/sku_holi/audio_platform_info_qrd.xml -> 
+f 644 46384 ./lib64/libos.so -> 
+f 644 46440 ./lib64/libminkdescriptor.so -> 
+f 644 4645 ./etc/selinux/vendor_seapp_contexts -> 
+f 644 46616 ./lib/soundfx/libdynproc.so -> 
+f 644 466284 ./lib/libcapiv2svacnn.so -> 
+f 644 468048 ./lib64/liblowi_client.so -> 
+f 644 46856 ./lib64/librpmb.so -> 
+f 644 46952 ./lib64/vendor.dolby.hardware.dms@2.0-impl.so -> 
+f 644 469608 ./lib64/libsdmcore.so -> 
+f 644 473 ./etc/init/android.hardware.usb-service.qti.rc -> 
+f 644 4736 ./lib/android.hardware.camera.common@1.0.so -> 
+f 644 47408 ./lib64/vendor.qti.qspmhal@1.0-impl.so -> 
+f 644 47616 ./lib64/libQTEEConnector_vendor.so -> 
+f 644 477 ./etc/init/dpmQmiMgr.rc -> 
+f 644 477 ./etc/init/imsdaemon.rc -> 
+f 644 477 ./etc/vintf/manifest/vendor.qti.diag.hal.service.xml -> 
+f 644 478192 ./lib64/lib-imsservice.so -> 
+f 644 47896 ./lib64/libspkrprot.so -> 
+f 644 48040 ./lib64/libtinyalsa.so -> 
+f 644 4808 ./etc/libnfc-nci-pn557.conf -> 
+f 644 481936 ./lib64/com.qualcomm.qti.uceservice@2.2.so -> 
+f 644 482160 ./lib/libwifi-hal-qcom.so -> 
+f 644 48296 ./lib64/android.hardware.usb.gadget-V1-ndk.so -> 
+f 644 48412416 ./lib64/libmibokeh_712.so -> 
+f 644 48528 ./lib64/libeffectsconfig.so -> 
+f 644 485572 ./lib/libcodec2_soft_common.so -> 
+f 644 48752 ./lib64/android.hardware.biometrics.common-V4-ndk.so -> 
+f 644 4900 ./etc/selinux/vendor_service_contexts -> 
+f 644 4901 ./etc/qcril_database/upgrade/other/4_version_update_ecc_table_qcrilnr.sql -> 
+f 644 490168 ./lib64/android.hardware.neuralnetworks@1.3.so -> 
+f 644 4911 ./etc/fstab.default -> 
+f 644 492936 ./lib/libhidlbase.so -> 
+f 644 49456 ./lib64/camera/components/com.qti.node.depth.so -> 
+f 644 4949 ./firmware/aw8624_haptic.bin -> 
+f 644 496752 ./lib64/libqcrilNrFramework.so -> 
+f 644 498440 ./lib64/android.hardware.media.omx@1.0.so -> 
+f 644 498928 ./lib64/libprotobuf-cpp-lite-3.9.1.so -> 
+f 644 49976 ./lib64/camera/components/com.qti.node.customhwnode.so -> 
+f 644 50040 ./lib64/se_nq_extn_client.so -> 
+f 644 50056 ./lib64/camera/components/com.qti.stats.asd.so -> 
+f 644 50080 ./lib64/camera/components/com.qti.stats.pdlibsony.so -> 
+f 644 50320 ./lib64/libqrtrclient.so -> 
+f 644 50344 ./lib64/libnetmgr_common.so -> 
+f 644 504848 ./etc/acdbdata/QRD/holi-qrdsku1-snd-card/QRD_SKU1_workspaceFile.qwsp -> 
+f 644 507 ./etc/sensors/config/sns_tilt_sw_enabled.json -> 
+f 644 50706440 ./lib64/libarcsoft_super_night_raw.so -> 
+f 644 507304 ./lib64/com.qualcomm.qti.uceservice@2.1.so -> 
+f 644 50752 ./lib64/libtrustedapploader.so -> 
+f 644 50820 ./lib/soundfx/libmisoundfx.so -> 
+f 644 51144 ./lib64/hw/vendor.qti.hardware.bluetooth_sar@1.1-impl.so -> 
+f 644 51176 ./lib64/libxml.so -> 
+f 644 5127 ./etc/audio/sku_holi/audio_io_policy.conf -> 
+f 644 51392 ./lib64/libcamxqsatalgo.so -> 
+f 644 51704 ./lib64/libjson.so -> 
+f 644 517440 ./etc/acdbdata/QRD/india/fs19xx/QRD_india_fs19xx_workspaceFile.qwsp -> 
+f 644 519608 ./lib64/libpasn.so -> 
+f 644 520 ./etc/elliptic_sensor.xml -> 
+f 644 520656 ./lib64/libdlbdsservice.so -> 
+f 644 52120 ./lib64/vendor.qti.hardware.vibratorOL.impl.so -> 
+f 644 521576 ./lib64/hw/vendor.qti.gnss@4.0-impl.so -> 
+f 644 52280 ./lib64/libgpu_tonemapper.so -> 
+f 644 52304 ./lib64/libsdmutils.so -> 
+f 644 524 ./etc/init/android.hardware.audio.service.rc -> 
+f 644 5242 ./etc/permissions/handheld_core_hardware.xml -> 
+f 644 52464 ./lib64/vendor.lineage.health-V2-ndk.so -> 
+f 644 525376 ./lib64/camera/components/com.qti.stats.awb.so -> 
+f 644 52584 ./lib/libgralloctypes.so -> 
+f 644 527 ./etc/init/qmipriod.rc -> 
+f 644 527 ./etc/sensors/config/sns_amd_sw_enabled.json -> 
+f 644 528912 ./lib64/android.hardware.wifi-V4-ndk.so -> 
+f 644 5296 ./lib64/libmpbase.so -> 
+f 644 529968 ./lib/android.hardware.gnss@2.0.so -> 
+f 644 53144 ./lib64/libgeofencing.so -> 
+f 644 531968 ./etc/acdbdata/QRD/global/aw882xx/QRD_global_aw882xx_workspaceFile.qwsp -> 
+f 644 532112 ./etc/acdbdata/QRD/india/aw882xx/QRD_india_aw882xx_workspaceFile.qwsp -> 
+f 644 532656 ./etc/acdbdata/QRD/global/fs19xx/QRD_global_fs19xx_workspaceFile.qwsp -> 
+f 644 53284 ./lib/mediacas/libclearkeycasplugin.so -> 
+f 644 533144 ./lib64/sensors.ssc.so -> 
+f 644 5352 ./etc/aidl/le_audio/aidl_audio_set_configurations.bfbs -> 
+f 644 535808 ./lib64/camera/components/com.qti.stats.pdlib.so -> 
+f 644 53840 ./lib64/camera/components/com.qti.node.fcv.so -> 
+f 644 54022 ./etc/camera/model/depth_model/capture_policy -> 
+f 644 54032 ./lib64/camera/components/com.qti.node.swpdpc.so -> 
+f 644 5404 ./etc/sensors/config/veux_qrd_qmc6308.json -> 
+f 644 5408 ./lib/hw/vibrator.default.so -> 
+f 644 54152 ./lib64/camera/components/com.qti.node.ml.so -> 
+f 644 541792 ./etc/camera/model/cap_model/ldc_cap_cache -> 
+f 644 541792 ./etc/camera/model/pre_model/ldc_pre_cache -> 
+f 644 543880 ./lib64/com.qualcomm.qti.uceservice@2.0.so -> 
+f 644 54416 ./lib64/libqcodec2_base.so -> 
+f 644 54536 ./lib64/camera/components/com.qti.stats.cnndriver.so -> 
+f 644 54552 ./lib64/hw/vendor.qti.hardware.soter@1.0-impl.so -> 
+f 644 54656 ./lib64/libthreadutils.so -> 
+f 644 5474 ./etc/sensors/config/strait_default_sensors.json -> 
+f 644 5475 ./etc/sensors/config/holi_default_sensors.json -> 
+f 644 547656 ./lib/libc2d30_bltlib.so -> 
+f 644 548668 ./lib/soundfx/libswvqe.so -> 
+f 644 5496 ./lib/libhardware.so -> 
+f 644 55016 ./lib64/libdeccfg.so -> 
+f 644 550452 ./etc/camera/model/rt_model/preview_cache -> 
+f 644 55080 ./lib64/lib-rtpcommon.so -> 
+f 644 55172 ./lib/android.hidl.memory.token@1.0.so -> 
+f 644 552 ./etc/init/vendor.qti.qspmhal@1.0-service.rc -> 
+f 644 55200 ./lib64/android.hardware.secure_element@1.0-impl.so -> 
+f 644 55216 ./lib64/libofflinelog.so -> 
+f 644 553 ./etc/sensors/sns_reg_config -> 
+f 644 55400 ./lib64/hw/vendor.qti.hardware.qseecom@1.0-impl.so -> 
+f 644 55520 ./lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so -> 
+f 644 55560 ./lib64/hw/vendor.qti.esepowermanager@1.1-impl.so -> 
+f 644 5561284 ./camera/fonts/MFYueYuan-Regular.ttf -> 
+f 644 5566756 ./lib/rfsa/adsp/libbitml_nsp_v2_skel.so -> 
+f 644 556992 ./lib64/android.hardware.gnss@2.1.so -> 
+f 644 56152 ./lib64/libqservice.so -> 
+f 644 562 ./etc/init/port-bridge.rc -> 
+f 644 564 ./etc/qcril_database/upgrade/other/15_version_update_ecc_table.sql -> 
+f 644 564 ./etc/qcril_database/upgrade/other/19_version_update_ecc_table.sql -> 
+f 644 564464 ./lib/libbinder.so -> 
+f 644 56533 ./etc/data/dsi_config.xml -> 
+f 644 56632 ./lib64/soundfx/libqcompostprocbundle.so -> 
+f 644 56648 ./lib64/android.hardware.radio.sap-V1-ndk.so -> 
+f 644 569672 ./lib64/lib-imscommon.so -> 
+f 644 5704 ./gpu/kbc/sequence_manifest.bin -> 
+f 644 5704 ./lib/libwifi-hal-ctrl.so -> 
+f 644 571 ./etc/init/dataqti.rc -> 
+f 644 57260 ./lib/android.hardware.graphics.allocator@4.0.so -> 
+f 644 57368 ./lib64/libbatching.so -> 
+f 644 5753 ./etc/gnss_antenna_info.conf -> 
+f 644 576124 ./lib/libcodec2_vndk.so -> 
+f 644 577160 ./lib64/libmmcamera_mfnr_t4.so -> 
+f 644 57720 ./lib64/camera/components/com.qti.node.dummysat.so -> 
+f 644 57888 ./lib64/libloc_api_wds.so -> 
+f 644 579656 ./lib64/vendor.goodix.hardware.biometrics.fingerprint@2.1.so -> 
+f 644 580184 ./lib64/libSuperSensor.so -> 
+f 644 582480 ./lib64/com.qti.feature2.gs.kamorta.so -> 
+f 644 58288 ./lib64/camera/components/com.qti.node.swaidenoiser.so -> 
+f 644 58304 ./lib64/camera/components/com.jiigan.node.realtimebokeh.so -> 
+f 644 58388 ./lib/libdmabufheap.so -> 
+f 644 58412 ./lib/rfsa/adsp/libapps_mem_heap.so -> 
+f 644 5846180 ./camera/fonts/FZMiaoWuJW.ttf -> 
+f 644 584640 ./lib64/libmialgoengine.so -> 
+f 644 585704 ./lib64/libmmcamera_mfnr.so -> 
+f 644 586744 ./lib64/com.qti.feature2.gs.mannar.so -> 
+f 644 58768 ./lib64/camera/components/com.qti.node.remosaic.so -> 
+f 644 5892 ./etc/audio/sku_holi/default_volume_tables.xml -> 
+f 644 58968 ./lib64/camera/com.qti.sensormodule.veux_aac_gc02m1.bin -> 
+f 644 58973 ./lib64/camera/com.qti.sensormodule.veux_ofilm_gc02m1.bin -> 
+f 644 59152 ./lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so -> 
+f 644 59160 ./lib/libcodec2_hal_common.so -> 
+f 644 59224 ./lib64/libqmi_cci.so -> 
+f 644 5959 ./etc/sensors/config/veux_qrd_ak991x.json -> 
+f 644 59676 ./lib/libdrc.so -> 
+f 644 5973089 ./etc/camera/model/cap_model/ldc_cap_model -> 
+f 644 5973089 ./etc/camera/model/pre_model/ldc_pre_model -> 
+f 644 598 ./etc/sensors/config/sns_aod.json -> 
+f 644 599 ./etc/init/hostapd.android.rc -> 
+f 644 60004 ./lib/libadreno_utils.so -> 
+f 644 60108 ./lib/android.hidl.allocator@1.0.so -> 
+f 644 6011 ./etc/libnfc-nci-sn100.conf -> 
+f 644 601384 ./lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so -> 
+f 644 60176 ./lib64/hw/android.hardware.graphics.mapper@3.0-impl-qti-display.so -> 
+f 644 60240 ./lib64/libqcrilNrLogger.so -> 
+f 644 60304 ./lib/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so -> 
+f 644 6034 ./etc/sensors/config/sns_diag_filter.json -> 
+f 644 60352 ./lib64/libkeymasterutils.so -> 
+f 644 603696 ./lib64/vendor.qti.hardware.radio.ims@1.2.so -> 
+f 644 60376 ./lib64/liba2dpoffload.so -> 
+f 644 60440 ./lib/libgralloccore.so -> 
+f 644 6060 ./lib/librilutils.so -> 
+f 644 60604 ./lib/android.hardware.media.bufferpool2-V2-ndk.so -> 
+f 644 60780 ./lib/vendor.qti.qspmhal@1.0.so -> 
+f 644 608040 ./lib64/soundfx/libswvqe.so -> 
+f 644 60856 ./lib64/android.hardware.thermal-V1-ndk.so -> 
+f 644 60976 ./lib64/mediadrm/libdrmclearkeyplugin.so -> 
+f 644 61332 ./lib/android.hardware.graphics.allocator@2.0.so -> 
+f 644 61432 ./lib/android.hardware.graphics.allocator@3.0.so -> 
+f 644 614684 ./lib/rfsa/adsp/libfastcvdsp_skel.so -> 
+f 644 61488241 ./etc/camera/model/depth_model/capture_model -> 
+f 644 615628 ./lib/libadreno_app_profiles.so -> 
+f 644 618 ./etc/qcril_database/upgrade/config/9.0_config.sql -> 
+f 644 61880 ./lib/libcutils.so -> 
+f 644 619 ./etc/qcril_database/upgrade/config/10.0_config.sql -> 
+f 644 6204 ./lib/soundfx/libqcomvoiceprocessing.so -> 
+f 644 620712 ./lib64/libalCFR.so -> 
+f 644 621456 ./lib64/libssl.so -> 
+f 644 6223 ./etc/selinux/vndservice_contexts -> 
+f 644 622760 ./lib64/lib-rtpcore.so -> 
+f 644 6239 ./etc/media_blair/video_system_specs.json -> 
+f 644 62408 ./lib64/camera/components/com.qti.node.swlsc.so -> 
+f 644 62456 ./lib64/libQTEEConnector_listener.so -> 
+f 644 626281 ./etc/selinux/plat_pub_versioned.cil -> 
+f 644 628 ./etc/sensors/config/strait_dynamic_sensors.json -> 
+f 644 628540 ./lib/hw/audio.primary.holi.so -> 
+f 644 628672 ./lib64/hw/android.hardware.radio-library.compat.so -> 
+f 644 629944 ./lib64/libyuv.so -> 
+f 644 6303 ./etc/sensors/config/sns_ccd.json -> 
+f 644 6304 ./etc/bpf/filterPowerSupplyEvents.o -> 
+f 644 630952 ./lib64/android.hardware.media.c2@1.0.so -> 
+f 644 631 ./etc/sensors/config/sns_mag_cal.json -> 
+f 644 632704 ./lib64/vendor.qti.hardware.radio.ims@1.3.so -> 
+f 644 63368 ./lib64/libcodec2_store_dolby.so -> 
+f 644 63384 ./lib64/liblocationservice_glue.so -> 
+f 644 6341784 ./lib64/libfastcvopt.so -> 
+f 644 637282 ./etc/acdbdata/QRD/holi-qrdsku1-snd-card/QRD_SKU1_Speaker_cal.acdb -> 
+f 644 63744 ./lib64/hw/android.hardware.soundtrigger@2.3-impl.so -> 
+f 644 63868 ./lib/android.hardware.power@1.0.so -> 
+f 644 639720 ./lib64/libdsi_netctrl.so -> 
+f 644 640 ./etc/init/boringssl_self_test.rc -> 
+f 644 641848 ./lib/android.hardware.audio@7.0.so -> 
+f 644 642 ./etc/vintf/manifest/vendor.qti.hardware.display.allocator-service.xml -> 
+f 644 64320 ./lib/libcodec2_hidl_plugin.so -> 
+f 644 644664 ./lib64/libwifi-hal-qcom.so -> 
+f 644 644800 ./lib64/libalhLDC.so -> 
+f 644 645 ./etc/sensors/config/sns_wrist_pedo.json -> 
+f 644 64564 ./lib/android.hardware.gnss.measurement_corrections@1.1.so -> 
+f 644 647 ./etc/default-permissions/com.qualcomm.qti.cne.xml -> 
+f 644 64836 ./lib/libbt-vendor.so -> 
+f 644 650 ./etc/qcril_database/upgrade/other/1_version_intro_qcrilnr.sql -> 
+f 644 65408 ./lib/android.hardware.cas.native@1.0.so -> 
+f 644 656776 ./lib64/android.hardware.wifi.supplicant-V5-ndk.so -> 
+f 644 657344 ./lib64/libsfplugin_ccodec_utils.so -> 
+f 644 6584 ./etc/selinux/vendor_mac_permissions.xml -> 
+f 644 659264 ./lib64/libwifi-hal.so -> 
+f 644 660 ./etc/vintf/manifest/android.hardware.graphics.mapper-impl-qti-display.xml -> 
+f 644 660152 ./lib64/hw/audio.primary.holi.so -> 
+f 644 66208 ./lib64/libqcrilNrQtiMutex.so -> 
+f 644 66401 ./lib64/hw/fingerprint.goodix.default.so -> 
+f 644 665088 ./lib64/com.qualcomm.qti.uceservice@2.3.so -> 
+f 644 66856 ./lib64/com.qti.stats.common.so -> 
+f 644 670 ./etc/qcril_database/upgrade/config/7.0_config.sql -> 
+f 644 670392 ./lib64/vendor.qti.gnss@4.0.so -> 
+f 644 67104 ./lib/android.system.keystore2-V1-ndk.so -> 
+f 644 67105 ./lib64/hw/fingerprint.silead.default.so -> 
+f 644 6712 ./firmware/a615_zap.b01 -> 
+f 644 673 ./etc/qcril_database/upgrade/other/22_version_update_ecc_table.sql -> 
+f 644 673000 ./lib64/libft2vendor.so -> 
+f 644 67380 ./lib/rfsa/adsp/libhdr_skel.so -> 
+f 644 677 ./etc/aconfig_flags.pb -> 
+f 644 67756 ./lib/android.hardware.power@1.1.so -> 
+f 644 680664 ./lib64/libc2d30_bltlib.so -> 
+f 644 6808 ./firmware/ipa_fws.b01 -> 
+f 644 68152 ./lib64/libgrallocutils.so -> 
+f 644 68192 ./lib64/android.hardware.audio.common@7.0-enums.so -> 
+f 644 68248 ./lib/android.hardware.power@1.2.so -> 
+f 644 685457 ./lib64/libdolbyvision.so -> 
+f 644 68577 ./lib64/libnotifyaudiohal.so -> 
+f 644 6860 ./firmware/a615_zap.mdt -> 
+f 644 6864 ./etc/camera/sceneDetection.xml -> 
+f 644 68768 ./lib64/libhexagon_nn_stub.so -> 
+f 644 688 ./etc/ssg/ta_config.json -> 
+f 644 68832 ./lib64/vendor.qti.imsrtpservice@3.0-service-Impl.so -> 
+f 644 688440 ./lib64/vendor.qti.hardware.radio.ims@1.4.so -> 
+f 644 690 ./etc/init/qcrilNrd.rc -> 
+f 644 690 ./etc/vintf/manifest/vendor.qti.gnss@4.0-service.xml -> 
+f 644 69048 ./lib64/android.hardware.usb-V3-ndk.so -> 
+f 644 69152 ./lib/android.hardware.audio.common@7.0.so -> 
+f 644 69296 ./lib64/android.hardware.health-V5-ndk.so -> 
+f 644 69296 ./lib64/android.hardware.nfc-V1-ndk.so -> 
+f 644 69456 ./lib64/qtiril-utils.so -> 
+f 644 698 ./etc/cne/mwqem.conf -> 
+f 644 69860 ./lib/android.hardware.graphics.mapper@2.0.so -> 
+f 644 69904 ./lib64/libopestriping.so -> 
+f 644 69996 ./lib/rfsa/adsp/misound_res_headphone.bin -> 
+f 644 7 ./etc/selinux/genfs_labels_version.txt -> 
+f 644 7 ./etc/selinux/plat_sepolicy_vers.txt -> 
+f 644 7000 ./etc/acdbdata/QRD/global/fs19xx/QRD_global_fs19xx_Hdmi_cal.acdb -> 
+f 644 7000 ./etc/acdbdata/QRD/holi-qrdsku1-snd-card/QRD_SKU1_Hdmi_cal.acdb -> 
+f 644 7001 ./etc/acdbdata/QRD/global/aw882xx/QRD_global_aw882xx_Hdmi_cal.acdb -> 
+f 644 7001 ./etc/acdbdata/QRD/india/aw882xx/QRD_india_aw882xx_Hdmi_cal.acdb -> 
+f 644 7002 ./etc/acdbdata/QRD/india/fs19xx/QRD_india_fs19xx_Hdmi_cal.acdb -> 
+f 644 702 ./etc/res/values/charger/animation.txt -> 
+f 644 7020 ./firmware/ipa_fws.mdt -> 
+f 644 7024 ./lib/libion.so -> 
+f 644 703212 ./lib/soundfx/libaudiopreprocessing.so -> 
+f 644 70324 ./lib/libdisplayconfig.qti.so -> 
+f 644 70528 ./lib64/libaoa.so -> 
+f 644 7068 ./lib/android.hardware.audio.effect@7.0-util.so -> 
+f 644 70684 ./lib/libz.so -> 
+f 644 708208 ./lib64/unnhal-acc-hvx.so -> 
+f 644 708776 ./lib64/vendor.qti.hardware.radio.ims@1.0.so -> 
+f 644 71245 ./lib64/camera/com.qti.sensormodule.veux_aac_imx355.bin -> 
+f 644 71252 ./lib64/camera/com.qti.sensormodule.veux_qtech_imx355.bin -> 
+f 644 7126 ./etc/sap.conf -> 
+f 644 716800 ./etc/acdbdata/nn_ns_models/fai__2.0.0_0.1__3.0.0_0.0__eai_1.00.pmd -> 
+f 644 7172 ./lib/android.hardware.audio.common-util.so -> 
+f 644 71824 ./lib64/egl/eglSubDriverAndroid.so -> 
+f 644 719676 ./lib/egl/libq3dtools_esx.so -> 
+f 644 721840 ./lib64/libunwindstack.so -> 
+f 644 722642 ./lib64/camera/com.qti.sensormodule.veux_ofilm_s5kgw3.bin -> 
+f 644 72288 ./lib64/libcdfw_remote_api.so -> 
+f 644 723 ./etc/qcril_database/upgrade/other/11_version_update_ecc_table.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/12.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/13.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/14.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/15.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/16.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/17.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/18.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/19.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/20.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/21.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/22.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/23.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/24.0_config.sql -> 
+f 644 724 ./etc/qcril_database/upgrade/config/25.0_config.sql -> 
+f 644 72640 ./lib64/libbitmlenginev2.so -> 
+f 644 728328 ./lib64/libhidlbase.so -> 
+f 644 729080 ./lib/rfsa/adsp/capi_v2_dap_cpdp.so -> 
+f 644 73044 ./lib/liblocation_api.so -> 
+f 644 730816 ./lib64/libcodec2_soft_common.so -> 
+f 644 73136 ./lib/android.hardware.camera.device@3.3.so -> 
+f 644 734 ./etc/sensors/config/sns_amd.json -> 
+f 644 73480 ./lib64/android.hardware.wifi.hostapd-V3-ndk.so -> 
+f 644 735488 ./lib64/com.qti.feature2.gs.sdm865.so -> 
+f 644 735952 ./lib64/vendor.qti.hardware.radio.ims@1.5.so -> 
+f 644 73604 ./lib/android.hardware.graphics.mapper@2.1.so -> 
+f 644 739040 ./lib64/com.qti.feature2.gs.kodiak.so -> 
+f 644 739576 ./lib64/com.qti.feature2.gs.cedros.so -> 
+f 644 739576 ./lib64/com.qti.feature2.gs.sm8350.so -> 
+f 644 74056 ./lib64/libbinderdebug.so -> 
+f 644 744 ./etc/aidl/le_audio/aidl_audio_set_scenarios.bfbs -> 
+f 644 745 ./etc/permissions/android.software.midi.xml -> 
+f 644 74560 ./lib64/libmmcamera_pdpc.so -> 
+f 644 74784 ./lib64/camera/components/com.qti.node.swbestats.so -> 
+f 644 7495400 ./lib64/camera/com.qti.tuned.veux_ofilm_s5kgw3.bin -> 
+f 644 751992 ./lib64/android.hardware.gnss@2.0.so -> 
+f 644 753 ./etc/permissions/android.software.verified_boot.xml -> 
+f 644 75304 ./lib64/libsdm-colormgr-algo.so -> 
+f 644 75568 ./lib64/libmmcamera_cac3.so -> 
+f 644 756760 ./lib64/lib-imsdpl.so -> 
+f 644 76160 ./lib64/libjnihelper.so -> 
+f 644 762 ./overlay/config/config.xml -> 
+f 644 76656 ./lib/android.hardware.camera.provider@2.4-external.so -> 
+f 644 76680 ./lib64/vendor.xiaomi.hardware.misys@4.0.so -> 
+f 644 768168 ./lib64/libgf_ca.so -> 
+f 644 77316 ./lib/libOpenCL.so -> 
+f 644 777776 ./lib64/com.qti.chiusecaseselector.so -> 
+f 644 777920 ./lib/libxml2.so -> 
+f 644 77888 ./lib64/mediacas/libclearkeycasplugin.so -> 
+f 644 77936 ./lib/vendor.qti.hardware.display.mapper@3.0.so -> 
+f 644 78080 ./lib64/soundfx/libdynproc.so -> 
+f 644 781228 ./lib/android.hardware.gnss@1.0.so -> 
+f 644 783792 ./lib64/hw/libgf_hal.so -> 
+f 644 786 ./etc/sensors/config/sns_cm.json -> 
+f 644 78708 ./lib/android.hardware.graphics.mapper@3.0.so -> 
+f 644 78892 ./lib/libtinyxml2.so -> 
+f 644 7920 ./etc/izat.conf -> 
+f 644 79256 ./lib64/libaidenoiserv2.so -> 
+f 644 79344 ./lib/android.hardware.soundtrigger@2.2.so -> 
+f 644 79360 ./lib/hw/vendor.qti.hardware.bluetooth_audio@2.1-impl.so -> 
+f 644 79512 ./lib64/libtfestriping.so -> 
+f 644 79584 ./lib64/soundfx/libmisoundfx.so -> 
+f 644 796357 ./gpu/kbc/unified_ksqs.bin -> 
+f 644 79700 ./lib/libbluetooth_audio_session.so -> 
+f 644 79808 ./lib64/camera/components/com.qti.node.swmfnr.so -> 
+f 644 7998 ./etc/sensors/config/veux_qrd_icm4x6xx.json -> 
+f 644 800 ./etc/permissions/android.hardware.telephony.euicc.xml -> 
+f 644 80184 ./lib64/ftm_fm_lib.so -> 
+f 644 803473 ./etc/acdbdata/QRD/holi-qrdsku1-snd-card/QRD_SKU1_Handset_cal.acdb -> 
+f 644 804 ./etc/permissions/android.hardware.sensor.compass.xml -> 
+f 644 804 ./etc/sensors/config/sns_tilt.json -> 
+f 644 806 ./etc/permissions/android.hardware.sensor.gyroscope.xml -> 
+f 644 806 ./etc/qcril_database/upgrade/other/16_version_update_ecc_table.sql -> 
+f 644 807320 ./etc/acdbdata/QRD/india/fs19xx/QRD_india_fs19xx_Speaker_cal.acdb -> 
+f 644 80900 ./lib/vendor.qti.hardware.display.mapper@2.0.so -> 
+f 644 809688 ./lib/rfsa/adsp/libcamera_nn_skel.so -> 
+f 644 811 ./etc/permissions/android.hardware.sensor.stepdetector.xml -> 
+f 644 81257 ./lib64/c2.dolby.store.so -> 
+f 644 81352 ./lib64/libadreno_utils.so -> 
+f 644 8136 ./lib/soundfx/libasphere.so -> 
+f 644 81448 ./lib64/android.hardware.radio.ims-V4-ndk.so -> 
+f 644 815 ./etc/permissions/android.hardware.sensor.proximity.xml -> 
+f 644 816 ./etc/permissions/android.hardware.sensor.light.xml -> 
+f 644 81632 ./lib64/libgralloccore.so -> 
+f 644 818 ./etc/permissions/android.hardware.sensor.stepcounter.xml -> 
+f 644 81984 ./lib64/vendor.qti.hardware.display.allocator@4.0.so -> 
+f 644 820 ./etc/permissions/android.hardware.bluetooth.xml -> 
+f 644 82072 ./lib/android.hardware.security.keymint-V1-ndk.so -> 
+f 644 821 ./etc/permissions/android.hardware.telephony.ims.xml -> 
+f 644 8216 ./lib/hw/audio.primary.default.so -> 
+f 644 824 ./etc/permissions/android.hardware.sensor.accelerometer.xml -> 
+f 644 824 ./etc/permissions/android.hardware.sensor.dynamic.head_tracker.xml -> 
+f 644 8256 ./lib/libgcs-calwrapper.so -> 
+f 644 825656 ./lib64/libdng_sdk2vendor.so -> 
+f 644 82804 ./lib/libutils.so -> 
+f 644 829 ./etc/permissions/android.hardware.wifi.xml -> 
+f 644 830 ./etc/permissions/android.hardware.bluetooth_le.xml -> 
+f 644 833 ./etc/sensors/config/sns_rotv.json -> 
+f 644 834 ./etc/permissions/android.hardware.fingerprint.xml -> 
+f 644 8351 ./overlay/EuiccOverlay2201116SR.apk -> 
+f 644 8351 ./overlay/NcmTetheringOverlay.apk -> 
+f 644 8351 ./overlay/NfcOverlayVeux.apk -> 
+f 644 8351 ./overlay/SystemUIOverlayVEUX.apk -> 
+f 644 8351 ./overlay/WifiOverlayVEUX.apk -> 
+f 644 836800 ./lib64/libcodec2_vndk.so -> 
+f 644 837 ./etc/permissions/android.hardware.wifi.aware.xml -> 
+f 644 83768 ./lib64/hw/vendor.qti.hardware.qteeconnector@1.0-impl.so -> 
+f 644 83904 ./lib64/camera/components/com.qti.node.swfusion.so -> 
+f 644 839856 ./etc/wifi/aoa_cldb_falcon.bin -> 
+f 644 839856 ./etc/wifi/aoa_cldb_swl14.bin -> 
+f 644 84 ./etc/thermal-engine.conf -> 
+f 644 840 ./firmware/ipa_fws.b04 -> 
+f 644 840592 ./lib64/liblocationservice.so -> 
+f 644 84208 ./lib64/libqcodec2_platform.so -> 
+f 644 84252 ./lib/libkcl.so -> 
+f 644 84272 ./lib64/liboffloadhal.so -> 
+f 644 843 ./etc/permissions/android.hardware.wifi.direct.xml -> 
+f 644 845 ./etc/permissions/android.hardware.usb.accessory.xml -> 
+f 644 845 ./etc/permissions/android.hardware.wifi.passpoint.xml -> 
+f 644 84520 ./lib64/libcodec2_hal_common.so -> 
+f 644 846104 ./lib64/libremosaic_wrapper.so -> 
+f 644 846332 ./etc/acdbdata/QRD/global/fs19xx/QRD_global_fs19xx_Speaker_cal.acdb -> 
+f 644 8473592 ./lib64/libarcsoft_low_light_hdr.so -> 
+f 644 848357 ./etc/acdbdata/QRD/global/aw882xx/QRD_global_aw882xx_Speaker_cal.acdb -> 
+f 644 848389 ./etc/acdbdata/QRD/india/aw882xx/QRD_india_aw882xx_Speaker_cal.acdb -> 
+f 644 849 ./etc/dolby_vision.cfg -> 
+f 644 849 ./etc/permissions/android.hardware.wifi.rtt.xml -> 
+f 644 849472 ./lib/libc++.so -> 
+f 644 85 ./etc/wifi/p2p_supplicant_overlay.conf -> 
+f 644 85048 ./lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so -> 
+f 644 8520184 ./lib64/libwa_widelens_undistort.so -> 
+f 644 85208 ./lib64/libgralloctypes.so -> 
+f 644 85264 ./lib64/vendor.xiaomi.hardware.misys@2.0.so -> 
+f 644 85528 ./lib64/liblqe.so -> 
+f 644 857132 ./lib/libflatbuffers-cpp.so -> 
+f 644 85720 ./lib64/vendor.xiaomi.hardware.misys@1.0.so -> 
+f 644 85880 ./lib64/android.hardware.sensors-V3-ndk.so -> 
+f 644 86120 ./lib64/android.hidl.memory.token@1.0.so -> 
+f 644 86136 ./lib64/vendor.nxp.nxpese@1.0.so -> 
+f 644 86184 ./lib64/android.hardware.tetheroffload.config@1.0.so -> 
+f 644 86192 ./lib64/android.system.net.netd@1.0.so -> 
+f 644 861920 ./lib64/vendor.qti.hardware.radio.ims@1.7.so -> 
+f 644 86208 ./lib64/android.hardware.graphics.allocator@4.0.so -> 
+f 644 862268 ./lib/libqcodec2_v4l2codec.so -> 
+f 644 864824 ./lib/rfsa/adsp/bm2n06.bin -> 
+f 644 865 ./etc/permissions/android.hardware.vulkan.level-1.xml -> 
+f 644 866 ./etc/permissions/android.hardware.vulkan.compute-0.xml -> 
+f 644 868 ./etc/permissions/android.hardware.usb.host.xml -> 
+f 644 8681328 ./lib64/libvidhance.so -> 
+f 644 869952 ./lib64/vendor.qti.hardware.radio.ims@1.6.so -> 
+f 644 870 ./etc/permissions/android.hardware.opengles.aep.xml -> 
+f 644 87248 ./lib64/libkeymasterprovision.so -> 
+f 644 87420 ./lib/libreference-ril.so -> 
+f 644 875 ./etc/permissions/android.software.ipsec_tunnels.xml -> 
+f 644 877 ./etc/permissions/android.hardware.camera.front.xml -> 
+f 644 878 ./etc/sensors/config/sns_rmd.json -> 
+f 644 8780 ./lib/android.hardware.common-V2-ndk.so -> 
+f 644 880 ./etc/permissions/android.hardware.consumerir.xml -> 
+f 644 880 ./etc/permissions/android.software.sip.voip.xml -> 
+f 644 880 ./etc/sensors/config/sns_dae.json -> 
+f 644 88192 ./lib64/libqdcm-mode-parser.so -> 
+f 644 882 ./etc/lowi.conf -> 
+f 644 882800 ./lib/libgpudataproducer.so -> 
+f 644 8848 ./lib/rfsa/adsp/misound_res_spk.bin -> 
+f 644 885 ./etc/permissions/android.hardware.location.gps.xml -> 
+f 644 886 ./etc/permissions/android.hardware.se.omapi.uicc.xml -> 
+f 644 8880 ./lib/soundfx/libshoebox.so -> 
+f 644 8888 ./etc/camera/vidhance_kernel1.bin -> 
+f 644 8919392 ./lib64/libwa_refocus.so -> 
+f 644 89528 ./lib64/android.hardware.biometrics.common.config.so -> 
+f 644 89536 ./lib64/librcc.so -> 
+f 644 897 ./etc/sensors/config/sns_facing.json -> 
+f 644 89768 ./lib64/android.hardware.vibrator-V2-ndk.so -> 
+f 644 89864 ./lib64/libperipheral_client.so -> 
+f 644 89896 ./lib64/libdmabufheap.so -> 
+f 644 90088 ./lib64/android.hardware.media.bufferpool2-V2-ndk.so -> 
+f 644 902 ./etc/permissions/android.hardware.vulkan.version-1_1.xml -> 
+f 644 90216 ./lib64/vendor.qti.hardware.display.allocator@3.0.so -> 
+f 644 903 ./etc/sensors/config/sns_multishake.json -> 
+f 644 90424 ./lib64/android.hidl.allocator@1.0.so -> 
+f 644 905 ./etc/permissions/android.software.ipsec_tunnel_migration.xml -> 
+f 644 90539 ./etc/dolby/dax-default.xml -> 
+f 644 912 ./etc/permissions/android.hardware.camera.raw.xml -> 
+f 644 913280 ./lib64/libadreno_app_profiles.so -> 
+f 644 91336 ./lib/rfsa/adsp/libmctfengine_skel.so -> 
+f 644 91416 ./lib64/camera/components/com.mi.node.superlowlightraw.so -> 
+f 644 915 ./etc/permissions/android.software.vulkan.deqp.level.xml -> 
+f 644 916 ./odm_dlkm/etc/build.prop -> 
+f 644 91640 ./lib/vendor.qti.hardware.display.mapper@4.0.so -> 
+f 644 91644 ./etc/acdbdata/QRD/holi-qrdsku1-snd-card/QRD_SKU1_Bluetooth_cal.acdb -> 
+f 644 916788 ./lib/android.hardware.radio@1.1.so -> 
+f 644 9176 ./etc/device_features/peux.xml -> 
+f 644 9176 ./etc/device_features/veux.xml -> 
+f 644 918776 ./lib64/libbinder.so -> 
+f 644 920 ./etc/permissions/android.software.opengles.deqp.level.xml -> 
+f 644 9218 ./etc/media_codecs_performance_blair.xml -> 
+f 644 92280 ./lib64/libsnapdragoncolor-qdcm.so -> 
+f 644 923512 ./lib64/android.hardware.audio@7.0.so -> 
+f 644 9240 ./etc/audio/sku_holi/audio_effects.xml -> 
+f 644 925 ./etc/sensors/config/sns_dpc.json -> 
+f 644 92632 ./lib64/libcodec2_hidl_plugin.so -> 
+f 644 92672 ./lib64/libbt-vendor.so -> 
+f 644 92752 ./etc/qcril_database/upgrade/other/0_initial_qcrilnr.sql -> 
+f 644 933921 ./lib64/camera/com.qti.tuned.veux_ofilm_gc02m1.bin -> 
+f 644 934005 ./lib64/camera/com.qti.tuned.veux_aac_gc02m1.bin -> 
+f 644 9355 ./etc/camera/morpho_lowlight_2.0_India_aac_gc02m1_macro_ii.xml -> 
+f 644 9355 ./etc/camera/morpho_lowlight_2.0_India_ofilm_gc02m1_macro_i.xml -> 
+f 644 9355 ./etc/camera/morpho_lowlight_2.0_aac_gc02m1_macro_ii.xml -> 
+f 644 9355 ./etc/camera/morpho_lowlight_2.0_ofilm_gc02m1_macro_i.xml -> 
+f 644 93720 ./lib/android.hardware.gnss.measurement_corrections@1.0.so -> 
+f 644 938224 ./etc/acdbdata/QRD/india/fs19xx/QRD_india_fs19xx_Handset_cal.acdb -> 
+f 644 93912 ./lib64/android.hardware.radio.config-V5-ndk.so -> 
+f 644 939128 ./lib64/libcamxfdalgo.so -> 
+f 644 940 ./etc/sensors/config/sns_gyro_cal.json -> 
+f 644 94216 ./lib64/android.hardware.gnss.measurement_corrections@1.1.so -> 
+f 644 94384 ./lib64/android.hardware.usb.gadget@1.1.so -> 
+f 644 945 ./etc/vintf/manifest/manifest_android.hardware.drm@1.3-service.widevine.xml -> 
+f 644 94520 ./lib64/android.hardware.graphics.allocator@2.0.so -> 
+f 644 94520 ./lib64/android.hardware.graphics.allocator@3.0.so -> 
+f 644 94568 ./lib64/vendor.qti.hardware.btconfigstore@1.0.so -> 
+f 644 947 ./etc/vintf/manifest/vendor.dolby.media.dvs-service.xml -> 
+f 644 95320 ./lib64/libcamxtintlessalgo.so -> 
+f 644 95488 ./lib/vendor.display.config@2.0.so -> 
+f 644 95624 ./lib64/camera/components/com.qti.node.swmctf.so -> 
+f 644 95672 ./etc/acdbdata/QRD/india/fs19xx/QRD_india_fs19xx_Bluetooth_cal.acdb -> 
+f 644 957353 ./etc/acdbdata/QRD/global/aw882xx/QRD_global_aw882xx_Handset_cal.acdb -> 
+f 644 957353 ./etc/acdbdata/QRD/india/aw882xx/QRD_india_aw882xx_Handset_cal.acdb -> 
+f 644 957432 ./lib64/libsdmextension.so -> 
+f 644 957708 ./etc/acdbdata/QRD/global/fs19xx/QRD_global_fs19xx_Handset_cal.acdb -> 
+f 644 96060 ./lib/android.hardware.gnss.visibility_control@1.0.so -> 
+f 644 96432 ./lib64/libbitmlengine.so -> 
+f 644 9648 ./lib/libqcodec2_hooks.so -> 
+f 644 96512 ./firmware/goodix_firmware.bin -> 
+f 644 967 ./vendor_dlkm/etc/build.prop -> 
+f 644 97 ./etc/boringssl_self_test.zygote64.rc -> 
+f 644 97 ./etc/init/vendor.xiaomi.hardware.mlipay@1.1-service.rc -> 
+f 644 97576 ./lib/libexif.so -> 
+f 644 97648 ./lib64/libnlnetmgr.so -> 
+f 644 97872 ./lib64/libcutils.so -> 
+f 644 97880 ./lib/android.hidl.memory@1.0.so -> 
+f 644 983 ./etc/sysconfig/component-overrides.xml -> 
+f 644 98336 ./lib/libcodec2_hidl@1.1.so -> 
+f 644 98488 ./lib64/android.hardware.power@1.0.so -> 
+f 644 98664 ./lib64/android.hardware.wifi.hostapd@1.0.so -> 
+f 644 98664 ./lib64/libpiex.so -> 
+f 644 98728 ./lib64/android.hardware.thermal@1.0.so -> 
+f 644 98816 ./lib64/libnetfilter_conntrack.so -> 
+f 644 99104 ./lib/android.media.audio.common.types-V5-ndk.so -> 
+f 644 9942 ./etc/camera/model/cap_model/ldc_cap_policy -> 
+f 644 9942 ./etc/camera/model/pre_model/ldc_pre_policy -> 
+f 644 99503 ./etc/build_flags.json -> 
+f 644 99920 ./lib64/hw/vendor.qti.hardware.fm@1.0-impl.so -> 
+f 644 999647 ./app/IWlanService/IWlanService.apk -> 
+f 755 107320 ./bin/cnss-daemon -> 
+f 755 110384 ./bin/tftp_server -> 
+f 755 11212 ./bin/hw/android.hardware.audio.service -> 
+f 755 112648 ./bin/hw/android.hardware.sensors-service.xiaomi-multihal -> 
+f 755 11288 ./bin/hw/vendor.dolby.hardware.dms@2.0-service -> 
+f 755 114104 ./bin/qti -> 
+f 755 11664 ./bin/mlipayd@1.1 -> 
+f 755 120184 ./bin/hw/android.hardware.boot-service.qti -> 
+f 755 126552 ./bin/hw/android.hardware.biometrics.fingerprint-service.xiaomi -> 
+f 755 126840 ./bin/cnd -> 
+f 755 128216 ./bin/hw/android.hardware.usb-service.qti -> 
+f 755 1360944 ./bin/hw/hostapd -> 
+f 755 14360 ./bin/boringssl_self_test64 -> 
+f 755 14432 ./bin/audioadsprpcd -> 
+f 755 144376 ./bin/awk -> 
+f 755 14536 ./bin/hw/android.hardware.camera.provider@2.4-service_64 -> 
+f 755 14536 ./bin/hw/android.hardware.gnss@2.1-service-qti -> 
+f 755 145392 ./bin/toolbox -> 
+f 755 15240 ./bin/hw/dolbycodec2 -> 
+f 755 15704 ./bin/hw/vendor.qti.hardware.soter@1.0-service -> 
+f 755 15712 ./bin/hw/vendor.qti.hardware.qseecom@1.0-service -> 
+f 755 15736 ./bin/ppd -> 
+f 755 15800 ./bin/adsprpcd -> 
+f 755 15808 ./bin/cdsprpcd -> 
+f 755 15816 ./bin/sscrpcd -> 
+f 755 15832 ./bin/power_off_alarm -> 
+f 755 15872 ./bin/hw/android.hardware.gatekeeper@1.0-service-qti -> 
+f 755 16016 ./bin/hw/android.hardware.drm@1.3-service.widevine -> 
+f 755 16088 ./bin/irsc_util -> 
+f 755 16176 ./bin/vendor.qti.qspmhal@1.0-service -> 
+f 755 16208 ./bin/hw/vendor.qti.hardware.qteeconnector@1.0-service -> 
+f 755 16456 ./bin/hw/vendor.qti.hardware.alarm@1.0-service -> 
+f 755 168872 ./bin/ims_rtp_daemon -> 
+f 755 17464 ./bin/hw/vendor.xiaomi.hardware.misys@4.0-service -> 
+f 755 177040 ./bin/hw/android.hardware.drm-service.clearkey -> 
+f 755 1782 ./bin/init.qcom.sensors.sh -> 
+f 755 19072 ./bin/hw/vendor.qti.hardware.vibrator.service -> 
+f 755 20240 ./bin/hw/android.hardware.bluetooth@1.0-service-qti -> 
+f 755 20896 ./bin/hw/dvs-hal-service -> 
+f 755 209920 ./bin/hw/android.hardware.health-service.qti -> 
+f 755 21104 ./bin/hw/vendor.silead.hardware.fingerprintext@1.0-service -> 
+f 755 21176 ./bin/qrtr-lookup -> 
+f 755 214680 ./bin/hw/android.hardware.power-service.lineage-libperfmgr -> 
+f 755 2242 ./bin/init.kernel.post_boot.sh -> 
+f 755 2258888 ./bin/netmgrd -> 
+f 755 22960 ./bin/logwrapper -> 
+f 755 23616 ./bin/hw/vendor.qti.hardware.memtrack-service -> 
+f 755 240128 ./bin/hw/android.hardware.thermal-service.qti -> 
+f 755 24360 ./bin/pm-proxy -> 
+f 755 24448 ./bin/hw/vendor.qti.esepowermanager@1.1-service -> 
+f 755 2455 ./bin/init.qti.kernel.sh -> 
+f 755 24680 ./bin/hw/android.hardware.keymaster@4.1-service-qti -> 
+f 755 24840 ./bin/hw/qcrilNrd -> 
+f 755 25072 ./bin/qseecomd -> 
+f 755 25256 ./bin/qrtr-ns -> 
+f 755 25320 ./bin/dspservice -> 
+f 755 2645104 ./bin/hw/android.hardware.neuralnetworks@1.3-service-qti -> 
+f 755 27800 ./bin/hw/android.hardware.ir-service.lineage -> 
+f 755 2784 ./bin/boringssl_self_test32 -> 
+f 755 283488 ./bin/diag-router -> 
+f 755 28848 ./bin/imsdaemon -> 
+f 755 28968 ./bin/qmipriod -> 
+f 755 306168 ./bin/sh -> 
+f 755 31896 ./bin/hw/vendor.lineage.health-service.default -> 
+f 755 32112 ./bin/hw/vendor.lineage.livedisplay-service.sdm -> 
+f 755 33064 ./bin/msm_irqbalance -> 
+f 755 33640 ./bin/pd-mapper -> 
+f 755 33848 ./bin/batterysecret -> 
+f 755 35008 ./bin/hw/vendor.xiaomi.hardware.misys@2.0-service -> 
+f 755 36716 ./bin/hw/android.hardware.cas@1.2-service -> 
+f 755 3859048 ./bin/hw/wpa_supplicant -> 
+f 755 389080 ./bin/xtra-daemon -> 
+f 755 39304 ./bin/hw/vendor.xiaomi.hardware.misys@1.0-service -> 
+f 755 40080 ./bin/hw/vendor.qti.hardware.display.allocator-service -> 
+f 755 40248 ./bin/dumpsys -> 
+f 755 40336 ./bin/hw/android.hardware.nfc-service.nxp -> 
+f 755 41144 ./bin/qdcmss -> 
+f 755 42512 ./bin/hw/vendor.qti.secure_element@1.2-service -> 
+f 755 43296 ./bin/hw/vendor.display.color@1.0-service -> 
+f 755 43672 ./bin/vndservice -> 
+f 755 44016 ./bin/hw/vendor.xiaomi.hardware.misys@3.0-service -> 
+f 755 445472 ./bin/ipacm -> 
+f 755 46600 ./bin/time_daemon -> 
+f 755 46928 ./bin/rmt_storage -> 
+f 755 4801 ./bin/checkpoint_gc -> 
+f 755 495408 ./bin/hw/android.hardware.wifi-service -> 
+f 755 499224 ./bin/hw/vendor.qti.hardware.display.composer-service -> 
+f 755 53520 ./bin/port-bridge -> 
+f 755 5576 ./bin/init.class_main.sh -> 
+f 755 57120 ./bin/hw/android.hardware.radio-service.compat -> 
+f 755 578400 ./bin/toybox_vendor -> 
+f 755 62952 ./bin/pm-service -> 
+f 755 65592 ./bin/adpl -> 
+f 755 68057 ./bin/hw/vendor.dolby.media.c2@1.0-service -> 
+f 755 74432 ./bin/hw/android.hardware.usb.gadget-service.qti -> 
+f 755 7597 ./bin/init.qcom.usb.sh -> 
+f 755 7736 ./bin/hw/vendor.qti.media.c2@1.0-service -> 
+f 755 77448 ./bin/sensors.qti -> 
+f 755 82008 ./bin/mutualex -> 
+f 755 82720 ./bin/vndservicemanager -> 
+f 755 846904 ./bin/lowi-server -> 
+f 755 84736 ./bin/dpmQmiMgr -> 
+f 755 92008 ./bin/mi_thermald -> 
+f 755 9394 ./bin/init.kernel.post_boot-blair.sh -> 
+f 755 94344 ./bin/loc_launcher -> 
+l 777 13 ./bin/[ -> toybox_vendor
+l 777 13 ./bin/acpi -> toybox_vendor
+l 777 13 ./bin/base64 -> toybox_vendor
+l 777 13 ./bin/basename -> toybox_vendor
+l 777 13 ./bin/blkdiscard -> toybox_vendor
+l 777 13 ./bin/blockdev -> toybox_vendor
+l 777 13 ./bin/brctl -> toybox_vendor
+l 777 13 ./bin/cal -> toybox_vendor
+l 777 13 ./bin/cat -> toybox_vendor
+l 777 13 ./bin/chattr -> toybox_vendor
+l 777 13 ./bin/chcon -> toybox_vendor
+l 777 13 ./bin/chgrp -> toybox_vendor
+l 777 13 ./bin/chmod -> toybox_vendor
+l 777 13 ./bin/chown -> toybox_vendor
+l 777 13 ./bin/chroot -> toybox_vendor
+l 777 13 ./bin/chrt -> toybox_vendor
+l 777 13 ./bin/cksum -> toybox_vendor
+l 777 13 ./bin/clear -> toybox_vendor
+l 777 13 ./bin/cmp -> toybox_vendor
+l 777 13 ./bin/comm -> toybox_vendor
+l 777 13 ./bin/cp -> toybox_vendor
+l 777 13 ./bin/cpio -> toybox_vendor
+l 777 13 ./bin/cut -> toybox_vendor
+l 777 13 ./bin/date -> toybox_vendor
+l 777 13 ./bin/dd -> toybox_vendor
+l 777 13 ./bin/devmem -> toybox_vendor
+l 777 13 ./bin/df -> toybox_vendor
+l 777 13 ./bin/diff -> toybox_vendor
+l 777 13 ./bin/dirname -> toybox_vendor
+l 777 13 ./bin/dmesg -> toybox_vendor
+l 777 13 ./bin/dos2unix -> toybox_vendor
+l 777 13 ./bin/du -> toybox_vendor
+l 777 13 ./bin/echo -> toybox_vendor
+l 777 13 ./bin/egrep -> toybox_vendor
+l 777 13 ./bin/env -> toybox_vendor
+l 777 13 ./bin/expand -> toybox_vendor
+l 777 13 ./bin/expr -> toybox_vendor
+l 777 13 ./bin/fallocate -> toybox_vendor
+l 777 13 ./bin/false -> toybox_vendor
+l 777 13 ./bin/fgrep -> toybox_vendor
+l 777 13 ./bin/file -> toybox_vendor
+l 777 13 ./bin/find -> toybox_vendor
+l 777 13 ./bin/flock -> toybox_vendor
+l 777 13 ./bin/fmt -> toybox_vendor
+l 777 13 ./bin/free -> toybox_vendor
+l 777 13 ./bin/fsync -> toybox_vendor
+l 777 13 ./bin/getconf -> toybox_vendor
+l 777 13 ./bin/getenforce -> toybox_vendor
+l 777 13 ./bin/getfattr -> toybox_vendor
+l 777 13 ./bin/getopt -> toybox_vendor
+l 777 13 ./bin/gpiodetect -> toybox_vendor
+l 777 13 ./bin/gpiofind -> toybox_vendor
+l 777 13 ./bin/gpioget -> toybox_vendor
+l 777 13 ./bin/gpioinfo -> toybox_vendor
+l 777 13 ./bin/gpioset -> toybox_vendor
+l 777 13 ./bin/grep -> toybox_vendor
+l 777 13 ./bin/groups -> toybox_vendor
+l 777 13 ./bin/gunzip -> toybox_vendor
+l 777 13 ./bin/gzip -> toybox_vendor
+l 777 13 ./bin/head -> toybox_vendor
+l 777 13 ./bin/hostname -> toybox_vendor
+l 777 13 ./bin/hwclock -> toybox_vendor
+l 777 13 ./bin/i2cdetect -> toybox_vendor
+l 777 13 ./bin/i2cdump -> toybox_vendor
+l 777 13 ./bin/i2cget -> toybox_vendor
+l 777 13 ./bin/i2cset -> toybox_vendor
+l 777 13 ./bin/i2ctransfer -> toybox_vendor
+l 777 13 ./bin/iconv -> toybox_vendor
+l 777 13 ./bin/id -> toybox_vendor
+l 777 13 ./bin/ifconfig -> toybox_vendor
+l 777 13 ./bin/inotifyd -> toybox_vendor
+l 777 13 ./bin/insmod -> toybox_vendor
+l 777 13 ./bin/install -> toybox_vendor
+l 777 13 ./bin/ionice -> toybox_vendor
+l 777 13 ./bin/iorenice -> toybox_vendor
+l 777 13 ./bin/kill -> toybox_vendor
+l 777 13 ./bin/killall -> toybox_vendor
+l 777 13 ./bin/ln -> toybox_vendor
+l 777 13 ./bin/load_policy -> toybox_vendor
+l 777 13 ./bin/log -> toybox_vendor
+l 777 13 ./bin/logger -> toybox_vendor
+l 777 13 ./bin/logname -> toybox_vendor
+l 777 13 ./bin/losetup -> toybox_vendor
+l 777 13 ./bin/ls -> toybox_vendor
+l 777 13 ./bin/lsattr -> toybox_vendor
+l 777 13 ./bin/lsmod -> toybox_vendor
+l 777 13 ./bin/lsof -> toybox_vendor
+l 777 13 ./bin/lspci -> toybox_vendor
+l 777 13 ./bin/lsusb -> toybox_vendor
+l 777 13 ./bin/md5sum -> toybox_vendor
+l 777 13 ./bin/memeater -> toybox_vendor
+l 777 13 ./bin/microcom -> toybox_vendor
+l 777 13 ./bin/mkdir -> toybox_vendor
+l 777 13 ./bin/mkfifo -> toybox_vendor
+l 777 13 ./bin/mknod -> toybox_vendor
+l 777 13 ./bin/mkswap -> toybox_vendor
+l 777 13 ./bin/mktemp -> toybox_vendor
+l 777 13 ./bin/modinfo -> toybox_vendor
+l 777 13 ./bin/more -> toybox_vendor
+l 777 13 ./bin/mount -> toybox_vendor
+l 777 13 ./bin/mountpoint -> toybox_vendor
+l 777 13 ./bin/mv -> toybox_vendor
+l 777 13 ./bin/nc -> toybox_vendor
+l 777 13 ./bin/netcat -> toybox_vendor
+l 777 13 ./bin/netstat -> toybox_vendor
+l 777 13 ./bin/nice -> toybox_vendor
+l 777 13 ./bin/nl -> toybox_vendor
+l 777 13 ./bin/nohup -> toybox_vendor
+l 777 13 ./bin/nproc -> toybox_vendor
+l 777 13 ./bin/nsenter -> toybox_vendor
+l 777 13 ./bin/od -> toybox_vendor
+l 777 13 ./bin/paste -> toybox_vendor
+l 777 13 ./bin/patch -> toybox_vendor
+l 777 13 ./bin/pgrep -> toybox_vendor
+l 777 13 ./bin/pidof -> toybox_vendor
+l 777 13 ./bin/pkill -> toybox_vendor
+l 777 13 ./bin/pmap -> toybox_vendor
+l 777 13 ./bin/printenv -> toybox_vendor
+l 777 13 ./bin/printf -> toybox_vendor
+l 777 13 ./bin/ps -> toybox_vendor
+l 777 13 ./bin/pwd -> toybox_vendor
+l 777 13 ./bin/readelf -> toybox_vendor
+l 777 13 ./bin/readlink -> toybox_vendor
+l 777 13 ./bin/realpath -> toybox_vendor
+l 777 13 ./bin/renice -> toybox_vendor
+l 777 13 ./bin/restorecon -> toybox_vendor
+l 777 13 ./bin/rm -> toybox_vendor
+l 777 13 ./bin/rmdir -> toybox_vendor
+l 777 13 ./bin/rmmod -> toybox_vendor
+l 777 13 ./bin/rtcwake -> toybox_vendor
+l 777 13 ./bin/runcon -> toybox_vendor
+l 777 13 ./bin/sed -> toybox_vendor
+l 777 13 ./bin/sendevent -> toybox_vendor
+l 777 13 ./bin/seq -> toybox_vendor
+l 777 13 ./bin/setenforce -> toybox_vendor
+l 777 13 ./bin/setfattr -> toybox_vendor
+l 777 13 ./bin/setsid -> toybox_vendor
+l 777 13 ./bin/sha1sum -> toybox_vendor
+l 777 13 ./bin/sha224sum -> toybox_vendor
+l 777 13 ./bin/sha256sum -> toybox_vendor
+l 777 13 ./bin/sha384sum -> toybox_vendor
+l 777 13 ./bin/sha512sum -> toybox_vendor
+l 777 13 ./bin/sleep -> toybox_vendor
+l 777 13 ./bin/sort -> toybox_vendor
+l 777 13 ./bin/split -> toybox_vendor
+l 777 13 ./bin/stat -> toybox_vendor
+l 777 13 ./bin/strings -> toybox_vendor
+l 777 13 ./bin/stty -> toybox_vendor
+l 777 13 ./bin/swapoff -> toybox_vendor
+l 777 13 ./bin/swapon -> toybox_vendor
+l 777 13 ./bin/sync -> toybox_vendor
+l 777 13 ./bin/sysctl -> toybox_vendor
+l 777 13 ./bin/tac -> toybox_vendor
+l 777 13 ./bin/tail -> toybox_vendor
+l 777 13 ./bin/tar -> toybox_vendor
+l 777 13 ./bin/taskset -> toybox_vendor
+l 777 13 ./bin/tee -> toybox_vendor
+l 777 13 ./bin/test -> toybox_vendor
+l 777 13 ./bin/time -> toybox_vendor
+l 777 13 ./bin/timeout -> toybox_vendor
+l 777 13 ./bin/top -> toybox_vendor
+l 777 13 ./bin/touch -> toybox_vendor
+l 777 13 ./bin/tr -> toybox_vendor
+l 777 13 ./bin/true -> toybox_vendor
+l 777 13 ./bin/truncate -> toybox_vendor
+l 777 13 ./bin/tty -> toybox_vendor
+l 777 13 ./bin/uclampset -> toybox_vendor
+l 777 13 ./bin/ulimit -> toybox_vendor
+l 777 13 ./bin/umount -> toybox_vendor
+l 777 13 ./bin/uname -> toybox_vendor
+l 777 13 ./bin/uniq -> toybox_vendor
+l 777 13 ./bin/unix2dos -> toybox_vendor
+l 777 13 ./bin/unlink -> toybox_vendor
+l 777 13 ./bin/unshare -> toybox_vendor
+l 777 13 ./bin/uptime -> toybox_vendor
+l 777 13 ./bin/usleep -> toybox_vendor
+l 777 13 ./bin/uudecode -> toybox_vendor
+l 777 13 ./bin/uuencode -> toybox_vendor
+l 777 13 ./bin/uuidgen -> toybox_vendor
+l 777 13 ./bin/vi -> toybox_vendor
+l 777 13 ./bin/vmstat -> toybox_vendor
+l 777 13 ./bin/watch -> toybox_vendor
+l 777 13 ./bin/wc -> toybox_vendor
+l 777 13 ./bin/which -> toybox_vendor
+l 777 13 ./bin/whoami -> toybox_vendor
+l 777 13 ./bin/xargs -> toybox_vendor
+l 777 13 ./bin/xxd -> toybox_vendor
+l 777 13 ./bin/yes -> toybox_vendor
+l 777 13 ./bin/zcat -> toybox_vendor
+l 777 16 ./rfs/apq/gnss/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/mdm/adsp/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/mdm/cdsp/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/mdm/mpss/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/mdm/ois/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/mdm/slpi/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/mdm/tn/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/mdm/wpss/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/msm/adsp/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/msm/cdsp/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/msm/mpss/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/msm/ois/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/msm/slpi/readonly/vendor/firmware -> /vendor/firmware
+l 777 16 ./rfs/msm/wpss/readonly/vendor/firmware -> /vendor/firmware
+l 777 20 ./rfs/apq/gnss/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/mdm/adsp/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/mdm/cdsp/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/mdm/mpss/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/mdm/ois/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/mdm/slpi/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/mdm/tn/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/mdm/wpss/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/msm/adsp/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/msm/cdsp/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/msm/mpss/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/msm/ois/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/msm/slpi/readonly/firmware -> /vendor/firmware_mnt
+l 777 20 ./rfs/msm/wpss/readonly/firmware -> /vendor/firmware_mnt
+l 777 29 ./lib64/libbluetooth_qti.so -> /vendor/lib64/libbt-vendor.so
+l 777 30 ./rfs/apq/gnss/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/mdm/adsp/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/mdm/cdsp/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/mdm/mpss/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/mdm/ois/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/mdm/slpi/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/mdm/tn/ramdumps -> /data/vendor/tombstones/rfs/tn
+l 777 30 ./rfs/mdm/tn/readwrite -> /mnt/vendor/persist/rfs/mdm/tn
+l 777 30 ./rfs/mdm/tn/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/mdm/wpss/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/msm/adsp/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/msm/cdsp/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/msm/mpss/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/msm/ois/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/msm/slpi/shared -> /mnt/vendor/persist/rfs/shared
+l 777 30 ./rfs/msm/wpss/shared -> /mnt/vendor/persist/rfs/shared
+l 777 31 ./rfs/mdm/ois/ramdumps -> /data/vendor/tombstones/rfs/ois
+l 777 31 ./rfs/mdm/ois/readwrite -> /mnt/vendor/persist/rfs/mdm/ois
+l 777 31 ./rfs/msm/ois/ramdumps -> /data/vendor/tombstones/rfs/ois
+l 777 31 ./rfs/msm/ois/readwrite -> /mnt/vendor/persist/rfs/msm/ois
+l 777 32 ./lib/libEGL_adreno.so -> /vendor/lib/egl/libEGL_adreno.so
+l 777 32 ./rfs/apq/gnss/readwrite -> /mnt/vendor/persist/rfs/apq/gnss
+l 777 32 ./rfs/mdm/adsp/readwrite -> /mnt/vendor/persist/rfs/mdm/adsp
+l 777 32 ./rfs/mdm/cdsp/ramdumps -> /data/vendor/tombstones/rfs/cdsp
+l 777 32 ./rfs/mdm/cdsp/readwrite -> /mnt/vendor/persist/rfs/mdm/cdsp
+l 777 32 ./rfs/mdm/mpss/readwrite -> /mnt/vendor/persist/rfs/mdm/mpss
+l 777 32 ./rfs/mdm/slpi/ramdumps -> /data/vendor/tombstones/rfs/slpi
+l 777 32 ./rfs/mdm/slpi/readwrite -> /mnt/vendor/persist/rfs/mdm/slpi
+l 777 32 ./rfs/mdm/wpss/ramdumps -> /data/vendor/tombstones/rfs/wpss
+l 777 32 ./rfs/mdm/wpss/readwrite -> /mnt/vendor/persist/rfs/mdm/wpss
+l 777 32 ./rfs/msm/adsp/readwrite -> /mnt/vendor/persist/rfs/msm/adsp
+l 777 32 ./rfs/msm/cdsp/ramdumps -> /data/vendor/tombstones/rfs/cdsp
+l 777 32 ./rfs/msm/cdsp/readwrite -> /mnt/vendor/persist/rfs/msm/cdsp
+l 777 32 ./rfs/msm/mpss/readwrite -> /mnt/vendor/persist/rfs/msm/mpss
+l 777 32 ./rfs/msm/slpi/ramdumps -> /data/vendor/tombstones/rfs/slpi
+l 777 32 ./rfs/msm/slpi/readwrite -> /mnt/vendor/persist/rfs/msm/slpi
+l 777 32 ./rfs/msm/wpss/ramdumps -> /data/vendor/tombstones/rfs/wpss
+l 777 32 ./rfs/msm/wpss/readwrite -> /mnt/vendor/persist/rfs/msm/wpss
+l 777 33 ./rfs/apq/gnss/ramdumps -> /data/vendor/tombstones/rfs/modem
+l 777 33 ./rfs/mdm/adsp/ramdumps -> /data/vendor/tombstones/rfs/lpass
+l 777 33 ./rfs/mdm/mpss/ramdumps -> /data/vendor/tombstones/rfs/modem
+l 777 33 ./rfs/msm/adsp/ramdumps -> /data/vendor/tombstones/rfs/lpass
+l 777 33 ./rfs/msm/mpss/ramdumps -> /data/vendor/tombstones/rfs/modem
+l 777 34 ./etc/boringssl_self_test.no_zygote.rc -> boringssl_self_test.zygote64_32.rc
+l 777 34 ./etc/boringssl_self_test.zygote32.rc -> boringssl_self_test.zygote64_32.rc
+l 777 34 ./lib64/libEGL_adreno.so -> /vendor/lib64/egl/libEGL_adreno.so
+l 777 35 ./firmware/wlan/qca_cld/WCNSS_qcom_cfg.ini -> /vendor/etc/wifi/WCNSS_qcom_cfg.ini
+l 777 35 ./lib/libGLESv2_adreno.so -> /vendor/lib/egl/libGLESv2_adreno.so
+l 777 35 ./rfs/apq/gnss/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/mdm/adsp/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/mdm/cdsp/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/mdm/mpss/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/mdm/ois/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/mdm/slpi/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/mdm/tn/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/mdm/wpss/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/msm/adsp/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/msm/cdsp/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/msm/mpss/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/msm/ois/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/msm/slpi/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 35 ./rfs/msm/wpss/hlos -> /mnt/vendor/persist/hlos_rfs/shared
+l 777 37 ./lib/libq3dtools_adreno.so -> /vendor/lib/egl/libq3dtools_adreno.so
+l 777 37 ./lib64/libGLESv2_adreno.so -> /vendor/lib64/egl/libGLESv2_adreno.so
+l 777 39 ./lib64/libq3dtools_adreno.so -> /vendor/lib64/egl/libq3dtools_adreno.so
+l 777 4 ./odm -> /odm
+l 777 41 ./app/CneApp/lib/arm64/libvndfwk_detect_jni.qti.so -> /vendor/lib64/libvndfwk_detect_jni.qti.so
+l 777 7 ./bin/getevent -> toolbox
+l 777 7 ./bin/getprop -> toolbox
+l 777 7 ./bin/modprobe -> toolbox
+l 777 7 ./bin/setprop -> toolbox
+l 777 7 ./bin/start -> toolbox
+l 777 7 ./bin/stop -> toolbox

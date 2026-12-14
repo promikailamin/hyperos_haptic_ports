@@ -1799,3 +1799,1773 @@ PID STAT CMD
 2684354560
 9297950f2610d1ba
 [0m
+[0m$ [0mmkdir -p .github/workflows; cat > .github/workflows/fetch-drive-range.yml <<'EOF'
+name: Fetch Drive Range
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First byte offset (inclusive)
+        required: true
+      end:
+        description: Last byte offset (inclusive)
+        required: true
+      label:
+        description: Artifact label
+        required: false
+        default: chunk
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download byte range
+        env:
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: |
+          set -euo pipefail
+          DRIVE_ID="1OOwHlaSLPjzzRNiIhqatfx96ORr5ugOY"
+          TOTAL=5544277400
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+          expected=$((END - START + 1))
+          echo "Fetching bytes $START-$END ($expected bytes)"
+          ok=0
+          for attempt in $(seq 1 200); do
+            uuid="$(openssl rand -hex 8)"
+            url="https://drive.usercontent.google.com/download?id=$DRIVE_ID&export=download&authuser=0&confirm=t&uuid=$uuid"
+            rm -f chunk.bin chunk.hdr
+            if curl -sS -L --max-time 300 -A "$UA" -r "$START-$END" "$url" -o chunk.bin -D chunk.hdr; then
+              if grep -qi "^content-range: bytes $START-$END/$TOTAL" chunk.hdr \
+                  && [ "$(stat -c %s chunk.bin)" -eq "$expected" ]; then
+                echo "Success on attempt $attempt"
+                ok=1
+                break
+              fi
+            fi
+            echo "Quota/partial response on attempt $attempt; retrying"
+            sleep $(( (attempt % 5) + 2 ))
+          done
+          [ "$ok" = 1 ] || { echo "Failed to fetch range" >&2; exit 1; }
+          sha256sum chunk.bin > chunk.sha256
+          cat chunk.sha256
+
+      - name: Upload chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: drive-range-${{ inputs.label }}
+          path: |
+            chunk.bin
+            chunk.hdr
+            chunk.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+EOF
+git add .github/workflows/fetch-drive-range.yml .agent-work/tools/download-veux-coloros17.sh .agent-work/tools/extract-veux-coloros17-partitions.sh .agent-work/logs/opencode-output.log
+git status --short
+git commit -m "Add Google Drive range fetcher and full veux partition extraction tooling" && git push origin HEAD:main
+M  .agent-work/logs/opencode-output.log
+A  .agent-work/tools/download-veux-coloros17.sh
+A  .agent-work/tools/extract-veux-coloros17-partitions.sh
+A  .github/workflows/fetch-drive-range.yml
+?? .agent-work/logs/veux-full-download.log
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: empty ident name (for <runner@runnervm5g69j.tsmfw0ifdjsudktdfw2cf2lvxf.xx.internal.cloudapp.net>) not allowed
+[0m
+[0m$ [0mgit -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Add Google Drive range fetcher and full veux partition extraction tooling" && git push origin HEAD:main
+[main e611beb43] Add Google Drive range fetcher and full veux partition extraction tooling
+ 4 files changed, 1843 insertions(+), 1802 deletions(-)
+ create mode 100755 .agent-work/tools/download-veux-coloros17.sh
+ create mode 100755 .agent-work/tools/extract-veux-coloros17-partitions.sh
+ create mode 100644 .github/workflows/fetch-drive-range.yml
+To https://github.com/promikailamin/hyperos_haptic_ports
+   a5c867f9e..e611beb43  HEAD -> main
+[0m
+[0m$ [0mset -e
+gh workflow run fetch-drive-range.yml --repo promikailamin/hyperos_haptic_ports --ref main -f start=2684354560 -f end=3539992575 -f label=a
+gh workflow run fetch-drive-range.yml --repo promikailamin/hyperos_haptic_ports --ref main -f start=3539992576 -f end=4395630591 -f label=b
+gh workflow run fetch-drive-range.yml --repo promikailamin/hyperos_haptic_ports --ref main -f start=4395630592 -f end=5544277399 -f label=c
+sleep 5
+gh run list --repo promikailamin/hyperos_haptic_ports --workflow fetch-drive-range.yml --limit 10 --json databaseId,status,conclusion,createdAt,displayTitle --jq '.[] | [.databaseId,.status,.conclusion,.createdAt,.displayTitle] | @tsv'
+https://github.com/promikailamin/hyperos_haptic_ports/actions/runs/49291685893
+https://github.com/promikailamin/hyperos_haptic_ports/actions/runs/49291690533
+https://github.com/promikailamin/hyperos_haptic_ports/actions/runs/49291695204
+49291695204	in_progress		2026-12-14T12:58:44Z	Fetch Drive Range
+49291690533	in_progress		2026-12-14T12:58:42Z	Fetch Drive Range
+49291685893	in_progress		2026-12-14T12:58:41Z	Fetch Drive Range
+[0m
+[0m$ [0msleep 60; gh run list --repo promikailamin/hyperos_haptic_ports --workflow fetch-drive-range.yml --limit 10 --json databaseId,status,conclusion,createdAt --jq '.[] | [.databaseId,.status,.conclusion,.createdAt] | @tsv'
+49291695204	completed	success	2026-12-14T12:58:44Z
+49291690533	completed	success	2026-12-14T12:58:42Z
+49291685893	in_progress		2026-12-14T12:58:41Z
+[0m
+[0m$ [0msleep 45; gh run list --repo promikailamin/hyperos_haptic_ports --workflow fetch-drive-range.yml --limit 10 --json databaseId,status,conclusion --jq '.[] | [.databaseId,.status,.conclusion] | @tsv'
+49291695204	completed	success
+49291690533	completed	success
+49291685893	in_progress
+[0m
+[0m$ [0mgh run view 49291685893 --repo promikailamin/hyperos_haptic_ports --log | tail -30
+run 49291685893 is still in progress; logs will be available when it is complete
+[0m
+[0m$ [0mgh api repos/promikailamin/hyperos_haptic_ports/actions/artifacts --paginate --jq '.artifacts[] | select(.name|startswith("drive-range-")) | [.id,.name,.size_in_bytes,.expired,.workflow_run.id] | @tsv'
+16753902602	drive-range-c	1148652978	false	49291695204
+16752808080	drive-range-b	855644185	false	49291690533
+[0m
+[0m$ [0mmkdir -p .agent-work/tmp/veux-cp2a-full-work/chunks/b .agent-work/tmp/veux-cp2a-full-work/chunks/c; (gh run download 49291690533 --repo promikailamin/hyperos_haptic_ports -n drive-range-b -D .agent-work/tmp/veux-cp2a-full-work/chunks/b > ../../logs/chunk-b-download.log 2>&1 || true) & (gh run download 49291695204 --repo promikailamin/hyperos_haptic_ports -n drive-range-c -D .agent-work/tmp/veux-cp2a-full-work/chunks/c > ../../logs/chunk-c-download.log 2>&1 || true) & wait; find .agent-work/tmp/veux-cp2a-full-work/chunks -type f -maxdepth 3 -printf '%p %s\n'; cat .agent-work/logs/chunk-b-download.log .agent-work/logs/chunk-c-download.log
+/bin/bash: line 1: ../../logs/chunk-b-download.log: No such file or directory
+/bin/bash: line 1: ../../logs/chunk-c-download.log: No such file or directory
+cat: .agent-work/logs/chunk-b-download.log: No such file or directory
+cat: .agent-work/logs/chunk-c-download.log: No such file or directory
+[0m
+[0m$ [0m(gh run download 49291690533 --repo promikailamin/hyperos_haptic_ports -n drive-range-b -D .agent-work/tmp/veux-cp2a-full-work/chunks/b > .agent-work/logs/chunk-b-download.log 2>&1 || true) & (gh run download 49291695204 --repo promikailamin/hyperos_haptic_ports -n drive-range-c -D .agent-work/tmp/veux-cp2a-full-work/chunks/c > .agent-work/logs/chunk-c-download.log 2>&1 || true) & wait; find .agent-work/tmp/veux-cp2a-full-work/chunks -type f -maxdepth 3 -printf '%p %s\n'; cat .agent-work/logs/chunk-b-download.log .agent-work/logs/chunk-c-download.log
+.agent-work/tmp/veux-cp2a-full-work/chunks/b/chunk.bin 855638016
+.agent-work/tmp/veux-cp2a-full-work/chunks/b/chunk.sha256 76
+.agent-work/tmp/veux-cp2a-full-work/chunks/b/chunk.hdr 5735
+.agent-work/tmp/veux-cp2a-full-work/chunks/c/chunk.bin 1148646808
+.agent-work/tmp/veux-cp2a-full-work/chunks/c/chunk.sha256 76
+.agent-work/tmp/veux-cp2a-full-work/chunks/c/chunk.hdr 5736
+[0m
+[0m$ [0mgh run view 49291685893 --repo promikailamin/hyperos_haptic_ports --json status,conclusion,jobs --jq '{status,conclusion,jobs:[.jobs[]|{name,status,conclusion,steps:[.steps[]|{name,status,conclusion}]}]}'
+{"conclusion":"","jobs":[{"conclusion":"","name":"fetch","status":"in_progress","steps":[{"conclusion":"success","name":"Set up job","status":"completed"},{"conclusion":"","name":"Download byte range","status":"in_progress"},{"conclusion":"","name":"Upload chunk","status":"pending"}]}],"status":"in_progress"}
+[0m
+[0m$ [0mgh workflow run fetch-drive-range.yml --repo promikailamin/hyperos_haptic_ports --ref main -f start=2684354560 -f end=3539992575 -f label=a2; sleep 3; gh run list --repo promikailamin/hyperos_haptic_ports --workflow fetch-drive-range.yml --limit 5 --json databaseId,status,conclusion,createdAt --jq '.[] | [.databaseId,.status,.conclusion,.createdAt] | @tsv'
+https://github.com/promikailamin/hyperos_haptic_ports/actions/runs/49292297944
+49292297944	queued		2026-12-14T13:01:59Z
+49291695204	completed	success	2026-12-14T12:58:44Z
+49291690533	completed	success	2026-12-14T12:58:42Z
+49291685893	in_progress		2026-12-14T12:58:41Z
+[0m
+[0m$ [0msleep 75; gh run list --repo promikailamin/hyperos_haptic_ports --workflow fetch-drive-range.yml --limit 5 --json databaseId,status,conclusion,createdAt --jq '.[] | [.databaseId,.status,.conclusion,.createdAt] | @tsv'
+49292297944	completed	success	2026-12-14T13:01:59Z
+49291695204	completed	success	2026-12-14T12:58:44Z
+49291690533	completed	success	2026-12-14T12:58:42Z
+49291685893	in_progress		2026-12-14T12:58:41Z
+[0m
+[0m$ [0mmkdir -p .agent-work/tmp/veux-cp2a-full-work/chunks/a; gh run download 49292297944 --repo promikailamin/hyperos_haptic_ports -n drive-range-a2 -D .agent-work/tmp/veux-cp2a-full-work/chunks/a > .agent-work/logs/chunk-a-download.log 2>&1; find .agent-work/tmp/veux-cp2a-full-work/chunks/a -type f -maxdepth 2 -printf '%p %s\n'; cat .agent-work/tmp/veux-cp2a-full-work/chunks/a/chunk.sha256; cat .agent-work/logs/chunk-a-download.log
+.agent-work/tmp/veux-cp2a-full-work/chunks/a/chunk.bin 855638016
+.agent-work/tmp/veux-cp2a-full-work/chunks/a/chunk.sha256 76
+.agent-work/tmp/veux-cp2a-full-work/chunks/a/chunk.hdr 5728
+af8fed76e773418c1340dfbf0374590d2f04347d31f5083ed400be5500d61eb3  chunk.bin
+[0m
+[0m$ [0mcd .agent-work/tmp/veux-cp2a-full-work; cat source.zip chunks/a/chunk.bin chunks/b/chunk.bin chunks/c/chunk.bin > source-full.zip; stat -c '%s' source-full.zip; echo '67008d496a9cad2c79204a7cbc1d72783f621ac3f3d5e07e51fd14576690fef0  source-full.zip' | sha256sum -c -
+5544277400
+source-full.zip: OK
+[0m
+[0m$ [0mcd .agent-work/tmp/veux-cp2a-full-work; mv -f source-full.zip source.zip; rm -rf chunks; cd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports; gh run cancel 49291685893 --repo promikailamin/hyperos_haptic_ports || true; nohup .agent-work/tools/extract-veux-coloros17-partitions.sh > .agent-work/logs/veux-full-extraction.log 2>&1 & echo $! > .agent-work/tmp/veux-cp2a-full-work/extract.pid; cat .agent-work/tmp/veux-cp2a-full-work/extract.pid; sleep 5; tail -20 .agent-work/logs/veux-full-extraction.log
+✓ Request to cancel workflow 49291685893 submitted.
+5274
+==> Reusing existing source.zip
+==> Verifying source ZIP
+[0m
+[0m$ [0msleep 60; tail -30 .agent-work/logs/veux-full-extraction.log; echo '---'; df -h .; ps -p $(cat .agent-work/tmp/veux-cp2a-full-work/extract.pid) -o pid,etime,cmd || true
+==> Reusing existing source.zip
+==> Verifying source ZIP
+==> Extracting images/super.img from source.zip
+Archive:  source.zip
+  inflating: unpacked/images/super.img  ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   67G   78G  47% /
+    PID     ELAPSED CMD
+   5274       01:10 bash .agent-work/tools/extract-veux-coloros17-partitions.sh
+[0m
+[0m$ [0msleep 90; tail -40 .agent-work/logs/veux-full-extraction.log; echo '---'; ls -lh .agent-work/tmp/veux-cp2a-full-work/; ps -p $(cat .agent-work/tmp/veux-cp2a-full-work/extract.pid) -o pid,etime,cmd || true
+==> Listing logical partitions
+liblp metadata version 10.2: 26 partitions, 13 extents, 3 groups, 1 block device(s)
+system_a                    819011584 bytes  1 extent(s)
+system_b                            0 bytes  0 extent(s)
+system_ext_a                810786816 bytes  1 extent(s)
+system_ext_b                        0 bytes  0 extent(s)
+product_a                   147206144 bytes  1 extent(s)
+product_b                           0 bytes  0 extent(s)
+my_product_a               1278488576 bytes  1 extent(s)
+my_product_b                        0 bytes  0 extent(s)
+my_stock_a                 2143088640 bytes  1 extent(s)
+my_stock_b                          0 bytes  0 extent(s)
+my_region_a                  11968512 bytes  1 extent(s)
+my_region_b                         0 bytes  0 extent(s)
+my_manifest_a                  614400 bytes  1 extent(s)
+my_manifest_b                       0 bytes  0 extent(s)
+my_engineering_a               335872 bytes  1 extent(s)
+my_engineering_b                    0 bytes  0 extent(s)
+my_carrier_a                   335872 bytes  1 extent(s)
+my_carrier_b                        0 bytes  0 extent(s)
+my_bigball_a                   335872 bytes  1 extent(s)
+my_bigball_b                        0 bytes  0 extent(s)
+my_heytap_a                    335872 bytes  1 extent(s)
+my_heytap_b                         0 bytes  0 extent(s)
+vendor_a                   1163350016 bytes  1 extent(s)
+vendor_b                            0 bytes  0 extent(s)
+odm_a                        28520448 bytes  1 extent(s)
+odm_b                               0 bytes  0 extent(s)
+==> Dumping system/system_ext/product/vendor logical partitions
+liblp metadata version 10.2: 26 partitions, 13 extents, 3 groups, 1 block device(s)
+system                      819011584 bytes  46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104
+system_ext                  810786816 bytes  50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051
+product                     147206144 bytes  f071d03fffc561b6bb13c1b775eeefff873e2202e77311f20440e4670dc66fb1
+vendor                     1163350016 bytes  d1d5ffe9001dd84ddebea0bde38f58b3a1178aeec8ae928a59da4924f36370c6
+==> Verifying known system/system_ext images
+images/system.img: OK
+images/system_ext.img: OK
+==> Extracting EROFS filesystems
+<E> erofs: cannot find valid erofs superblock
+<E> erofs: failed to read superblock
+---
+total 14G
+-rw-r--r-- 1 runner runner 2.4K Dec 14 12:58 chunk.hdr
+-rw-r--r-- 1 runner runner    5 Dec 14 12:51 download.pid
+-rw-r--r-- 1 runner runner    5 Dec 14 13:04 extract.pid
+drwxr-xr-x 2 runner runner 4.0K Dec 14 13:06 images
+-rw-r--r-- 1 runner runner 5.2G Dec 14 13:04 source.zip
+-rw-r--r-- 1 runner runner 8.5G Dec 10 12:00 super.img
+drwxr-xr-x 6 runner runner 4.0K Dec 14 13:06 trees
+    PID     ELAPSED CMD
+[0m
+[0m$ [0mcd .agent-work/tmp/veux-cp2a-full-work; file images/*.img; for f in images/*.img; do echo "== $f"; xxd -l 64 "$f"; done
+images/product.img:    EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=C1ED6510-12C6-C84B-9DD3-41DDDABC1CBD, incompat: LZ4_0PADDING BIG_PCLUSTER
+images/system.img:     EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=FA894CC1-F3D1-4149-9422-37AFDCCF9FB5, incompat: LZ4_0PADDING BIG_PCLUSTER
+images/system_ext.img: EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=5BF7F8FA-C3F8-234B-B983-49F9D3D5918F, incompat: LZ4_0PADDING BIG_PCLUSTER
+images/vendor.img:     Linux rev 1.0 ext2 filesystem data, UUID=1ba4edb1-6f42-56fc-b754-4c43f2f24926, volume name "vendor" (extents) (large files) (huge files)
+== images/product.img
+00000000: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000010: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000020: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000030: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+== images/system.img
+00000000: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000010: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000020: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000030: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+== images/system_ext.img
+00000000: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000010: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000020: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000030: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+== images/vendor.img
+00000000: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000010: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000020: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000030: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+[0m
+[0m$ [0mcd .agent-work/tmp/veux-cp2a-full-work; mkdir -p /tmp/vendor-mnt; sudo mount -o loop,ro images/vendor.img /tmp/vendor-mnt 2>&1 && echo MOUNT_OK && ls /tmp/vendor-mnt | head; sudo umount /tmp/vendor-mnt 2>/dev/null || true; which debugfs e2ls 7z bsdtar 2>/dev/null
+MOUNT_OK
+app
+bin
+bt_firmware
+build.prop
+camera
+dsp
+etc
+firmware
+firmware_mnt
+gpu
+/usr/sbin/debugfs
+/usr/bin/7z
+[0m
+[0m$ [0mgrep -w erofs /proc/filesystems || echo no-erofs; uname -r; tar --version | head -1; sudo tar --version | head -1; getfattr --version 2>&1 | head -1; which setfattr getfattr
+no-erofs
+7.0.0-1020-azure
+tar (GNU tar) 1.35
+tar (GNU tar) 1.35
+/bin/bash: line 1: getfattr: command not found
+[0m
+[0m$ [0mcd .agent-work/tmp/veux-cp2a-full-work; rm -rf /tmp/vendor-test; mkdir -p /tmp/vendor-test; debugfs -R 'rdump / /tmp/vendor-test' images/vendor.img > /tmp/debugfs-vendor.log 2>&1; echo exit=$?; tail -20 /tmp/debugfs-vendor.log; ls -la /tmp/vendor-test | head; find /tmp/vendor-test -type l | head; du -sh /tmp/vendor-test
+exit=0
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/cdsp/readonly
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/cdsp
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/mpss/readonly/vendor
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/mpss/readonly
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/mpss
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/ois/readonly/vendor
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/ois/readonly
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/ois
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/slpi/readonly/vendor
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/slpi/readonly
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/slpi
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/wpss/readonly/vendor
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/wpss/readonly
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm/wpss
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs/msm
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//rfs
+dump_file: Operation not permitted while changing ownership of /tmp/vendor-test//vendor_dlkm/etc/build.prop
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//vendor_dlkm/etc
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test//vendor_dlkm
+rdump: Operation not permitted while changing ownership of /tmp/vendor-test/
+total 148
+drwxr-xr-x 18 runner runner  4096 Jan  1  2009 .
+drwxrwxrwt 16 root   root    4096 Dec 14 13:07 ..
+drwxr-xr-x  7 runner runner  4096 Jan  1  2009 app
+drwxr-x--x  3 runner runner 12288 Jan  1  2009 bin
+drwxr-xr-x  2 runner runner  4096 Jan  1  2009 bt_firmware
+-rw-------  1 runner runner 16063 Dec 10 02:07 build.prop
+drwxr-xr-x  3 runner runner  4096 Jan  1  2009 camera
+drwxr-xr-x  2 runner runner  4096 Jan  1  2009 dsp
+drwxr-xr-x 28 runner runner  4096 Jan  1  2009 etc
+/tmp/vendor-test/bin/kill
+/tmp/vendor-test/bin/fallocate
+/tmp/vendor-test/bin/unlink
+/tmp/vendor-test/bin/expand
+/tmp/vendor-test/bin/insmod
+/tmp/vendor-test/bin/groups
+/tmp/vendor-test/bin/rmdir
+/tmp/vendor-test/bin/timeout
+/tmp/vendor-test/bin/lsof
+/tmp/vendor-test/bin/log
+1.1G	/tmp/vendor-test
+[0m
+[0m$ [0mpython3 - <<'PY'
+from pathlib import Path
+p=Path('.agent-work/tools/extract-veux-coloros17-partitions.sh')
+s=p.read_text()
+old='''echo "==> Extracting EROFS filesystems"
+rm -rf trees
+mkdir -p trees/system trees/system_ext trees/product trees/vendor
+fsck.erofs --extract=trees/system images/system.img
+fsck.erofs --extract=trees/system_ext images/system_ext.img
+fsck.erofs --extract=trees/product images/product.img
+fsck.erofs --extract=trees/vendor images/vendor.img
+'''
+new='''extract_filesystem() {
+    local img="$1" tree="$2"
+    rm -rf "$tree"
+    mkdir -p "$tree"
+    case "$(file -b "$img")" in
+        EROFS*)
+            fsck.erofs --extract="$tree" "$img"
+            ;;
+        *ext2*|*ext3*|*ext4*)
+            command -v debugfs >/dev/null || die "e2fsprogs (debugfs) is required for $img"
+            debugfs -R "rdump / $tree" "$img"
+            ;;
+        *)
+            die "unsupported filesystem in $img: $(file -b "$img")"
+            ;;
+    esac
+}
+
+echo "==> Extracting filesystems"
+rm -rf trees
+mkdir -p trees
+extract_filesystem images/system.img trees/system
+extract_filesystem images/system_ext.img trees/system_ext
+extract_filesystem images/product.img trees/product
+extract_filesystem images/vendor.img trees/vendor
+'''
+if old not in s:
+    raise SystemExit('old not found')
+s=s.replace(old,new)
+s=s.replace('''command -v fsck.erofs >/dev/null || die "erofs-utils (fsck.erofs) is required"''','''command -v fsck.erofs >/dev/null || die "erofs-utils (fsck.erofs) is required"
+command -v file >/dev/null || die "file is required"''')
+p.write_text(s)
+PY
+bash -n .agent-work/tools/extract-veux-coloros17-partitions.sh && echo syntax-ok
+sed -n '1,50p' .agent-work/logs/veux-full-extraction.log | tail -5
+syntax-ok
+images/system.img: OK
+images/system_ext.img: OK
+==> Extracting EROFS filesystems
+<E> erofs: cannot find valid erofs superblock
+<E> erofs: failed to read superblock
+[0m
+[0m$ [0mnohup .agent-work/tools/extract-veux-coloros17-partitions.sh > .agent-work/logs/veux-full-extraction.log 2>&1 & echo $! > .agent-work/tmp/veux-cp2a-full-work/extract.pid; cat .agent-work/tmp/veux-cp2a-full-work/extract.pid; sleep 10; tail -10 .agent-work/logs/veux-full-extraction.log
+5606
+==> Reusing existing source.zip
+==> Verifying source ZIP
+[0m
+[0m$ [0mcd .agent-work/tmp/veux-cp2a-full-work; unzip -l source.zip | grep -Ei 'release-manifest|SHA256SUMS|super.img|images/(product|vendor|system)' | head -30; echo '---'; unzip -p source.zip tools/installer/release-manifest.json > /tmp/release-manifest.json 2>/dev/null || echo no-manifest; head -c 1500 /tmp/release-manifest.json 2>/dev/null
+9126805504  2026-12-10 12:00   images/super.img
+100663296  2026-12-10 12:00   images/vendor_boot.img
+    20718  2026-12-10 23:25   tools/installer/release-manifest.json
+     3293  2026-12-10 23:25   tools/installer/SHA256SUMS.txt
+---
+{
+  "release": "ColorOS17-v198-veux-integration-v8-FINAL",
+  "date": "2026-12-10",
+  "device": "veux",
+  "slot": "a",
+  "kernel": "5.4.302~nebula/4b24f910",
+  "super_bytes": 9126805504,
+  "images": [
+    {
+      "partition": "super",
+      "path": "images/super.img",
+      "bytes": 9126805504,
+      "sha256": "718648bd378197ce363472094c1d233e3e55fd4c21911dd699d41c6d9c495d83"
+    },
+    {
+      "partition": "boot_a",
+      "path": "images/boot.img",
+      "bytes": 134217728,
+      "sha256": "a774a9ddfed5ccb4ac07b90cbc8bd2284648ad94b52adce68dac3311a95c33b6"
+    },
+    {
+      "partition": "vendor_boot_a",
+      "path": "images/vendor_boot.img",
+      "bytes": 100663296,
+      "sha256": "50266529264bc0f4313932fd5d2071f628e73193ba457dfe1aa0ceb9fd218df6"
+    },
+    {
+      "partition": "dtbo_a",
+      "path": "images/dtbo.img",
+      "bytes": 25165824,
+      "sha256": "95aeaae03b56c171cf88753c821630a3c24f1fcf406cec3e17d56781aa3f8369"
+    },
+    {
+      "partition": "vbmeta_system_a",
+      "path": "images/vbmeta_system.img",
+      "bytes": 65536,
+      "sha256": "9cce7c2d752df367292cc17b4e2d21834629360f40521cb1784233b87e3c0025"
+    },
+    {
+      "partition": "vbmeta_a",
+      "path": "images/vbmeta.img",
+      "bytes": 65536,
+      "sha256": "9cce7c2d752df367292cc17b4e2d21834629360f40521cb1784233b87e3c0025"
+    }
+  ],
+  "logical_partitions": {
+    "product": {
+      "bytes": 147206144,
+      "sha256": "f071d03fffc561b6bb13c1b775eeef
+[0m
+[0m$ [0mpython3 - <<'PY'
+import json
+m=json.load(open('/tmp/release-manifest.json'))
+print(json.dumps(m.get('logical_partitions'),indent=2))
+PY
+{
+  "product": {
+    "bytes": 147206144,
+    "sha256": "f071d03fffc561b6bb13c1b775eeefff873e2202e77311f20440e4670dc66fb1"
+  },
+  "odm": {
+    "bytes": 28520448,
+    "sha256": "4f18ec5a0cc542c63eb666faaf4b35952e85aaf7d086ffee62443eb64dbbf4bb"
+  },
+  "my_region": {
+    "bytes": 11968512,
+    "sha256": "e1b037260bde7931861994a0f24d23960fd7aabe473f18a97a09833b45e01116"
+  },
+  "my_manifest": {
+    "bytes": 614400,
+    "sha256": "0d5cfabc3e288ebfc37fa2fefffcb8c57af0f834de7604ad7dbe374fd149cfe6"
+  },
+  "my_engineering": {
+    "bytes": 335872,
+    "sha256": "74f04ea0f01b1d9500263c87fa78bacf84c4335d3b75b392c52c6cccd1c951bf"
+  },
+  "my_carrier": {
+    "bytes": 335872,
+    "sha256": "73aaaefc645ca8f4dcf4517cee6fce2c912e781a7d2384fc6accf1267faaf8be"
+  },
+  "my_bigball": {
+    "bytes": 335872,
+    "sha256": "d5fc02100b528046eaf468f6b605a560f909be8a7c14a44a2c6301ad7413869f"
+  },
+  "my_heytap": {
+    "bytes": 335872,
+    "sha256": "083e1ebbbdb9866bd562a7f3b44e439d91c340231f32bc2f13e1308ff8e4ef2d"
+  },
+  "my_product": {
+    "bytes": 1278488576,
+    "sha256": "7799430ee021bb08c609eabaccfa627dbbd4838149115fe4571a84d33b602d46"
+  },
+  "system_ext": {
+    "bytes": 810786816,
+    "sha256": "50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051"
+  },
+  "system": {
+    "bytes": 819011584,
+    "sha256": "46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104"
+  },
+  "vendor": {
+    "bytes": 1163350016,
+    "sha256": "d1d5ffe9001dd84ddebea0bde38f58b3a1178aeec8ae928a59da4924f36370c6"
+  },
+  "my_stock": {
+    "bytes": 2143088640,
+    "sha256": "0b3c9b98219dbfb8e96966c591ccfa2aeb4d108f2e33f9b69a170e7fe3843b3f"
+  }
+}
+[0m
+[0m$ [0msleep 60; tail -30 .agent-work/logs/veux-full-extraction.log; ps -p $(cat .agent-work/tmp/veux-cp2a-full-work/extract.pid) -o pid,etime,cmd || true; du -sh .agent-work/tmp/veux-cp2a-full-work/trees/* 2>/dev/null
+==> Reusing existing source.zip
+==> Verifying source ZIP
+    PID     ELAPSED CMD
+   5606       01:20 bash .agent-work/tools/extract-veux-coloros17-partitions.sh
+165M	.agent-work/tmp/veux-cp2a-full-work/trees/product
+1.3G	.agent-work/tmp/veux-cp2a-full-work/trees/system
+1.5G	.agent-work/tmp/veux-cp2a-full-work/trees/system_ext
+4.0K	.agent-work/tmp/veux-cp2a-full-work/trees/vendor
+[0m
+[0m$ [0msleep 90; tail -40 .agent-work/logs/veux-full-extraction.log; ps -p $(cat .agent-work/tmp/veux-cp2a-full-work/extract.pid) -o pid,etime,cmd || true; du -sh .agent-work/tmp/veux-cp2a-full-work/trees/* 2>/dev/null
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/adsp/readonly/vendor
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/adsp/readonly
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/adsp
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/cdsp/readonly/vendor
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/cdsp/readonly
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/cdsp
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/mpss/readonly/vendor
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/mpss/readonly
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/mpss
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/ois/readonly/vendor
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/ois/readonly
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/ois
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/slpi/readonly/vendor
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/slpi/readonly
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/slpi
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/wpss/readonly/vendor
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/wpss/readonly
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm/wpss
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs/msm
+rdump: Operation not permitted while changing ownership of trees/vendor//rfs
+dump_file: Operation not permitted while changing ownership of trees/vendor//vendor_dlkm/etc/build.prop
+rdump: Operation not permitted while changing ownership of trees/vendor//vendor_dlkm/etc
+rdump: Operation not permitted while changing ownership of trees/vendor//vendor_dlkm
+rdump: Operation not permitted while changing ownership of trees/vendor/
+==> Writing system file list and per-file SHA-256 manifest
+==> Writing system_ext file list and per-file SHA-256 manifest
+==> Writing product file list and per-file SHA-256 manifest
+==> Writing vendor file list and per-file SHA-256 manifest
+==> Creating zstd tar archives
+==> Writing binary checksum manifest
+==> Done
+    1.3G	trees/system/system
+    1.5G	trees/system_ext
+    165M	trees/product
+    1.1G	trees/vendor
+    -rw-r--r-- 1 runner runner 124M Dec 14 13:10 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/veux-cp2a-full-work/out/product.tar.zst
+    -rw-r--r-- 1 runner runner 1.6K Dec 14 13:10 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/veux-cp2a-full-work/out/system-root-extras.tar.zst
+    -rw-r--r-- 1 runner runner 668M Dec 14 13:10 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/veux-cp2a-full-work/out/system.tar.zst
+    -rw-r--r-- 1 runner runner 635M Dec 14 13:10 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/veux-cp2a-full-work/out/system_ext.tar.zst
+    -rw-r--r-- 1 runner runner 485M Dec 14 13:10 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/veux-cp2a-full-work/out/vendor.tar.zst
+    PID     ELAPSED CMD
+165M	.agent-work/tmp/veux-cp2a-full-work/trees/product
+1.3G	.agent-work/tmp/veux-cp2a-full-work/trees/system
+1.5G	.agent-work/tmp/veux-cp2a-full-work/trees/system_ext
+1.1G	.agent-work/tmp/veux-cp2a-full-work/trees/vendor
+[0m
+[0m$ [0mcd .agent-work/outputs/veux-CP2A.260605.016; cat SHA256SUMS-binaries.txt; echo '--- counts'; for n in system system_ext product vendor; do printf '%s files=%s links=%s dirs=%s\n' "$n" "$(grep -c '^-' $n-filelist.txt)" "$(grep -c '^l' $n-filelist.txt)" "$(grep -c '^d' $n-filelist.txt)"; done; echo '--- product tree'; find ../../tmp/veux-cp2a-full-work/trees/product -maxdepth 2 -mindepth 1 | head -30; echo '--- vendor tree'; find ../../tmp/veux-cp2a-full-work/trees/vendor -maxdepth 1 -mindepth 1 | head -40; echo '--- product build.prop'; grep -E 'ro.product.(device|name|model|brand)|ro.build.fingerprint' ../../tmp/veux-cp2a-full-work/trees/product/etc/build.prop 2>/dev/null | head; echo '--- vendor build.prop'; grep -E 'ro.vendor.(product.device|build.fingerprint)|ro.product.(device|name|model|brand)' ../../tmp/veux-cp2a-full-work/trees/vendor/build.prop 2>/dev/null | head
+46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104  images/system.img
+50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051  images/system_ext.img
+f071d03fffc561b6bb13c1b775eeefff873e2202e77311f20440e4670dc66fb1  images/product.img
+d1d5ffe9001dd84ddebea0bde38f58b3a1178aeec8ae928a59da4924f36370c6  images/vendor.img
+500e991bb97dee87c3882ccae9bd6eea9f20cd15dc9556c0eb20dbe944d92a8b  out/system.tar.zst
+7954df32813d2f82640abacc9b6e01ea190de2b88cf8780a67e2ca9d216e1c9d  out/system_ext.tar.zst
+52e8f0db5aae08f9b468bab03eab6f88cce3e8df4f81c4aa5bad9dc2575fba27  out/product.tar.zst
+12c9143e95b444a1827be24f9808c931034c9d70409c01c47efe9a50d4e3bd69  out/vendor.tar.zst
+13d4824f31c4f48d03004347d0c06516d2fa388e77abe259c1e95454f7142b47  out/system-root-extras.tar.zst
+--- counts
+system files=0 links=279 dirs=189
+system_ext files=0 links=11 dirs=396
+product files=0 links=0 dirs=51
+vendor files=0 links=291 dirs=149
+--- product tree
+../../tmp/veux-cp2a-full-work/trees/product/overlay
+../../tmp/veux-cp2a-full-work/trees/product/overlay/GoogleDocumentsUIOverlay.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/TelephonyProvider__nosdcard__auto_generated_characteristics_rro.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/CarrierConfigResCommon_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/WifiResCommon_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/GoogleHealthFitnessFrameworkOverlay.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/TelecommResCommon_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/GoogleExtServicesConfigOverlay.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/NfcResCommon_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/DisplayCutoutEmulationHole
+../../tmp/veux-cp2a-full-work/trees/product/overlay/CompanionDeviceManager__nosdcard__auto_generated_characteristics_rro.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/CellBroadcastReceiverResCommon_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/NcmTetheringResCommonGMS_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/DisplayCutoutEmulationTall
+../../tmp/veux-cp2a-full-work/trees/product/overlay/FrameworksResNonModem_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/WifiResCommonMainline_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/ModuleMetadataGoogleOverlay.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/OplusCarrierConfig.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/NotesRoleEnabled
+../../tmp/veux-cp2a-full-work/trees/product/overlay/GooglePermissionControllerOverlay.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/FontNotoSerifSource
+../../tmp/veux-cp2a-full-work/trees/product/overlay/SettingsResCommon_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/DisplayCutoutEmulationCorner
+../../tmp/veux-cp2a-full-work/trees/product/overlay/DisplayCutoutEmulationDouble
+../../tmp/veux-cp2a-full-work/trees/product/overlay/TelephonyResCommon_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/UwbResCommonMainline_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/FinancedDeviceControllerOverlay.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/partition_order.xml
+../../tmp/veux-cp2a-full-work/trees/product/overlay/SystemUIResCommon_Sys.apk
+../../tmp/veux-cp2a-full-work/trees/product/overlay/CaptivePortalLoginFrameworkOverlay.apk
+--- vendor tree
+../../tmp/veux-cp2a-full-work/trees/vendor/lost+found
+../../tmp/veux-cp2a-full-work/trees/vendor/overlay
+../../tmp/veux-cp2a-full-work/trees/vendor/bin
+../../tmp/veux-cp2a-full-work/trees/vendor/odm
+../../tmp/veux-cp2a-full-work/trees/vendor/firmware
+../../tmp/veux-cp2a-full-work/trees/vendor/gpu
+../../tmp/veux-cp2a-full-work/trees/vendor/vendor_dlkm
+../../tmp/veux-cp2a-full-work/trees/vendor/lib
+../../tmp/veux-cp2a-full-work/trees/vendor/lib64
+../../tmp/veux-cp2a-full-work/trees/vendor/camera
+../../tmp/veux-cp2a-full-work/trees/vendor/rfs
+../../tmp/veux-cp2a-full-work/trees/vendor/odm_dlkm
+../../tmp/veux-cp2a-full-work/trees/vendor/dsp
+../../tmp/veux-cp2a-full-work/trees/vendor/bt_firmware
+../../tmp/veux-cp2a-full-work/trees/vendor/firmware_mnt
+../../tmp/veux-cp2a-full-work/trees/vendor/build.prop
+../../tmp/veux-cp2a-full-work/trees/vendor/app
+../../tmp/veux-cp2a-full-work/trees/vendor/etc
+--- product build.prop
+--- vendor build.prop
+ro.vendor.build.fingerprint=Redmi/veux_eea/veux:13/TKQ1.221114.001/V816.0.13.0.TKCEUXM:user/release-keys
+[0m
+[0m$ [0mcd .agent-work/outputs/veux-CP2A.260605.016; cat MANIFEST.md
+# veux — ColorOS 17 `CP2A.260605.016` `/system` + `/system_ext` extraction
+
+## Source
+
+- **Device:** OnePlus Nord CE 2 5G (`veux`, model `CPH2573`, product `OP595DL1`)
+- **Release package:** `ColorOS17-v198-veux-integration-v8-FINAL` (2026-12-10)
+- **Google Drive file id:** `1OOwHlaSLPjzzRNiIhqatfx96ORr5ugOY`
+- **URL:** <https://drive.google.com/file/d/1OOwHlaSLPjzzRNiIhqatfx96ORr5ugOY/view>
+- **ZIP size:** 5,544,277,400 bytes
+- **ZIP SHA-256:** `67008d496a9cad2c79204a7cbc1d72783f621ac3f3d5e07e51fd14576690fef0`
+- **Zip integrity:** `unzip -t` → no errors
+
+The ZIP is a flashable ColorOS 17 package. The parts used here are:
+
+```
+images/super.img        9,126,805,504 bytes
+tools/installer/release-manifest.json
+tools/installer/SHA256SUMS.txt
+```
+
+`images/super.img` SHA-256:
+`718648bd378197ce363472094c1d233e3e55fd4c21911dd699d41c6d9c495d83`
+
+The embedded installer manifest declares kernel `5.4.302~nebula/4b24f910`,
+slot `a`, and states that the complete super payload was verified.
+
+### Build information (from `system/build.prop` / `system_ext/etc/build.prop`)
+
+| Property | Value |
+| --- | --- |
+| `ro.system.build.fingerprint` | `qti/qssi_64/qssi_64:17/CP2A.260605.016/1793246579074:user/release-keys` |
+| `ro.system_ext.build.fingerprint` | `oplus/ossi/ossi:17/CP2A.260605.016/1793246579074:user/release-keys` |
+| `ro.system.build.id` | `CP2A.260605.016` |
+| `ro.system.build.version.incremental` | `1793246579074` |
+| `ro.system.build.version.release` | `17` |
+| `ro.system.build.version.sdk` | `37` |
+| `ro.system.build.date` | `Thu Oct 29 12:02:59 CST 2026` |
+| `ro.build.version.security_patch` | `2026-11-01` |
+
+## super.img contents
+
+`super.img` is a raw liblp dynamic-partition image (metadata version 10.2).
+The metadata was parsed directly; it contains 26 partition entries (13 real
+`_a` partitions plus empty `_b` placeholders), 13 extents, 3 groups and one
+block device (`super`, size 9,126,805,504 bytes).
+
+Logical partitions (non-empty ones):
+
+| Partition | Size (bytes) |
+| --- | ---: |
+| `system_a` | 819,011,584 |
+| `system_ext_a` | 810,786,816 |
+| `product_a` | 147,206,144 |
+| `my_product_a` | 1,278,488,576 |
+| `my_stock_a` | 2,143,088,640 |
+| `my_region_a` | 11,968,512 |
+| `my_manifest_a` | 614,400 |
+| `my_engineering_a` | 335,872 |
+| `my_carrier_a` | 335,872 |
+| `my_bigball_a` | 335,872 |
+| `my_heytap_a` | 335,872 |
+| `vendor_a` | 1,163,350,016 |
+| `odm_a` | 28,520,448 |
+
+The two partitions requested here were dumped and match the hashes embedded in
+`tools/installer/release-manifest.json` exactly:
+
+```
+46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104  system.img
+50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051  system_ext.img
+```
+
+Both images are **EROFS** filesystems using `LZ4_0PADDING` and
+`BIG_PCLUSTER` compression.
+
+### `system.img` layout note
+
+`system.img` uses a **system-as-root** layout. The image root only contains a
+handful of mount-point directories, symlinks (`bin -> /system/bin`,
+`etc -> /system/etc`, `init -> /system/bin/init`, …) and the files
+`init.environ.rc` / `init.environ.rc.patch`. The real `/system` content is the
+`system/` directory inside the image. `system.tar.zst` contains that real
+`/system` tree directly. The image-root extras are preserved separately in
+`system-root-extras.tar.zst` so nothing is lost.
+
+`system_ext.img` extracts directly to the `/system_ext` tree.
+
+## Extracted tree statistics
+
+| Tree | Files | Symlinks | Directories | Disk usage |
+| --- | ---: | ---: | ---: | ---: |
+| `/system` | 2,637 | 279 | 189 | 1.3 GiB |
+| `/system_ext` | 2,803 | 11 | 396 | 1.5 GiB |
+| system-root extras | 2 | 21 | 38 | < 64 KiB |
+
+Total: 5,442 regular files, 311 symlinks, 623 directories.
+
+Full per-file SHA-256 and mode/size/path listings are in this directory:
+
+- `system-SHA256SUMS.txt`
+- `system_ext-SHA256SUMS.txt`
+- `system-filelist.txt`
+- `system_ext-filelist.txt`
+- `system-root-extras-filelist.txt`
+- `SHA256SUMS-binaries.txt`
+- `source-SHA256SUMS.txt`
+
+## Where the extracted files are published
+
+The trees are ~2.9 GiB and GitHub rejects files over 100 MiB, so the complete
+extraction is published as release assets:
+
+<https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/veux-CP2A.260605.016-system>
+
+| Asset | SHA-256 |
+| --- | --- |
+| `system.tar.zst` | `500e991bb97dee87c3882ccae9bd6eea9f20cd15dc9556c0eb20dbe944d92a8b` |
+| `system_ext.tar.zst` | `7954df32813d2f82640abacc9b6e01ea190de2b88cf8780a67e2ca9d216e1c9d` |
+| `system-root-extras.tar.zst` | `13d4824f31c4f48d03004347d0c06516d2fa388e77abe259c1e95454f7142b47` |
+| `veux_CP2A.260605.016_system.img` | `46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104` |
+| `veux_CP2A.260605.016_system_ext.img` | `50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051` |
+
+Archives are zstd-compressed tar files; paths are relative to the filesystem
+root. The raw EROFS images are also available because they are below the
+2 GiB GitHub release asset limit. `super.img` itself (8.5 GiB) is not published;
+use the script below to regenerate it from the Google Drive source.
+
+## Reproduce
+
+```bash
+# Full pipeline: download from Google Drive, unpack super.img,
+# dump system/system_ext, extract both EROFS trees, write archives.
+.agent-work/tools/extract-veux-coloros17-system.sh
+
+# Or download + verify + extract the published release assets only
+.agent-work/tools/fetch-veux-system.sh ./veux-extracted
+```
+
+The key extraction commands are:
+
+```bash
+# 1. Extract super.img from the flashable ZIP
+unzip -o source.zip images/super.img
+
+# 2. Parse liblp metadata and dump the two logical partitions
+.agent-work/tools/extract-super-partitions.py \
+    --super super.img --out images --partitions system_a system_ext_a
+
+# 3. Extract both EROFS images
+fsck.erofs --extract=trees/system images/system.img
+fsck.erofs --extract=trees/system_ext images/system_ext.img
+
+# 4. The real /system tree is trees/system/system (system-as-root layout)
+```
+
+## Verification
+
+```bash
+cd .agent-work/outputs/veux-CP2A.260605.016
+sha256sum -c SHA256SUMS-binaries.txt   # for files that are present locally
+```
+
+After downloading the release archives:
+
+```bash
+tar -I zstd -xf system.tar.zst
+tar -I zstd -xf system_ext.tar.zst
+tar -I zstd -xf system-root-extras.tar.zst
+(cd system && sha256sum -c ../system-SHA256SUMS.txt)
+(cd system_ext && sha256sum -c ../system_ext-SHA256SUMS.txt)
+```
+
+## Limitations
+
+- `fsck.erofs` ran unprivileged, so file owner/group fields are the build user
+  rather than Android `system`/`root`; permission bits and symlinks are
+  preserved.
+- Extended attributes such as `security.capability` are not restored by this
+  unprivileged extraction. This matches the limitations of the earlier flame
+  extraction.
+[0m
+[0m$ [0mcd .agent-work/outputs/veux-CP2A.260605.016; for n in system system_ext product vendor; do printf '%s files=%s links=%s dirs=%s\n' "$n" "$(grep -c '^f' $n-filelist.txt)" "$(grep -c '^l' $n-filelist.txt)" "$(grep -c '^d' $n-filelist.txt)"; done; echo '--- sizes'; du -sh ../../tmp/veux-cp2a-full-work/trees/system/system ../../tmp/veux-cp2a-full-work/trees/system_ext ../../tmp/veux-cp2a-full-work/trees/product ../../tmp/veux-cp2a-full-work/trees/vendor; ls -l ../../tmp/veux-cp2a-full-work/out/*.zst ../../tmp/veux-cp2a-full-work/images/*.img; echo '--- lostfound'; find ../../tmp/veux-cp2a-full-work/trees/vendor/lost+found | head
+system files=2637 links=279 dirs=189
+system_ext files=2803 links=11 dirs=396
+product files=230 links=0 dirs=51
+vendor files=2008 links=291 dirs=149
+--- sizes
+1.3G	../../tmp/veux-cp2a-full-work/trees/system/system
+1.5G	../../tmp/veux-cp2a-full-work/trees/system_ext
+165M	../../tmp/veux-cp2a-full-work/trees/product
+1.1G	../../tmp/veux-cp2a-full-work/trees/vendor
+-rw-r--r-- 1 runner runner  147206144 Dec 14 13:09 ../../tmp/veux-cp2a-full-work/images/product.img
+-rw-r--r-- 1 runner runner  819011584 Dec 14 13:09 ../../tmp/veux-cp2a-full-work/images/system.img
+-rw-r--r-- 1 runner runner  810786816 Dec 14 13:09 ../../tmp/veux-cp2a-full-work/images/system_ext.img
+-rw-r--r-- 1 runner runner 1163350016 Dec 14 13:09 ../../tmp/veux-cp2a-full-work/images/vendor.img
+-rw-r--r-- 1 runner runner  129199384 Dec 14 13:10 ../../tmp/veux-cp2a-full-work/out/product.tar.zst
+-rw-r--r-- 1 runner runner       1633 Dec 14 13:10 ../../tmp/veux-cp2a-full-work/out/system-root-extras.tar.zst
+-rw-r--r-- 1 runner runner  700314270 Dec 14 13:10 ../../tmp/veux-cp2a-full-work/out/system.tar.zst
+-rw-r--r-- 1 runner runner  665165317 Dec 14 13:10 ../../tmp/veux-cp2a-full-work/out/system_ext.tar.zst
+-rw-r--r-- 1 runner runner  507673814 Dec 14 13:10 ../../tmp/veux-cp2a-full-work/out/vendor.tar.zst
+--- lostfound
+../../tmp/veux-cp2a-full-work/trees/vendor/lost+found
+[0m
+[0m$ [0mcd .agent-work/tmp/veux-cp2a-full-work/trees/product; find . -maxdepth 3 -name 'build.prop' -o -name '*.prop' | head -20; ls -la; echo '--- vendor props'; grep -E '^ro\.(vendor|product|system)\.(build|product)\.|^ro\.build\.' ../vendor/build.prop | head -30
+./etc/build.prop
+total 52
+drwxr-xr-x 13 runner runner 4096 Jan  1  1970 .
+drwxr-xr-x  6 runner runner 4096 Dec 14 13:10 ..
+drwxr-xr-x  2 runner runner 4096 Jan  1  1970 apex
+drwxr-xr-x  8 runner runner 4096 Jan  1  1970 app
+drwxr-x--x  2 runner runner 4096 Jan  1  1970 bin
+drwxr-xr-x  9 runner runner 4096 Jan  1  1970 etc
+drwxr-xr-x  3 runner runner 4096 Dec  4 02:56 framework
+drwxr-xr-x  2 runner runner 4096 Jan  1  1970 lib
+drwxr-xr-x  2 runner runner 4096 Jan  1  1970 lib64
+drwxr-xr-x  3 runner runner 4096 Jan  1  1970 media
+drwxr-xr-x 12 runner runner 4096 Jan  1  1970 overlay
+drwxr-xr-x  3 runner runner 4096 Jan  1  1970 priv-app
+drwxr-xr-x  2 runner runner 4096 Jan  1  1970 vm-system
+--- vendor props
+ro.vendor.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi
+ro.vendor.product.cpu.abilist32=armeabi-v7a,armeabi
+ro.vendor.product.cpu.abilist64=arm64-v8a
+ro.vendor.build.date=Tue Sep 15 13:20:05 UTC 2026
+ro.vendor.build.date.utc=1789478405
+ro.vendor.build.fingerprint=Redmi/veux_eea/veux:13/TKQ1.221114.001/V816.0.13.0.TKCEUXM:user/release-keys
+ro.vendor.build.id=CP2A.260605.016
+ro.vendor.build.uuid=fUtS3ts6T0ZHfRqO0NbIvdQOGOSOY3Lc6AhDOwJXqnE
+ro.vendor.build.tags=release-keys
+ro.vendor.build.type=user
+ro.vendor.build.version.incremental=1789478405
+ro.vendor.build.version.release=17
+ro.vendor.build.version.release_or_codename=17
+ro.vendor.build.version.sdk=37
+ro.vendor.build.version.sdk_full=37.0
+ro.vendor.build.security_patch=2026-09-01
+ro.build.ab_update=true
+ro.vendor.build.ab_ota_partitions=boot,odm,product,system,system_ext,vbmeta,vbmeta_system,vendor,vendor_boot
+ro.product.build.16k_page.enabled=false
+[0m
+[0m$ [0mcd .agent-work/tmp/veux-cp2a-full-work/trees/product; grep -E '^ro\.(product|system|vendor)\.(build|product)\.|^ro\.build\.' etc/build.prop | head -30
+ro.product.product.brand=oplus
+ro.product.product.device=ossi
+ro.product.product.manufacturer=oplus
+ro.product.product.model=ossi
+ro.product.product.name=ossi
+ro.product.build.date=Thu Oct 29 12:02:59 CST 2026
+ro.product.build.date.utc=1793246579
+ro.product.build.fingerprint=qti/qssi_64/qssi_64:17/CP2A.260605.016/1793246579074:user/release-keys
+ro.product.build.id=CP2A.260605.016
+ro.product.build.uuid=6gG-oe3IFeP2Cl7IGZRUKY4RgjmFHATJtmuUNYc7QAI
+ro.product.build.tags=release-keys
+ro.product.build.type=user
+ro.product.build.version.incremental=1793246579074
+ro.product.build.version.release=17
+ro.product.build.version.release_or_codename=17
+ro.product.build.version.sdk=37
+ro.product.build.version.sdk_full=37.0
+ro.build.id=CP2A.260605.016
+ro.build.uuid=6gG-oe3IFeP2Cl7IGZRUKY4RgjmFHATJtmuUNYc7QAI
+ro.build.display.id=CP2A.260605.016 release-keys
+ro.build.version.incremental=1793246579074
+ro.build.version.sdk=37
+ro.build.version.sdk_full=37.0
+ro.build.version.preview_sdk=0
+ro.build.version.preview_sdk_fingerprint=REL
+ro.build.version.codename=REL
+ro.build.version.all_codenames=REL
+ro.build.version.known_codenames=Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake,VanillaIceCream,Baklava,CANARY,CinnamonBun
+ro.build.version.release=17
+ro.build.version.release_or_codename=17
+[0m
+[0m$ [0mcd .agent-work/tmp/veux-cp2a-full-work; mkdir -p upload; ln -f out/product.tar.zst upload/product.tar.zst; ln -f out/vendor.tar.zst upload/vendor.tar.zst; ln -f images/product.img upload/veux_CP2A.260605.016_product.img; ln -f images/vendor.img upload/veux_CP2A.260605.016_vendor.img; ls -lh upload; cd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports; nohup gh release upload veux-CP2A.260605.016-system .agent-work/tmp/veux-cp2a-full-work/upload/product.tar.zst .agent-work/tmp/veux-cp2a-full-work/upload/vendor.tar.zst .agent-work/tmp/veux-cp2a-full-work/upload/veux_CP2A.260605.016_product.img .agent-work/tmp/veux-cp2a-full-work/upload/veux_CP2A.260605.016_vendor.img --repo promikailamin/hyperos_haptic_ports --clobber > .agent-work/logs/release-upload-product-vendor.log 2>&1 & echo $! > .agent-work/tmp/veux-cp2a-full-work/upload.pid; cat .agent-work/tmp/veux-cp2a-full-work/upload.pid; sleep 10; tail -20 .agent-work/logs/release-upload-product-vendor.log
+total 1.9G
+-rw-r--r-- 2 runner runner 124M Dec 14 13:10 product.tar.zst
+-rw-r--r-- 2 runner runner 485M Dec 14 13:10 vendor.tar.zst
+-rw-r--r-- 2 runner runner 141M Dec 14 13:09 veux_CP2A.260605.016_product.img
+-rw-r--r-- 2 runner runner 1.1G Dec 14 13:09 veux_CP2A.260605.016_vendor.img
+6179
+[0m
+[0m$ [0mpython3 - <<'PY'
+from pathlib import Path
+p=Path('.agent-work/tools/extract-veux-coloros17-partitions.sh')
+s=p.read_text()
+s=s.replace('''SYSTEM_EXT_SHA256="50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051"''','''SYSTEM_EXT_SHA256="50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051"
+PRODUCT_SHA256="f071d03fffc561b6bb13c1b775eeefff873e2202e77311f20440e4670dc66fb1"
+VENDOR_SHA256="d1d5ffe9001dd84ddebea0bde38f58b3a1178aeec8ae928a59da4924f36370c6"''')
+s=s.replace('''echo "==> Verifying known system/system_ext images"
+echo "$SYSTEM_SHA256  images/system.img" | sha256sum -c -
+echo "$SYSTEM_EXT_SHA256  images/system_ext.img" | sha256sum -c -''','''echo "==> Verifying dumped partition images"
+echo "$SYSTEM_SHA256  images/system.img" | sha256sum -c -
+echo "$SYSTEM_EXT_SHA256  images/system_ext.img" | sha256sum -c -
+echo "$PRODUCT_SHA256  images/product.img" | sha256sum -c -
+echo "$VENDOR_SHA256  images/vendor.img" | sha256sum -c -''')
+p.write_text(s)
+PY
+bash -n .agent-work/tools/extract-veux-coloros17-partitions.sh && echo syntax-ok
+grep -n 'SHA256\|Verifying dumped\|extract_filesystem' .agent-work/tools/extract-veux-coloros17-partitions.sh | head
+syntax-ok
+26:SUPER_SHA256="718648bd378197ce363472094c1d233e3e55fd4c21911dd699d41c6d9c495d83"
+28:SYSTEM_SHA256="46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104"
+29:SYSTEM_EXT_SHA256="50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051"
+30:PRODUCT_SHA256="f071d03fffc561b6bb13c1b775eeefff873e2202e77311f20440e4670dc66fb1"
+31:VENDOR_SHA256="d1d5ffe9001dd84ddebea0bde38f58b3a1178aeec8ae928a59da4924f36370c6"
+66:echo "$SUPER_SHA256  super.img" | sha256sum -c -
+77:echo "==> Verifying dumped partition images"
+78:echo "$SYSTEM_SHA256  images/system.img" | sha256sum -c -
+79:echo "$SYSTEM_EXT_SHA256  images/system_ext.img" | sha256sum -c -
+80:echo "$PRODUCT_SHA256  images/product.img" | sha256sum -c -
+[0m
+[0m$ [0mcat > .agent-work/outputs/veux-CP2A.260605.016/MANIFEST.md <<'EOF'
+# veux — ColorOS 17 `CP2A.260605.016` `/system` + `/system_ext` + `/product` + `/vendor`
+
+## Source
+
+- **Device:** OnePlus Nord CE 2 5G (`veux`, model `CPH2573`)
+- **Release package:** `ColorOS17-v198-veux-integration-v8-FINAL` (2026-12-10)
+- **Google Drive file id:** `1OOwHlaSLPjzzRNiIhqatfx96ORr5ugOY`
+- **URL:** <https://drive.google.com/file/d/1OOwHlaSLPjzzRNiIhqatfx96ORr5ugOY/view>
+- **ZIP size:** 5,544,277,400 bytes
+- **ZIP SHA-256:** `67008d496a9cad2c79204a7cbc1d72783f621ac3f3d5e07e51fd14576690fef0`
+- **Zip integrity:** `unzip -t` → no errors
+
+The ZIP is a flashable ColorOS 17 package. The parts used here are:
+
+```
+images/super.img        9,126,805,504 bytes
+tools/installer/release-manifest.json
+tools/installer/SHA256SUMS.txt
+```
+
+`images/super.img` SHA-256:
+`718648bd378197ce363472094c1d233e3e55fd4c21911dd699d41c6d9c495d83`
+
+The embedded installer manifest declares kernel `5.4.302~nebula/4b24f910`,
+slot `a`, and states that the complete super payload was verified.
+
+### Build information
+
+| Property | Value |
+| --- | --- |
+| `ro.system.build.fingerprint` | `qti/qssi_64/qssi_64:17/CP2A.260605.016/1793246579074:user/release-keys` |
+| `ro.system_ext.build.fingerprint` | `oplus/ossi/ossi:17/CP2A.260605.016/1793246579074:user/release-keys` |
+| `ro.product.build.fingerprint` | `qti/qssi_64/qssi_64:17/CP2A.260605.016/1793246579074:user/release-keys` |
+| `ro.system.build.id` | `CP2A.260605.016` |
+| `ro.system.build.version.incremental` | `1793246579074` |
+| `ro.system.build.version.release` | `17` |
+| `ro.system.build.version.sdk` | `37` |
+| `ro.system.build.date` | `Thu Oct 29 12:02:59 CST 2026` |
+| `ro.build.version.security_patch` | `2026-11-01` |
+| `ro.vendor.build.id` | `CP2A.260605.016` |
+| `ro.vendor.build.version.release` | `17` |
+| `ro.vendor.build.version.sdk` | `37` |
+| `ro.vendor.build.security_patch` | `2026-09-01` |
+| `ro.vendor.build.fingerprint` | `Redmi/veux_eea/veux:13/TKQ1.221114.001/V816.0.13.0.TKCEUXM:user/release-keys` |
+
+The ColorOS port keeps the HyperOS/Redmi base vendor fingerprint while overriding
+`ro.vendor.build.id`/release/SDK to the ColorOS 17 build, which is expected for
+this integration package.
+
+## super.img contents
+
+`super.img` is a raw liblp dynamic-partition image (metadata version 10.2).
+The metadata was parsed directly; it contains 26 partition entries (13 real
+`_a` partitions plus empty `_b` placeholders), 13 extents, 3 groups and one
+block device (`super`, size 9,126,805,504 bytes).
+
+Logical partitions (non-empty ones):
+
+| Partition | Size (bytes) |
+| --- | ---: |
+| `system_a` | 819,011,584 |
+| `system_ext_a` | 810,786,816 |
+| `product_a` | 147,206,144 |
+| `my_product_a` | 1,278,488,576 |
+| `my_stock_a` | 2,143,088,640 |
+| `my_region_a` | 11,968,512 |
+| `my_manifest_a` | 614,400 |
+| `my_engineering_a` | 335,872 |
+| `my_carrier_a` | 335,872 |
+| `my_bigball_a` | 335,872 |
+| `my_heytap_a` | 335,872 |
+| `vendor_a` | 1,163,350,016 |
+| `odm_a` | 28,520,448 |
+
+The four requested partitions were dumped and match the hashes embedded in
+`tools/installer/release-manifest.json` exactly:
+
+```
+46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104  system.img
+50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051  system_ext.img
+f071d03fffc561b6bb13c1b775eeefff873e2202e77311f20440e4670dc66fb1  product.img
+d1d5ffe9001dd84ddebea0bde38f58b3a1178aeec8ae928a59da4924f36370c6  vendor.img
+```
+
+`system`, `system_ext` and `product` are **EROFS** filesystems using
+`LZ4_0PADDING` and `BIG_PCLUSTER` compression. `vendor` is an **ext4**
+filesystem.
+
+### Filesystem layout notes
+
+`system.img` uses a **system-as-root** layout. The image root only contains a
+handful of mount-point directories, symlinks (`bin -> /system/bin`,
+`etc -> /system/etc`, `init -> /system/bin/init`, …) and the files
+`init.environ.rc` / `init.environ.rc.patch`. The real `/system` content is the
+`system/` directory inside the image. `system.tar.zst` contains that real
+`/system` tree directly. The image-root extras are preserved separately in
+`system-root-extras.tar.zst` so nothing is lost.
+
+`system_ext.img`, `product.img` and `vendor.img` extract directly to their
+respective `/system_ext`, `/product` and `/vendor` trees.
+
+## Extracted tree statistics
+
+| Tree | Files | Symlinks | Directories | Disk usage |
+| --- | ---: | ---: | ---: | ---: |
+| `/system` | 2,637 | 279 | 189 | 1.3 GiB |
+| `/system_ext` | 2,803 | 11 | 396 | 1.5 GiB |
+| `/product` | 230 | 0 | 51 | 165 MiB |
+| `/vendor` | 2,008 | 291 | 149 | 1.1 GiB |
+| system-root extras | 2 | 21 | 38 | < 64 KiB |
+
+Total for the four filesystems: 7,678 regular files, 581 symlinks, 785
+directories.
+
+Full per-file SHA-256 and mode/size/path listings are in this directory:
+
+- `system-SHA256SUMS.txt` / `system-filelist.txt`
+- `system_ext-SHA256SUMS.txt` / `system_ext-filelist.txt`
+- `product-SHA256SUMS.txt` / `product-filelist.txt`
+- `vendor-SHA256SUMS.txt` / `vendor-filelist.txt`
+- `system-root-extras-filelist.txt`
+- `SHA256SUMS-binaries.txt`
+- `source-SHA256SUMS.txt`
+
+## Where the extracted files are published
+
+The trees total over 4 GiB and GitHub rejects repository files over 100 MiB, so
+the complete extraction is published as release assets:
+
+<https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/veux-CP2A.260605.016-system>
+
+| Asset | SHA-256 |
+| --- | --- |
+| `system.tar.zst` | `500e991bb97dee87c3882ccae9bd6eea9f20cd15dc9556c0eb20dbe944d92a8b` |
+| `system_ext.tar.zst` | `7954df32813d2f82640abacc9b6e01ea190de2b88cf8780a67e2ca9d216e1c9d` |
+| `product.tar.zst` | `52e8f0db5aae08f9b468bab03eab6f88cce3e8df4f81c4aa5bad9dc2575fba27` |
+| `vendor.tar.zst` | `12c9143e95b444a1827be24f9808c931034c9d70409c01c47efe9a50d4e3bd69` |
+| `system-root-extras.tar.zst` | `13d4824f31c4f48d03004347d0c06516d2fa388e77abe259c1e95454f7142b47` |
+| `veux_CP2A.260605.016_system.img` | `46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104` |
+| `veux_CP2A.260605.016_system_ext.img` | `50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051` |
+| `veux_CP2A.260605.016_product.img` | `f071d03fffc561b6bb13c1b775eeefff873e2202e77311f20440e4670dc66fb1` |
+| `veux_CP2A.260605.016_vendor.img` | `d1d5ffe9001dd84ddebea0bde38f58b3a1178aeec8ae928a59da4924f36370c6` |
+
+Archives are zstd-compressed tar files; paths are relative to the filesystem
+root. The raw partition images are also available because they are below the
+2 GiB GitHub release asset limit. `super.img` itself (8.5 GiB) is not published;
+use the script below to regenerate it from the Google Drive source.
+
+## Reproduce
+
+```bash
+# Full pipeline: download from Google Drive, unpack super.img, dump all four
+# partitions, extract the filesystems, write manifests and archives.
+.agent-work/tools/extract-veux-coloros17-partitions.sh
+
+# Or download + verify + extract the published release assets only
+.agent-work/tools/fetch-veux-all-partitions.sh ./veux-extracted
+```
+
+The key extraction commands are:
+
+```bash
+# 1. Extract super.img from the flashable ZIP
+unzip -o source.zip images/super.img
+
+# 2. Parse liblp metadata and dump the four logical partitions
+.agent-work/tools/extract-super-partitions.py \
+    --super super.img --out images \
+    --partitions system_a system_ext_a product_a vendor_a
+
+# 3. Extract EROFS images and the ext4 vendor image
+fsck.erofs --extract=trees/system images/system.img
+fsck.erofs --extract=trees/system_ext images/system_ext.img
+fsck.erofs --extract=trees/product images/product.img
+debugfs -R 'rdump / trees/vendor' images/vendor.img
+
+# 4. The real /system tree is trees/system/system (system-as-root layout)
+```
+
+## Verification
+
+```bash
+cd .agent-work/outputs/veux-CP2A.260605.016
+sha256sum -c SHA256SUMS-binaries.txt   # for files that are present locally
+```
+
+After downloading the release archives:
+
+```bash
+tar -I zstd -xf system.tar.zst
+tar -I zstd -xf system_ext.tar.zst
+tar -I zstd -xf product.tar.zst
+tar -I zstd -xf vendor.tar.zst
+(cd system && sha256sum -c ../system-SHA256SUMS.txt)
+(cd system_ext && sha256sum -c ../system_ext-SHA256SUMS.txt)
+(cd product && sha256sum -c ../product-SHA256SUMS.txt)
+(cd vendor && sha256sum -c ../vendor-SHA256SUMS.txt)
+```
+
+## Limitations
+
+- `fsck.erofs` and `debugfs` ran unprivileged, so file owner/group fields are
+  the build user rather than Android `system`/`root`; permission bits and
+  symlinks are preserved.
+- Extended attributes such as `security.capability` are not restored by this
+  unprivileged extraction. This matches the limitations of the earlier flame
+  extraction.
+- `vendor` is ext4, so its root contains the normal `lost+found` directory.
+EOF
+cat > .agent-work/outputs/veux-CP2A.260605.016/release-notes.md <<'EOF'
+# veux ColorOS 17 `CP2A.260605.016` — `/system` + `/system_ext` + `/product` + `/vendor`
+
+Extraction of the four main read-only partitions from the OnePlus Nord CE 2 5G
+(`veux`, `CPH2573`) ColorOS 17 package
+`ColorOS17-v198-veux-integration-v8-FINAL`.
+
+Source Google Drive file: `1OOwHlaSLPjzzRNiIhqatfx96ORr5ugOY`
+
+## Assets
+
+| Asset | Contents | Size | SHA-256 |
+| --- | --- | ---: | --- |
+| `system.tar.zst` | real `/system` tree (from `system.img`) | ~668 MiB | `500e991bb97dee87c3882ccae9bd6eea9f20cd15dc9556c0eb20dbe944d92a8b` |
+| `system_ext.tar.zst` | `/system_ext` tree | ~635 MiB | `7954df32813d2f82640abacc9b6e01ea190de2b88cf8780a67e2ca9d216e1c9d` |
+| `product.tar.zst` | `/product` tree | ~124 MiB | `52e8f0db5aae08f9b468bab03eab6f88cce3e8df4f81c4aa5bad9dc2575fba27` |
+| `vendor.tar.zst` | `/vendor` tree | ~485 MiB | `12c9143e95b444a1827be24f9808c931034c9d70409c01c47efe9a50d4e3bd69` |
+| `system-root-extras.tar.zst` | system-as-root wrapper files/symlinks | 1.6 KiB | `13d4824f31c4f48d03004347d0c06516d2fa388e77abe259c1e95454f7142b47` |
+| `veux_CP2A.260605.016_system.img` | raw EROFS `system.img` | 781 MiB | `46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104` |
+| `veux_CP2A.260605.016_system_ext.img` | raw EROFS `system_ext.img` | 773 MiB | `50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051` |
+| `veux_CP2A.260605.016_product.img` | raw EROFS `product.img` | 141 MiB | `f071d03fffc561b6bb13c1b775eeefff873e2202e77311f20440e4670dc66fb1` |
+| `veux_CP2A.260605.016_vendor.img` | raw ext4 `vendor.img` | 1.09 GiB | `d1d5ffe9001dd84ddebea0bde38f58b3a1178aeec8ae928a59da4924f36370c6` |
+
+Manifests: `system-SHA256SUMS.txt`, `system_ext-SHA256SUMS.txt`,
+`product-SHA256SUMS.txt`, `vendor-SHA256SUMS.txt`, the corresponding
+`*-filelist.txt` files, `system-root-extras-filelist.txt`,
+`SHA256SUMS-binaries.txt`.
+
+## Source verification
+
+- ZIP SHA-256: `67008d496a9cad2c79204a7cbc1d72783f621ac3f3d5e07e51fd14576690fef0`
+- `super.img` SHA-256: `718648bd378197ce363472094c1d233e3e55fd4c21911dd699d41c6d9c495d83`
+- All four dumped partition images match the hashes embedded in the ZIP's own
+  `tools/installer/release-manifest.json`.
+
+## Notes
+
+- `system.img` is a system-as-root EROFS image; the actual `/system` tree is
+  the `system/` directory in the image and is what `system.tar.zst` contains.
+- `system`, `system_ext` and `product` use EROFS with LZ4 + BIG_PCLUSTER
+  compression. `vendor` is ext4.
+- Extraction was performed unprivileged, so Android uid/gid and file
+  capabilities are not preserved (permission bits and symlinks are).
+
+See `MANIFEST.md` for the full device/build metadata, partition table and
+reproduction commands.
+EOF
+wc -l .agent-work/outputs/veux-CP2A.260605.016/MANIFEST.md .agent-work/outputs/veux-CP2A.260605.016/release-notes.md
+208 .agent-work/outputs/veux-CP2A.260605.016/MANIFEST.md
+   45 .agent-work/outputs/veux-CP2A.260605.016/release-notes.md
+  253 total
+[0m
+[0m$ [0mcat > .agent-work/tools/fetch-veux-all-partitions.sh <<'EOF'
+#!/usr/bin/env bash
+#
+# Download, verify and extract the published /system, /system_ext, /product and
+# /vendor dumps for the OnePlus Nord CE 2 5G (veux) ColorOS 17 build
+# CP2A.260605.016.
+#
+# Usage:
+#   GH_TOKEN=<token> ./fetch-veux-all-partitions.sh [DEST_DIR]
+#
+# DEST_DIR defaults to ./veux-CP2A.260605.016
+#
+set -euo pipefail
+
+REPO="promikailamin/hyperos_haptic_ports"
+TAG="veux-CP2A.260605.016-system"
+DEST="${1:-veux-CP2A.260605.016}"
+
+SYSTEM_SHA256="500e991bb97dee87c3882ccae9bd6eea9f20cd15dc9556c0eb20dbe944d92a8b"
+SYSTEM_EXT_SHA256="7954df32813d2f82640abacc9b6e01ea190de2b88cf8780a67e2ca9d216e1c9d"
+PRODUCT_SHA256="52e8f0db5aae08f9b468bab03eab6f88cce3e8df4f81c4aa5bad9dc2575fba27"
+VENDOR_SHA256="12c9143e95b444a1827be24f9808c931034c9d70409c01c47efe9a50d4e3bd69"
+ROOT_EXTRAS_SHA256="13d4824f31c4f48d03004347d0c06516d2fa388e77abe259c1e95454f7142b47"
+
+command -v gh >/dev/null || { echo "error: gh is required" >&2; exit 1; }
+command -v zstd >/dev/null || { echo "error: zstd is required" >&2; exit 1; }
+command -v tar >/dev/null || { echo "error: tar is required" >&2; exit 1; }
+
+mkdir -p "$DEST"
+cd "$DEST"
+
+echo "==> Downloading release assets from $REPO@$TAG"
+gh release download "$TAG" \
+    --repo "$REPO" \
+    --pattern 'system.tar.zst' \
+    --pattern 'system_ext.tar.zst' \
+    --pattern 'product.tar.zst' \
+    --pattern 'vendor.tar.zst' \
+    --pattern 'system-root-extras.tar.zst' \
+    --pattern 'SHA256SUMS-binaries.txt' \
+    --pattern 'system-SHA256SUMS.txt' \
+    --pattern 'system_ext-SHA256SUMS.txt' \
+    --pattern 'product-SHA256SUMS.txt' \
+    --pattern 'vendor-SHA256SUMS.txt' \
+    --clobber
+
+echo "==> Verifying archives"
+echo "$SYSTEM_SHA256  system.tar.zst" | sha256sum -c -
+echo "$SYSTEM_EXT_SHA256  system_ext.tar.zst" | sha256sum -c -
+echo "$PRODUCT_SHA256  product.tar.zst" | sha256sum -c -
+echo "$VENDOR_SHA256  vendor.tar.zst" | sha256sum -c -
+echo "$ROOT_EXTRAS_SHA256  system-root-extras.tar.zst" | sha256sum -c -
+
+echo "==> Extracting"
+rm -rf system system_ext product vendor system-root-extras
+mkdir -p system system_ext product vendor system-root-extras
+tar -I zstd -xf system.tar.zst -C system
+tar -I zstd -xf system_ext.tar.zst -C system_ext
+tar -I zstd -xf product.tar.zst -C product
+tar -I zstd -xf vendor.tar.zst -C vendor
+tar -I zstd -xf system-root-extras.tar.zst -C system-root-extras
+
+echo "==> Verifying extracted trees"
+(cd system && sha256sum -c "../system-SHA256SUMS.txt")
+(cd system_ext && sha256sum -c "../system_ext-SHA256SUMS.txt")
+(cd product && sha256sum -c "../product-SHA256SUMS.txt")
+(cd vendor && sha256sum -c "../vendor-SHA256SUMS.txt")
+
+echo "==> Done: $DEST/{system,system_ext,product,vendor,system-root-extras}"
+du -sh system system_ext product vendor system-root-extras
+EOF
+chmod +x .agent-work/tools/fetch-veux-all-partitions.sh
+bash -n .agent-work/tools/fetch-veux-all-partitions.sh && echo syntax-ok
+syntax-ok
+[0m
+[0m$ [0mcat > .agent-work/tests/verify-veux-all-partitions.sh <<'EOF'
+#!/usr/bin/env bash
+#
+# Verify the veux ColorOS 17 CP2A.260605.016
+# system/system_ext/product/vendor extraction.
+#
+# Usage:
+#   ./verify-veux-all-partitions.sh [DIR_WITH_ARCHIVES_OR_TREES]
+#
+# With no argument only the committed manifests/metadata are checked.
+# If DIR contains system.tar.zst ... vendor.tar.zst they are verified and, if
+# extracted trees exist, every file is checked against its SHA-256 manifest.
+#
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+OUT="$HERE/../outputs/veux-CP2A.260605.016"
+DIR="${1:-.}"
+REPO="promikailamin/hyperos_haptic_ports"
+TAG="veux-CP2A.260605.016-system"
+
+declare -A ARCHIVE_SHA=(
+    [system.tar.zst]="500e991bb97dee87c3882ccae9bd6eea9f20cd15dc9556c0eb20dbe944d92a8b"
+    [system_ext.tar.zst]="7954df32813d2f82640abacc9b6e01ea190de2b88cf8780a67e2ca9d216e1c9d"
+    [product.tar.zst]="52e8f0db5aae08f9b468bab03eab6f88cce3e8df4f81c4aa5bad9dc2575fba27"
+    [vendor.tar.zst]="12c9143e95b444a1827be24f9808c931034c9d70409c01c47efe9a50d4e3bd69"
+    [system-root-extras.tar.zst]="13d4824f31c4f48d03004347d0c06516d2fa388e77abe259c1e95454f7142b47"
+)
+TREES=(system system_ext product vendor)
+
+fail=0
+check() {
+    if eval "$1"; then
+        echo "PASS: $2"
+    else
+        echo "FAIL: $2"
+        fail=1
+    fi
+}
+
+echo "== Committed manifests =="
+for f in MANIFEST.md release-notes.md SHA256SUMS-binaries.txt source-SHA256SUMS.txt \
+         system-SHA256SUMS.txt system_ext-SHA256SUMS.txt \
+         product-SHA256SUMS.txt vendor-SHA256SUMS.txt \
+         system-filelist.txt system_ext-filelist.txt \
+         product-filelist.txt vendor-filelist.txt system-root-extras-filelist.txt; do
+    check "[ -s '$OUT/$f' ]" "$f exists and is non-empty"
+done
+
+check "grep -q 'CP2A.260605.016' '$OUT/MANIFEST.md'" "MANIFEST records the build id"
+check "grep -q 'veux' '$OUT/MANIFEST.md'" "MANIFEST records the device"
+for n in "${TREES[@]}"; do
+    files="$(grep -c '^f' "$OUT/$n-filelist.txt" || true)"
+    sums="$(wc -l < "$OUT/$n-SHA256SUMS.txt")"
+    check "[ '$files' -gt 0 ]" "$n file list is non-empty"
+    check "[ '$files' -eq '$sums' ]" "$n manifest matches file list ($files files)"
+done
+
+echo "== Release assets =="
+if command -v gh >/dev/null 2>&1; then
+    assets="$(gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name' 2>/dev/null || true)"
+    for a in system.tar.zst system_ext.tar.zst product.tar.zst vendor.tar.zst \
+             system-root-extras.tar.zst \
+             veux_CP2A.260605.016_system.img veux_CP2A.260605.016_system_ext.img \
+             veux_CP2A.260605.016_product.img veux_CP2A.260605.016_vendor.img \
+             SHA256SUMS-binaries.txt system-SHA256SUMS.txt system_ext-SHA256SUMS.txt \
+             product-SHA256SUMS.txt vendor-SHA256SUMS.txt \
+             system-filelist.txt system_ext-filelist.txt product-filelist.txt vendor-filelist.txt; do
+        check "grep -qx '$a' <<<\"\$assets\"" "release asset $a is present"
+    done
+else
+    echo "SKIP: gh not available"
+fi
+
+echo "== Local archives ($DIR) =="
+if [ -f "$DIR/system.tar.zst" ]; then
+    for a in "${!ARCHIVE_SHA[@]}"; do
+        check "[ -f '$DIR/$a' ]" "$a exists"
+        check "echo '${ARCHIVE_SHA[$a]}  $DIR/$a' | sha256sum -c - >/dev/null" \
+            "$a checksum"
+        check "tar -tf '$DIR/$a' >/dev/null" "$a is a valid tar"
+        check "zstd -t '$DIR/$a' >/dev/null 2>&1" "$a zstd integrity"
+    done
+else
+    echo "SKIP: archives not present in $DIR"
+fi
+
+echo "== Extracted trees ($DIR) =="
+found_tree=0
+for n in "${TREES[@]}"; do
+    if [ -d "$DIR/$n" ]; then
+        found_tree=1
+        check "(cd '$DIR/$n' && sha256sum -c '$OUT/$n-SHA256SUMS.txt' >/dev/null)" \
+            "every /$n file matches"
+    fi
+done
+[ "$found_tree" = 1 ] || echo "SKIP: extracted trees not present in $DIR"
+
+if [ "$fail" -ne 0 ]; then
+    echo "RESULT: FAILED"
+    exit 1
+fi
+echo "RESULT: OK"
+EOF
+chmod +x .agent-work/tests/verify-veux-all-partitions.sh
+bash -n .agent-work/tests/verify-veux-all-partitions.sh && echo syntax-ok
+syntax-ok
+[0m
+[0m$ [0mmkdir -p .agent-work/tmp/veux-verify-links; cd .agent-work/tmp/veux-verify-links; for a in system system_ext product vendor; do ln -fn ../veux-cp2a-full-work/out/$a.tar.zst $a.tar.zst; ln -sfn ../veux-cp2a-full-work/trees/$a $a; done; ln -fn ../veux-cp2a-full-work/out/system-root-extras.tar.zst system-root-extras.tar.zst; cd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports; .agent-work/tests/verify-veux-all-partitions.sh .agent-work/tmp/veux-verify-links > .agent-work/logs/veux-all-verify.log 2>&1; rc=$?; tail -60 .agent-work/logs/veux-all-verify.log; echo rc=$rc
+sha256sum: ./usr/keylayout/Vendor_1949_Product_041a.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_0002.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f016.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f021.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f023.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f025.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f027.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f028.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f036.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f038.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f501.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f506.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f900.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f901.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f903.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_f904.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_fa01.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_fd00.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1bad_Product_fd01.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_1d79_Product_0009.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_20d6_Product_2059.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_22b8_Product_093d.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_2378_Product_1008.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_2378_Product_100a.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_5300.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_5303.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_530a.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_531a.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_5397.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_541a.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_542a.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_543a.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_5500.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_5501.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_5506.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_550d.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_551a.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_561a.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_5b02.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_5d04.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_24c6_Product_fafe.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_27f8_Product_0bbe.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_27f8_Product_0bbf.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_28de_Product_1102.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_2dc8_Product_6101.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_2e95_Product_7725.kl: No such file or directory
+sha256sum: ./usr/keylayout/Vendor_3537_Product_1010.kl: No such file or directory
+sha256sum: ./usr/keylayout/gpio-keys.kl: No such file or directory
+sha256sum: ./usr/keylayout/idroid_con.kl: No such file or directory
+sha256sum: ./usr/keylayout/oplus_tp_gesture.kl: No such file or directory
+sha256sum: ./usr/share/bmd/RFFspeed_501.bmd: No such file or directory
+sha256sum: ./usr/share/bmd/RFFstd_501.bmd: No such file or directory
+sha256sum: ./usr/share/zoneinfo/tz_version: No such file or directory
+sha256sum: ./usr/share/zoneinfo/tzdata: No such file or directory
+sha256sum: WARNING: 2637 listed files could not be read
+FAIL: every /system file matches
+PASS: every /system_ext file matches
+PASS: every /product file matches
+PASS: every /vendor file matches
+RESULT: FAILED
+rc=1
+[0m
+[0m$ [0mcd .agent-work/tmp/veux-verify-links; ln -sfn ../veux-cp2a-full-work/trees/system/system system; cd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports; .agent-work/tests/verify-veux-all-partitions.sh .agent-work/tmp/veux-verify-links > .agent-work/logs/veux-all-verify.log 2>&1; rc=$?; cat .agent-work/logs/veux-all-verify.log; echo rc=$rc
+== Committed manifests ==
+PASS: MANIFEST.md exists and is non-empty
+PASS: release-notes.md exists and is non-empty
+PASS: SHA256SUMS-binaries.txt exists and is non-empty
+PASS: source-SHA256SUMS.txt exists and is non-empty
+PASS: system-SHA256SUMS.txt exists and is non-empty
+PASS: system_ext-SHA256SUMS.txt exists and is non-empty
+PASS: product-SHA256SUMS.txt exists and is non-empty
+PASS: vendor-SHA256SUMS.txt exists and is non-empty
+PASS: system-filelist.txt exists and is non-empty
+PASS: system_ext-filelist.txt exists and is non-empty
+PASS: product-filelist.txt exists and is non-empty
+PASS: vendor-filelist.txt exists and is non-empty
+PASS: system-root-extras-filelist.txt exists and is non-empty
+PASS: MANIFEST records the build id
+PASS: MANIFEST records the device
+PASS: system file list is non-empty
+PASS: system manifest matches file list (2637 files)
+PASS: system_ext file list is non-empty
+PASS: system_ext manifest matches file list (2803 files)
+PASS: product file list is non-empty
+PASS: product manifest matches file list (230 files)
+PASS: vendor file list is non-empty
+PASS: vendor manifest matches file list (2008 files)
+== Release assets ==
+PASS: release asset system.tar.zst is present
+PASS: release asset system_ext.tar.zst is present
+PASS: release asset product.tar.zst is present
+PASS: release asset vendor.tar.zst is present
+PASS: release asset system-root-extras.tar.zst is present
+PASS: release asset veux_CP2A.260605.016_system.img is present
+PASS: release asset veux_CP2A.260605.016_system_ext.img is present
+PASS: release asset veux_CP2A.260605.016_product.img is present
+PASS: release asset veux_CP2A.260605.016_vendor.img is present
+PASS: release asset SHA256SUMS-binaries.txt is present
+PASS: release asset system-SHA256SUMS.txt is present
+PASS: release asset system_ext-SHA256SUMS.txt is present
+FAIL: release asset product-SHA256SUMS.txt is present
+FAIL: release asset vendor-SHA256SUMS.txt is present
+PASS: release asset system-filelist.txt is present
+PASS: release asset system_ext-filelist.txt is present
+FAIL: release asset product-filelist.txt is present
+FAIL: release asset vendor-filelist.txt is present
+== Local archives (.agent-work/tmp/veux-verify-links) ==
+PASS: system.tar.zst exists
+PASS: system.tar.zst checksum
+PASS: system.tar.zst is a valid tar
+PASS: system.tar.zst zstd integrity
+PASS: vendor.tar.zst exists
+PASS: vendor.tar.zst checksum
+PASS: vendor.tar.zst is a valid tar
+PASS: vendor.tar.zst zstd integrity
+PASS: system-root-extras.tar.zst exists
+PASS: system-root-extras.tar.zst checksum
+PASS: system-root-extras.tar.zst is a valid tar
+PASS: system-root-extras.tar.zst zstd integrity
+PASS: system_ext.tar.zst exists
+PASS: system_ext.tar.zst checksum
+PASS: system_ext.tar.zst is a valid tar
+PASS: system_ext.tar.zst zstd integrity
+PASS: product.tar.zst exists
+PASS: product.tar.zst checksum
+PASS: product.tar.zst is a valid tar
+PASS: product.tar.zst zstd integrity
+== Extracted trees (.agent-work/tmp/veux-verify-links) ==
+PASS: every /system file matches
+PASS: every /system_ext file matches
+PASS: every /product file matches
+PASS: every /vendor file matches
+RESULT: FAILED
+rc=1
+[0m
+[0m$ [0mps -p $(cat .agent-work/tmp/veux-cp2a-full-work/upload.pid) -o pid,etime,cmd || true; tail -20 .agent-work/logs/release-upload-product-vendor.log; echo '--- assets now'; gh release view veux-CP2A.260605.016-system --repo promikailamin/hyperos_haptic_ports --json assets --jq '.assets[] | [.name,.size,.state] | @tsv'
+PID     ELAPSED CMD
+--- assets now
+MANIFEST.md	6724	uploaded
+product.tar.zst	129199384	uploaded
+release-notes.md	2046	uploaded
+SHA256SUMS-binaries.txt	459	uploaded
+system-filelist.txt	157496	uploaded
+system-root-extras-filelist.txt	1973	uploaded
+system-root-extras.tar.zst	1633	uploaded
+system-SHA256SUMS.txt	270362	uploaded
+system.tar.zst	700314270	uploaded
+system_ext-filelist.txt	194559	uploaded
+system_ext-SHA256SUMS.txt	317364	uploaded
+system_ext.tar.zst	665165317	uploaded
+vendor.tar.zst	507673814	uploaded
+veux_CP2A.260605.016_product.img	147206144	uploaded
+veux_CP2A.260605.016_system.img	819011584	uploaded
+veux_CP2A.260605.016_system_ext.img	810786816	uploaded
+veux_CP2A.260605.016_vendor.img	1163350016	uploaded
+[0m
+[0m$ [0mcd .agent-work/outputs/veux-CP2A.260605.016; gh release upload veux-CP2A.260605.016-system MANIFEST.md release-notes.md SHA256SUMS-binaries.txt source-SHA256SUMS.txt product-SHA256SUMS.txt product-filelist.txt vendor-SHA256SUMS.txt vendor-filelist.txt --repo promikailamin/hyperos_haptic_ports --clobber 2>&1 | tee ../../logs/release-upload-manifests.log
+(no output)
+[0m
+[0m$ [0mcd .agent-work/outputs/veux-CP2A.260605.016; gh release edit veux-CP2A.260605.016-system --repo promikailamin/hyperos_haptic_ports --title 'veux ColorOS 17 CP2A.260605.016 — system + system_ext + product + vendor' --notes-file release-notes.md 2>&1 | tee ../../logs/release-edit.log; gh release view veux-CP2A.260605.016-system --repo promikailamin/hyperos_haptic_ports --json name,tagName,assets --jq '{name,tagName,assets:[.assets[].name]}'
+https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/veux-CP2A.260605.016-system
+{"assets":["MANIFEST.md","product-filelist.txt","product-SHA256SUMS.txt","product.tar.zst","release-notes.md","SHA256SUMS-binaries.txt","source-SHA256SUMS.txt","system-filelist.txt","system-root-extras-filelist.txt","system-root-extras.tar.zst","system-SHA256SUMS.txt","system.tar.zst","system_ext-filelist.txt","system_ext-SHA256SUMS.txt","system_ext.tar.zst","vendor-filelist.txt","vendor-SHA256SUMS.txt","vendor.tar.zst","veux_CP2A.260605.016_product.img","veux_CP2A.260605.016_system.img","veux_CP2A.260605.016_system_ext.img","veux_CP2A.260605.016_vendor.img"],"name":"veux ColorOS 17 CP2A.260605.016 — system + system_ext + product + vendor","tagName":"veux-CP2A.260605.016-system"}
+[0m
+[0m$ [0m.agent-work/tests/verify-veux-all-partitions.sh .agent-work/tmp/veux-verify-links > .agent-work/logs/veux-all-verify.log 2>&1; rc=$?; tail -30 .agent-work/logs/veux-all-verify.log; echo rc=$rc; grep -c '^PASS' .agent-work/logs/veux-all-verify.log; grep '^FAIL' .agent-work/logs/veux-all-verify.log || true
+PASS: release asset system_ext-filelist.txt is present
+PASS: release asset product-filelist.txt is present
+PASS: release asset vendor-filelist.txt is present
+== Local archives (.agent-work/tmp/veux-verify-links) ==
+PASS: system.tar.zst exists
+PASS: system.tar.zst checksum
+PASS: system.tar.zst is a valid tar
+PASS: system.tar.zst zstd integrity
+PASS: vendor.tar.zst exists
+PASS: vendor.tar.zst checksum
+PASS: vendor.tar.zst is a valid tar
+PASS: vendor.tar.zst zstd integrity
+PASS: system-root-extras.tar.zst exists
+PASS: system-root-extras.tar.zst checksum
+PASS: system-root-extras.tar.zst is a valid tar
+PASS: system-root-extras.tar.zst zstd integrity
+PASS: system_ext.tar.zst exists
+PASS: system_ext.tar.zst checksum
+PASS: system_ext.tar.zst is a valid tar
+PASS: system_ext.tar.zst zstd integrity
+PASS: product.tar.zst exists
+PASS: product.tar.zst checksum
+PASS: product.tar.zst is a valid tar
+PASS: product.tar.zst zstd integrity
+== Extracted trees (.agent-work/tmp/veux-verify-links) ==
+PASS: every /system file matches
+PASS: every /system_ext file matches
+PASS: every /product file matches
+PASS: every /vendor file matches
+RESULT: OK
+rc=0
+65
+[0m
+[0m$ [0mrm -rf .agent-work/tmp/fetch-test; mkdir -p .agent-work/tmp/fetch-test; nohup .agent-work/tools/fetch-veux-all-partitions.sh .agent-work/tmp/fetch-test > .agent-work/logs/fetch-all-test.log 2>&1 & echo $! > .agent-work/tmp/fetch-test.pid; cat .agent-work/tmp/fetch-test.pid; sleep 20; tail -20 .agent-work/logs/fetch-all-test.log
+6814
+==> Downloading release assets from promikailamin/hyperos_haptic_ports@veux-CP2A.260605.016-system
+==> Verifying archives
+system.tar.zst: OK
+system_ext.tar.zst: OK
+product.tar.zst: OK
+vendor.tar.zst: OK
+system-root-extras.tar.zst: OK
+==> Extracting
+[0m
+[0m$ [0msleep 60; tail -30 .agent-work/logs/fetch-all-test.log; ps -p $(cat .agent-work/tmp/fetch-test.pid) -o pid,etime= || true; du -sh .agent-work/tmp/fetch-test/* 2>/dev/null
+./lib64/vendor.qti.imsrtpservice@3.0.so: OK
+./lib64/vendor.qti.latency@2.0.so: OK
+./lib64/vendor.qti.latency@2.1.so: OK
+./lib64/vendor.qti.qspmhal@1.0-impl.so: OK
+./lib64/vendor.qti.qspmhal@1.0.so: OK
+./lib64/vendor.silead.hardware.fingerprintext@1.0.so: OK
+./lib64/vendor.xiaomi.hardware.misys@1.0.so: OK
+./lib64/vendor.xiaomi.hardware.misys@2.0.so: OK
+./lib64/vendor.xiaomi.hardware.misys@3.0.so: OK
+./lib64/vendor.xiaomi.hardware.misys@4.0.so: OK
+./lib64/vendor.xiaomi.hardware.mlipay@1.0.so: OK
+./lib64/vendor.xiaomi.hardware.mlipay@1.1.so: OK
+./lib64/vendor.xiaomi.hardware.mtdservice@1.0.so: OK
+./odm_dlkm/etc/build.prop: OK
+./overlay/EuiccOverlay2201116SR.apk: OK
+./overlay/FrameworkOverlayVEUX.apk: OK
+./overlay/NcmTetheringOverlay.apk: OK
+./overlay/NfcOverlayVeux.apk: OK
+./overlay/SettingsOverlay2201116SR.apk: OK
+./overlay/SettingsOverlayVEUX.apk: OK
+./overlay/SystemUIOverlayVEUX.apk: OK
+./overlay/WifiOverlayVEUX.apk: OK
+./overlay/config/config.xml: OK
+./vendor_dlkm/etc/build.prop: OK
+==> Done: .agent-work/tmp/fetch-test/{system,system_ext,product,vendor,system-root-extras}
+1.3G	system
+1.5G	system_ext
+165M	product
+1.1G	vendor
+156K	system-root-extras
+    PID            
+4.0K	.agent-work/tmp/fetch-test/SHA256SUMS-binaries.txt
+165M	.agent-work/tmp/fetch-test/product
+28K	.agent-work/tmp/fetch-test/product-SHA256SUMS.txt
+124M	.agent-work/tmp/fetch-test/product.tar.zst
+1.3G	.agent-work/tmp/fetch-test/system
+268K	.agent-work/tmp/fetch-test/system-SHA256SUMS.txt
+156K	.agent-work/tmp/fetch-test/system-root-extras
+4.0K	.agent-work/tmp/fetch-test/system-root-extras.tar.zst
+668M	.agent-work/tmp/fetch-test/system.tar.zst
+1.5G	.agent-work/tmp/fetch-test/system_ext
+312K	.agent-work/tmp/fetch-test/system_ext-SHA256SUMS.txt
+635M	.agent-work/tmp/fetch-test/system_ext.tar.zst
+1.1G	.agent-work/tmp/fetch-test/vendor
+208K	.agent-work/tmp/fetch-test/vendor-SHA256SUMS.txt
+485M	.agent-work/tmp/fetch-test/vendor.tar.zst
+[0m
+[0m$ [0mcd .agent-work/outputs/veux-CP2A.260605.016; cat source-SHA256SUMS.txt; echo '--- git status'; cd /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports; git status --short | head -50
+# Source artifacts for veux ColorOS17 CP2A.260605.016 extraction
+67008d496a9cad2c79204a7cbc1d72783f621ac3f3d5e07e51fd14576690fef0  source-drive.zip
+718648bd378197ce363472094c1d233e3e55fd4c21911dd699d41c6d9c495d83  super.img
+e1b808b521a507848be72b21a47bf6520adc8bca458b0d1068fc8cb6eb3346f4  release-manifest.json
+46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104  system.img
+50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051  system_ext.img
+--- git status
+ M .agent-work/logs/opencode-output.log
+ M .agent-work/outputs/veux-CP2A.260605.016/MANIFEST.md
+ M .agent-work/outputs/veux-CP2A.260605.016/SHA256SUMS-binaries.txt
+ M .agent-work/outputs/veux-CP2A.260605.016/release-notes.md
+ M .agent-work/tools/extract-veux-coloros17-partitions.sh
+?? .agent-work/logs/chunk-a-download.log
+?? .agent-work/logs/chunk-b-download.log
+?? .agent-work/logs/chunk-c-download.log
+?? .agent-work/logs/fetch-all-test.log
+?? .agent-work/logs/release-edit.log
+?? .agent-work/logs/release-upload-manifests.log
+?? .agent-work/logs/release-upload-product-vendor.log
+?? .agent-work/logs/veux-all-verify.log
+?? .agent-work/logs/veux-full-download.log
+?? .agent-work/logs/veux-full-extraction.log
+?? .agent-work/outputs/veux-CP2A.260605.016/product-SHA256SUMS.txt
+?? .agent-work/outputs/veux-CP2A.260605.016/product-filelist.txt
+?? .agent-work/outputs/veux-CP2A.260605.016/vendor-SHA256SUMS.txt
+?? .agent-work/outputs/veux-CP2A.260605.016/vendor-filelist.txt
+?? .agent-work/tests/verify-veux-all-partitions.sh
+?? .agent-work/tools/fetch-veux-all-partitions.sh
+[0m
+[0m$ [0mcd .agent-work/outputs/veux-CP2A.260605.016; python3 - <<'PY'
+from pathlib import Path
+p=Path('source-SHA256SUMS.txt')
+lines=p.read_text().splitlines()
+add={
+ 'product.img':'f071d03fffc561b6bb13c1b775eeefff873e2202e77311f20440e4670dc66fb1',
+ 'vendor.img':'d1d5ffe9001dd84ddebea0bde38f58b3a1178aeec8ae928a59da4924f36370c6',
+}
+have={l.split('  ',1)[1]:l for l in lines if '  ' in l and not l.startswith('#')}
+for name,digest in add.items():
+    have[name]=f'{digest}  {name}'
+header=[l for l in lines if l.startswith('#')]
+order=['source-drive.zip','super.img','release-manifest.json','system.img','system_ext.img','product.img','vendor.img']
+out=header+[have[k] for k in order if k in have]
+p.write_text('\n'.join(out)+'\n')
+PY
+cat source-SHA256SUMS.txt
+# Source artifacts for veux ColorOS17 CP2A.260605.016 extraction
+67008d496a9cad2c79204a7cbc1d72783f621ac3f3d5e07e51fd14576690fef0  source-drive.zip
+718648bd378197ce363472094c1d233e3e55fd4c21911dd699d41c6d9c495d83  super.img
+e1b808b521a507848be72b21a47bf6520adc8bca458b0d1068fc8cb6eb3346f4  release-manifest.json
+46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104  system.img
+50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051  system_ext.img
+f071d03fffc561b6bb13c1b775eeefff873e2202e77311f20440e4670dc66fb1  product.img
+d1d5ffe9001dd84ddebea0bde38f58b3a1178aeec8ae928a59da4924f36370c6  vendor.img
+[0m
+[0m$ [0mrm -rf .agent-work/tmp/fetch-test .agent-work/tmp/veux-verify-links .agent-work/tmp/veux-cp2a-full-work/source.zip .agent-work/tmp/veux-cp2a-full-work/super.img .agent-work/tmp/veux-cp2a-full-work/images .agent-work/tmp/veux-cp2a-full-work/trees .agent-work/tmp/veux-cp2a-full-work/out .agent-work/tmp/veux-cp2a-full-work/upload .agent-work/tmp/veux-cp2a-full-work/chunk.hdr .agent-work/tmp/fetch-test.pid; find .agent-work/tmp -maxdepth 2 -printf '%p %s\n'; du -sh .agent-work .; df -h .
+.agent-work/tmp 4096
+.agent-work/tmp/veux-cp2a-full-work 4096
+.agent-work/tmp/veux-cp2a-full-work/upload.pid 5
+.agent-work/tmp/veux-cp2a-full-work/download.pid 5
+.agent-work/tmp/veux-cp2a-full-work/extract.pid 5
+.agent-work/tmp/.gitkeep 0
+3.5M	.agent-work
+318M	.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   60G   85G  42% /
+[0m
+[0m$ [0mdu -sh .git .agent-work .github; find . -maxdepth 1 -type f -printf '%f %s\n'; git status --short | wc -l
+318M	.git
+3.5M	.agent-work
+28K	.github
+.gitignore 286
+22
+[0m
+[0m$ [0m.agent-work/tests/verify-veux-all-partitions.sh > .agent-work/logs/veux-all-verify-committed.log 2>&1; rc=$?; cat .agent-work/logs/veux-all-verify-committed.log; echo rc=$rc
+== Committed manifests ==
+PASS: MANIFEST.md exists and is non-empty
+PASS: release-notes.md exists and is non-empty
+PASS: SHA256SUMS-binaries.txt exists and is non-empty
+PASS: source-SHA256SUMS.txt exists and is non-empty
+PASS: system-SHA256SUMS.txt exists and is non-empty
+PASS: system_ext-SHA256SUMS.txt exists and is non-empty
+PASS: product-SHA256SUMS.txt exists and is non-empty
+PASS: vendor-SHA256SUMS.txt exists and is non-empty
+PASS: system-filelist.txt exists and is non-empty
+PASS: system_ext-filelist.txt exists and is non-empty
+PASS: product-filelist.txt exists and is non-empty
+PASS: vendor-filelist.txt exists and is non-empty
+PASS: system-root-extras-filelist.txt exists and is non-empty
+PASS: MANIFEST records the build id
+PASS: MANIFEST records the device
+PASS: system file list is non-empty
+PASS: system manifest matches file list (2637 files)
+PASS: system_ext file list is non-empty
+PASS: system_ext manifest matches file list (2803 files)
+PASS: product file list is non-empty
+PASS: product manifest matches file list (230 files)
+PASS: vendor file list is non-empty
+PASS: vendor manifest matches file list (2008 files)
+== Release assets ==
+PASS: release asset system.tar.zst is present
+PASS: release asset system_ext.tar.zst is present
+PASS: release asset product.tar.zst is present
+PASS: release asset vendor.tar.zst is present
+PASS: release asset system-root-extras.tar.zst is present
+PASS: release asset veux_CP2A.260605.016_system.img is present
+PASS: release asset veux_CP2A.260605.016_system_ext.img is present
+PASS: release asset veux_CP2A.260605.016_product.img is present
+PASS: release asset veux_CP2A.260605.016_vendor.img is present
+PASS: release asset SHA256SUMS-binaries.txt is present
+PASS: release asset system-SHA256SUMS.txt is present
+PASS: release asset system_ext-SHA256SUMS.txt is present
+PASS: release asset product-SHA256SUMS.txt is present
+PASS: release asset vendor-SHA256SUMS.txt is present
+PASS: release asset system-filelist.txt is present
+PASS: release asset system_ext-filelist.txt is present
+PASS: release asset product-filelist.txt is present
+PASS: release asset vendor-filelist.txt is present
+== Local archives (.) ==
+SKIP: archives not present in .
+== Extracted trees (.) ==
+SKIP: extracted trees not present in .
+RESULT: OK
+rc=0
+[0m

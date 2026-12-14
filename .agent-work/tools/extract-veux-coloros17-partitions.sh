@@ -27,6 +27,8 @@ SUPER_SHA256="718648bd378197ce363472094c1d233e3e55fd4c21911dd699d41c6d9c495d83"
 SUPER_BYTES="9126805504"
 SYSTEM_SHA256="46f217842785d3d84407681c558c3be6e55d05ed68bcc22a41e7fc59fd5e4104"
 SYSTEM_EXT_SHA256="50bd85110b1c288651b91e2ae5cb648097c695065919c9f44099937f64667051"
+PRODUCT_SHA256="f071d03fffc561b6bb13c1b775eeefff873e2202e77311f20440e4670dc66fb1"
+VENDOR_SHA256="d1d5ffe9001dd84ddebea0bde38f58b3a1178aeec8ae928a59da4924f36370c6"
 
 die() { echo "error: $*" >&2; exit 1; }
 
@@ -34,6 +36,7 @@ command -v curl >/dev/null || die "curl is required"
 command -v unzip >/dev/null || die "unzip is required"
 command -v zstd >/dev/null || die "zstd is required"
 command -v fsck.erofs >/dev/null || die "erofs-utils (fsck.erofs) is required"
+command -v file >/dev/null || die "file is required"
 
 mkdir -p "$WORK" "$OUT"
 cd "$WORK"
@@ -71,17 +74,37 @@ python3 "$HERE/extract-super-partitions.py" \
     --super super.img --out images \
     --partitions system_a system_ext_a product_a vendor_a
 
-echo "==> Verifying known system/system_ext images"
+echo "==> Verifying dumped partition images"
 echo "$SYSTEM_SHA256  images/system.img" | sha256sum -c -
 echo "$SYSTEM_EXT_SHA256  images/system_ext.img" | sha256sum -c -
+echo "$PRODUCT_SHA256  images/product.img" | sha256sum -c -
+echo "$VENDOR_SHA256  images/vendor.img" | sha256sum -c -
 
-echo "==> Extracting EROFS filesystems"
+extract_filesystem() {
+    local img="$1" tree="$2"
+    rm -rf "$tree"
+    mkdir -p "$tree"
+    case "$(file -b "$img")" in
+        EROFS*)
+            fsck.erofs --extract="$tree" "$img"
+            ;;
+        *ext2*|*ext3*|*ext4*)
+            command -v debugfs >/dev/null || die "e2fsprogs (debugfs) is required for $img"
+            debugfs -R "rdump / $tree" "$img"
+            ;;
+        *)
+            die "unsupported filesystem in $img: $(file -b "$img")"
+            ;;
+    esac
+}
+
+echo "==> Extracting filesystems"
 rm -rf trees
-mkdir -p trees/system trees/system_ext trees/product trees/vendor
-fsck.erofs --extract=trees/system images/system.img
-fsck.erofs --extract=trees/system_ext images/system_ext.img
-fsck.erofs --extract=trees/product images/product.img
-fsck.erofs --extract=trees/vendor images/vendor.img
+mkdir -p trees
+extract_filesystem images/system.img trees/system
+extract_filesystem images/system_ext.img trees/system_ext
+extract_filesystem images/product.img trees/product
+extract_filesystem images/vendor.img trees/vendor
 
 # system.img uses a system-as-root layout: the real /system tree lives in
 # system/system, while the image root only adds init files and mount symlinks.

@@ -1,0 +1,48 @@
+== Committed manifests ==
+PASS: MANIFEST.md exists and is non-empty
+PASS: release-notes.md exists and is non-empty
+PASS: SHA256SUMS-binaries.txt exists and is non-empty
+PASS: source-SHA256SUMS.txt exists and is non-empty
+PASS: system-SHA256SUMS.txt exists and is non-empty
+PASS: system_ext-SHA256SUMS.txt exists and is non-empty
+PASS: product-SHA256SUMS.txt exists and is non-empty
+PASS: vendor-SHA256SUMS.txt exists and is non-empty
+PASS: system-filelist.txt exists and is non-empty
+PASS: system_ext-filelist.txt exists and is non-empty
+PASS: product-filelist.txt exists and is non-empty
+PASS: vendor-filelist.txt exists and is non-empty
+PASS: system-root-extras-filelist.txt exists and is non-empty
+PASS: MANIFEST records the build id
+PASS: MANIFEST records the device
+PASS: system file list is non-empty
+PASS: system manifest matches file list (2637 files)
+PASS: system_ext file list is non-empty
+PASS: system_ext manifest matches file list (2803 files)
+PASS: product file list is non-empty
+PASS: product manifest matches file list (230 files)
+PASS: vendor file list is non-empty
+PASS: vendor manifest matches file list (2008 files)
+== Release assets ==
+PASS: release asset system.tar.zst is present
+PASS: release asset system_ext.tar.zst is present
+PASS: release asset product.tar.zst is present
+PASS: release asset vendor.tar.zst is present
+PASS: release asset system-root-extras.tar.zst is present
+PASS: release asset veux_CP2A.260605.016_system.img is present
+PASS: release asset veux_CP2A.260605.016_system_ext.img is present
+PASS: release asset veux_CP2A.260605.016_product.img is present
+PASS: release asset veux_CP2A.260605.016_vendor.img is present
+PASS: release asset SHA256SUMS-binaries.txt is present
+PASS: release asset system-SHA256SUMS.txt is present
+PASS: release asset system_ext-SHA256SUMS.txt is present
+PASS: release asset product-SHA256SUMS.txt is present
+PASS: release asset vendor-SHA256SUMS.txt is present
+PASS: release asset system-filelist.txt is present
+PASS: release asset system_ext-filelist.txt is present
+PASS: release asset product-filelist.txt is present
+PASS: release asset vendor-filelist.txt is present
+== Local archives (.) ==
+SKIP: archives not present in .
+== Extracted trees (.) ==
+SKIP: extracted trees not present in .
+RESULT: OK
