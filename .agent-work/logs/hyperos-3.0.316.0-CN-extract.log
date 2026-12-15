@@ -1,0 +1,67 @@
+==> Verifying existing source.zip
+source.zip: OK
+==> Testing source ZIP
+==> Reusing existing super.img
+==> Verifying super.img
+super.img: OK
+==> Listing logical partitions
+liblp metadata version 10.0: 12 partitions, 6 extents, 3 groups, 1 block device(s)
+mi_ext_a                      1540096 bytes  1 extent(s)
+mi_ext_b                            0 bytes  0 extent(s)
+odm_a                         3301376 bytes  1 extent(s)
+odm_b                               0 bytes  0 extent(s)
+product_a                  4016533504 bytes  1 extent(s)
+product_b                           0 bytes  0 extent(s)
+system_a                   1456746496 bytes  1 extent(s)
+system_b                            0 bytes  0 extent(s)
+system_ext_a               1461755904 bytes  1 extent(s)
+system_ext_b                        0 bytes  0 extent(s)
+vendor_a                   1497980928 bytes  1 extent(s)
+vendor_b                            0 bytes  0 extent(s)
+==> Dumping logical partitions
+liblp metadata version 10.0: 12 partitions, 6 extents, 3 groups, 1 block device(s)
+system                     1456746496 bytes  c2d931e550e7b8ebdd0d9e093d2660d3af72c82d2d42de59dea1d45b921c1177
+system_ext                 1461755904 bytes  8ca00fa1842e8549579590ebf075cda8779cf3dc030d81dc8558f2fb00b22cad
+product                    4016533504 bytes  274d5542dbf1a09d5bc60491c5e8db679b9076cd6a76692dd2076adbc9e42d31
+vendor                     1497980928 bytes  90c767c35c994917cd9f17e98e8191de0ea18ba9397ef677ee8f4a766a068d87
+odm                           3301376 bytes  1f99f880cc9c903c28d59243caa2da570dfdbb430512fbc297ddb876d6728423
+mi_ext                        1540096 bytes  8164922de183872cb9178bfb894378f0ae2ddb16f03baa9add238e0e1eaf3119
+==> Extracted partition image hashes
+c2d931e550e7b8ebdd0d9e093d2660d3af72c82d2d42de59dea1d45b921c1177  system.img
+8ca00fa1842e8549579590ebf075cda8779cf3dc030d81dc8558f2fb00b22cad  system_ext.img
+274d5542dbf1a09d5bc60491c5e8db679b9076cd6a76692dd2076adbc9e42d31  product.img
+90c767c35c994917cd9f17e98e8191de0ea18ba9397ef677ee8f4a766a068d87  vendor.img
+1f99f880cc9c903c28d59243caa2da570dfdbb430512fbc297ddb876d6728423  odm.img
+8164922de183872cb9178bfb894378f0ae2ddb16f03baa9add238e0e1eaf3119  mi_ext.img
+==> Extracting filesystems
+==> Writing system file list and per-file SHA-256 manifest
+==> Writing system_ext file list and per-file SHA-256 manifest
+==> Writing product file list and per-file SHA-256 manifest
+==> Writing vendor file list and per-file SHA-256 manifest
+==> Writing odm file list and per-file SHA-256 manifest
+==> Writing mi_ext file list and per-file SHA-256 manifest
+==> Writing system-root-extras file list and per-file SHA-256 manifest
+==> Creating zstd tar archives
+    archiving system
+    archiving system_ext
+    archiving product
+    archiving vendor
+    archiving odm
+    archiving mi_ext
+    archiving system-root-extras
+==> Writing binary checksum manifest
+==> Done
+    1.4G	trees/system/system
+    1.4G	trees/system_ext
+    3.7G	trees/product
+    1.4G	trees/vendor
+    2.3M	trees/odm
+    844K	trees/mi_ext
+    120K	trees/system-root-extras
+    -rw-r--r-- 1 runner runner 105K Dec 15 08:46 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/hyperos-3.0.316.0-CN-work/out/mi_ext.tar.zst
+    -rw-r--r-- 1 runner runner 461K Dec 15 08:46 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/hyperos-3.0.316.0-CN-work/out/odm.tar.zst
+    -rw-r--r-- 1 runner runner 2.4G Dec 15 08:46 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/hyperos-3.0.316.0-CN-work/out/product.tar.zst
+    -rw-r--r-- 1 runner runner 1.2K Dec 15 08:46 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/hyperos-3.0.316.0-CN-work/out/system-root-extras.tar.zst
+    -rw-r--r-- 1 runner runner 689M Dec 15 08:46 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/hyperos-3.0.316.0-CN-work/out/system.tar.zst
+    -rw-r--r-- 1 runner runner 584M Dec 15 08:46 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/hyperos-3.0.316.0-CN-work/out/system_ext.tar.zst
+    -rw-r--r-- 1 runner runner 582M Dec 15 08:46 /home/runner/work/hyperos_haptic_ports/hyperos_haptic_ports/.agent-work/tmp/hyperos-3.0.316.0-CN-work/out/vendor.tar.zst

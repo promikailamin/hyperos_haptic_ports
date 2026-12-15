@@ -1,0 +1,18 @@
+ok: source.zip size + sha256
+ok: super.img size + sha256
+ok: partition images match manifest
+ok: system.tar.zst sha256
+ok: system.tar.zst contents match system-SHA256SUMS.txt
+ok: system_ext.tar.zst sha256
+ok: system_ext.tar.zst contents match system_ext-SHA256SUMS.txt
+ok: product.tar.zst sha256
+ok: product.tar.zst contents match product-SHA256SUMS.txt
+ok: vendor.tar.zst sha256
+ok: vendor.tar.zst contents match vendor-SHA256SUMS.txt
+ok: odm.tar.zst sha256
+ok: odm.tar.zst contents match odm-SHA256SUMS.txt
+ok: mi_ext.tar.zst sha256
+ok: mi_ext.tar.zst contents match mi_ext-SHA256SUMS.txt
+ok: system-root-extras.tar.zst sha256
+ok: system-root-extras.tar.zst contents match system-root-extras-SHA256SUMS.txt
+ALL CHECKS PASSED

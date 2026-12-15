@@ -1,0 +1,50 @@
+d 555 runner runner 4096 ./config -> 
+d 751 runner runner 4096 ./storage -> 
+d 755 runner runner 4096 . -> 
+d 755 runner runner 4096 ./apex -> 
+d 755 runner runner 4096 ./bootstrap-apex -> 
+d 755 runner runner 4096 ./cust -> 
+d 755 runner runner 4096 ./data_mirror -> 
+d 755 runner runner 4096 ./debug_ramdisk -> 
+d 755 runner runner 4096 ./dev -> 
+d 755 runner runner 4096 ./linkerconfig -> 
+d 755 runner runner 4096 ./metadata -> 
+d 755 runner runner 4096 ./mi_ext -> 
+d 755 runner runner 4096 ./mnt -> 
+d 755 runner runner 4096 ./odm -> 
+d 755 runner runner 4096 ./odm_dlkm -> 
+d 755 runner runner 4096 ./oem -> 
+d 755 runner runner 4096 ./opconfig -> 
+d 755 runner runner 4096 ./opcust -> 
+d 755 runner runner 4096 ./postinstall -> 
+d 755 runner runner 4096 ./proc -> 
+d 755 runner runner 4096 ./product -> 
+d 755 runner runner 4096 ./second_stage_resources -> 
+d 755 runner runner 4096 ./sys -> 
+d 755 runner runner 4096 ./system_dlkm -> 
+d 755 runner runner 4096 ./system_ext -> 
+d 755 runner runner 4096 ./tmp -> 
+d 755 runner runner 4096 ./vendor -> 
+d 755 runner runner 4096 ./vendor_dlkm -> 
+d 771 runner runner 4096 ./data -> 
+f 750 runner runner 621 ./init.environ.rc -> 
+l 777 runner runner 11 ./bin -> /system/bin
+l 777 runner runner 11 ./cache -> /data/cache
+l 777 runner runner 11 ./etc -> /system/etc
+l 777 runner runner 15 ./odm/app -> /vendor/odm/app
+l 777 runner runner 15 ./odm/bin -> /vendor/odm/bin
+l 777 runner runner 15 ./odm/etc -> /vendor/odm/etc
+l 777 runner runner 15 ./odm/lib -> /vendor/odm/lib
+l 777 runner runner 15 ./odm/usr -> /vendor/odm/usr
+l 777 runner runner 16 ./init -> /system/bin/init
+l 777 runner runner 17 ./d -> /sys/kernel/debug
+l 777 runner runner 17 ./odm/lib64 -> /vendor/odm/lib64
+l 777 runner runner 17 ./odm_dlkm/etc -> /odm/odm_dlkm/etc
+l 777 runner runner 19 ./odm/overlay -> /vendor/odm/overlay
+l 777 runner runner 20 ./odm/firmware -> /vendor/odm/firmware
+l 777 runner runner 20 ./odm/priv-app -> /vendor/odm/priv-app
+l 777 runner runner 21 ./odm/framework -> /vendor/odm/framework
+l 777 runner runner 21 ./sdcard -> /storage/self/primary
+l 777 runner runner 23 ./vendor_dlkm/etc -> /vendor/vendor_dlkm/etc
+l 777 runner runner 30 ./adb_keys -> /product/etc/security/adb_keys
+l 777 runner runner 50 ./bugreports -> /data/user_de/0/com.android.shell/files/bugreports
