@@ -4048,3 +4048,84 @@ Filesystem      Size  Used Avail Use% Mounted on
  M .agent-work/tools/fetch-hyperos-3.0.316.0-CN.sh
 ?? .agent-work/logs/hyperos-3.0.316.0-CN-fetch-test.log
 [0m
+[0m$ [0mgit add .agent-work && git commit -m "Validate HyperOS 3.0.316.0 CN release fetch end-to-end (issue 35)" && git push origin main 2>&1 | tail -3 && git log --oneline -5
+[main 176575c7e] Validate HyperOS 3.0.316.0 CN release fetch end-to-end (issue 35)
+ 3 files changed, 13879 insertions(+)
+ create mode 100644 .agent-work/logs/hyperos-3.0.316.0-CN-fetch-test.log
+ mode change 100644 => 100755 .agent-work/tools/fetch-hyperos-3.0.316.0-CN.sh
+To https://github.com/promikailamin/hyperos_haptic_ports
+   5f61cc269..176575c7e  main -> main
+176575c7e Validate HyperOS 3.0.316.0 CN release fetch end-to-end (issue 35)
+5f61cc269 Log HyperOS 3.0.316.0 CN release upload (issue 35)
+4b88ba5ea Extract HyperOS 3.0.316.0 CN veux super partitions (issue 35)
+5cfcaecf4 Add generic chunked Google Drive downloader
+85f2d2d60 chore: recover OpenCode workspace [skip ci]
+[0m
+[0m$ [0mgit status --short; echo "=== issue ==="; gh issue view 35 --repo promikailamin/hyperos_haptic_ports --json number,title,state --jq '[.number,.title,.state] | @tsv'
+M .agent-work/logs/opencode-output.log
+=== issue ===
+35	https://drive.google.com/file/u/0/d/1GYKYmQcAtReEY99MbkkflPXs0cD3Dv5G/view?usp=drivesdk&pli=1	OPEN
+[0m
+[0m$ [0mcat > /tmp/issue35-comment.md <<'EOF'
+Done. I downloaded the linked Drive file, verified it, and extracted every real partition from its `super.img`.
+
+## Source
+- File: `UltraDebloatedPlus-3.0.316.0-CN.zip`
+- Size: `4,884,383,217` bytes
+- SHA-256: `a638f24c2632ff53bc238c0c96b4afead5419038d6a704f0ac154ca74dd59df4`
+- `imgs/super.img` SHA-256: `e8f5f1edeff820012920680e4bf2586fe77f3feaa01ef5a2969bf5ba1f28ca3b`
+- `unzip -t`: no errors
+
+## Extracted partitions
+The liblp metadata (v10.0) has six real `_a` partitions (all ext4), and all were dumped + extracted:
+
+| Partition | Size | Filesystem |
+|---|---:|---|
+| `system_a` | 1,456,746,496 | ext4 |
+| `system_ext_a` | 1,461,755,904 | ext4 |
+| `product_a` | 4,016,533,504 | ext4 |
+| `vendor_a` | 1,497,980,928 | ext4 |
+| `odm_a` | 3,301,376 | ext4 |
+| `mi_ext_a` | 1,540,096 | ext4 |
+
+`system.img` is system-as-root, so the real `/system` tree is the inner `system/` directory; the image-root wrapper is kept separately as `system-root-extras`.
+
+## Published output
+Release: https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/hyperos-3.0.316.0-CN-system
+
+Assets include `system.tar.zst`, `system_ext.tar.zst`, `vendor.tar.zst`, `odm.tar.zst`, `mi_ext.tar.zst`, `system-root-extras.tar.zst`, raw images for system/system_ext/vendor/odm/mi_ext, and all SHA-256/filelist manifests + `MANIFEST.md`.
+
+`product.tar.zst` is **split** into `product.tar.zst.part-00` + `part-01` because the combined archive is 2.3 GiB, over GitHub's 2 GiB per-asset limit. Reassemble with `cat product.tar.zst.part-* > product.tar.zst` and verify with `product.tar.zst-SHA256SUMS.txt`. The raw `product.img` (3.7 GiB) is not uploaded for the same limit reason; regenerate it with the extraction script.
+
+## Repo changes
+- `.agent-work/outputs/hyperos-3.0.316.0-CN/` — `MANIFEST.md`, `release-notes.md`, per-tree SHA-256/filelist manifests, partition-image hashes, binary hashes, product split hashes.
+- `.agent-work/tools/download-gdrive-chunked.sh` — generic resumable chunked Drive downloader.
+- `.agent-work/tools/extract-hyperos-3.0.316.0-CN.sh` — full download → verify → super dump → extract pipeline.
+- `.agent-work/tools/fetch-hyperos-3.0.316.0-CN.sh` — download/verify/reassemble/extract the published release.
+- `.agent-work/tests/verify-hyperos-3.0.316.0-CN.sh` — verifies source, super, images, archives and extracted trees.
+- Logs in `.agent-work/logs/hyperos-3.0.316.0-CN-*.log`.
+
+## Verification performed
+- Source ZIP and `super.img` size + SHA-256 verified.
+- All six partition images hashed and recorded.
+- Every zstd archive was extracted and every file matched its per-tree SHA-256 manifest.
+- `verify-hyperos-3.0.316.0-CN.sh` → **ALL CHECKS PASSED**.
+- End-to-end release fetch test re-downloaded all 8.84 GB of assets, reassembled `product.tar.zst`, verified every archive, extracted all trees and validated every file.
+
+## Build identity
+- system: `Xiaomi/missi/missi:16/BP2A.250605.031.A3/16OS3.1.260708.214314857.QCPECN.S:user/release-keys`
+- product: `Redmi/veux/miproduct:16/BP2A.250605.031.A3/OS3.0.316.0.WNRCNXM:user/release-keys`
+- vendor/odm base: `Redmi/veux_global/veux:13/TKQ1.221114.001/V816.0.12.0.TKCMIXM:user/release-keys`
+- security patch: `2026-07-01`
+
+## Commits
+- `5cfcaecf4` generic chunked Drive downloader
+- `4b88ba5ea` extraction + manifests + tooling
+- `5f61cc269` release upload logs
+- `176575c7e` end-to-end release fetch validation
+
+Remaining limitation: `lost+found` directories are intentionally omitted, and the raw product image is only reproducible via the script due to the GitHub asset size limit.
+EOF
+gh issue comment 35 --repo promikailamin/hyperos_haptic_ports --body-file /tmp/issue35-comment.md
+https://github.com/promikailamin/hyperos_haptic_ports/issues/35#issuecomment-7729340293
+[0m
