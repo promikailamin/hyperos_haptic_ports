@@ -4129,3 +4129,21 @@ EOF
 gh issue comment 35 --repo promikailamin/hyperos_haptic_ports --body-file /tmp/issue35-comment.md
 https://github.com/promikailamin/hyperos_haptic_ports/issues/35#issuecomment-7729340293
 [0m
+[0m$ [0mgit add -A && git commit -m "chore: update OpenCode run log for issue 35 [skip ci]" && git push origin main 2>&1 | tail -3; echo "=== final status ==="; git status --short; git log --oneline -3
+[main e2555610b] chore: update OpenCode run log for issue 35 [skip ci]
+ 1 file changed, 81 insertions(+)
+To https://github.com/promikailamin/hyperos_haptic_ports
+   176575c7e..e2555610b  main -> main
+=== final status ===
+e2555610b chore: update OpenCode run log for issue 35 [skip ci]
+176575c7e Validate HyperOS 3.0.316.0 CN release fetch end-to-end (issue 35)
+5f61cc269 Log HyperOS 3.0.316.0 CN release upload (issue 35)
+[0m
+Done.
+
+- Downloaded `UltraDebloatedPlus-3.0.316.0-CN.zip` (4,884,383,217 bytes), verified it, and extracted all six real partitions from `imgs/super.img`: `system`, `system_ext`, `product`, `vendor`, `odm`, `mi_ext`.
+- Published the extraction here: https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/hyperos-3.0.316.0-CN-system
+- `product.tar.zst` is split into two parts because it exceeds GitHub's 2 GiB asset limit; a reassembly/verification script is included.
+- Added manifests, extraction/fetch/verify tooling, and logs under `.agent-work/`.
+- Verified locally and via a full end-to-end release download/reassembly/extraction test: all checks passed.
+- Committed and pushed to `main`; final detailed issue comment posted: https://github.com/promikailamin/hyperos_haptic_ports/issues/35#issuecomment-7729340293
