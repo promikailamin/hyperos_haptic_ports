@@ -1,0 +1,11 @@
+==> uploading product.tar.zst.part-00 (2097152000 bytes) 2026-12-15T08:52:06Z
+    ok product.tar.zst.part-00
+==> uploading product.tar.zst.part-01 (377260416 bytes) 2026-12-15T08:53:12Z
+    ok product.tar.zst.part-01
+==> uploading system.tar.zst (721858644 bytes) 2026-12-15T08:53:24Z
+    ok system.tar.zst
+==> uploading system_ext.tar.zst (611660557 bytes) 2026-12-15T08:53:45Z
+    ok system_ext.tar.zst
+==> uploading vendor.tar.zst (609823475 bytes) 2026-12-15T08:54:22Z
+    ok vendor.tar.zst
+DONE archives

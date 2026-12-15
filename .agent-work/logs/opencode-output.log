@@ -2595,3 +2595,148 @@ M .agent-work/logs/opencode-output.log
 === ignored check ===
 !! .agent-work/tmp/hyperos-3.0.316.0-CN-work/
 [0m
+[0m$ [0mgit add .agent-work && git commit -m "Extract HyperOS 3.0.316.0 CN veux super partitions (issue 35)" && git push origin main 2>&1 | tail -5 && git log --oneline -3
+[main 4b88ba5ea] Extract HyperOS 3.0.316.0 CN veux super partitions (issue 35)
+ 27 files changed, 29871 insertions(+), 3105 deletions(-)
+ create mode 100644 .agent-work/logs/hyperos-3.0.316.0-CN-download.log
+ create mode 100644 .agent-work/logs/hyperos-3.0.316.0-CN-extract.log
+ create mode 100644 .agent-work/logs/hyperos-3.0.316.0-CN-verify.log
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/MANIFEST.md
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/SHA256SUMS-binaries.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/mi_ext-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/mi_ext-filelist.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/odm-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/odm-filelist.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/partition-images-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/product-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/product-filelist.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/product.tar.zst-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/product.tar.zst-parts-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/release-notes.md
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/system-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/system-filelist.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/system-root-extras-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/system-root-extras-filelist.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/system_ext-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/system_ext-filelist.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/vendor-SHA256SUMS.txt
+ create mode 100644 .agent-work/outputs/hyperos-3.0.316.0-CN/vendor-filelist.txt
+ create mode 100755 .agent-work/tests/verify-hyperos-3.0.316.0-CN.sh
+ create mode 100755 .agent-work/tools/extract-hyperos-3.0.316.0-CN.sh
+ create mode 100644 .agent-work/tools/fetch-hyperos-3.0.316.0-CN.sh
+To https://github.com/promikailamin/hyperos_haptic_ports
+   5cfcaecf4..4b88ba5ea  main -> main
+4b88ba5ea Extract HyperOS 3.0.316.0 CN veux super partitions (issue 35)
+5cfcaecf4 Add generic chunked Google Drive downloader
+85f2d2d60 chore: recover OpenCode workspace [skip ci]
+[0m
+[0m$ [0mcd .agent-work/outputs/hyperos-3.0.316.0-CN && gh release create "hyperos-3.0.316.0-CN-system" --repo promikailamin/hyperos_haptic_ports --title "veux HyperOS 3.0.316.0 CN Ultra Debloated Plus — all super partitions" --notes-file release-notes.md 2>&1 | tee ../../../.agent-work/logs/hyperos-3.0.316.0-CN-release-create.log
+https://github.com/promikailamin/hyperos_haptic_ports/releases/tag/hyperos-3.0.316.0-CN-system
+[0m
+[0m$ [0mcd .agent-work/tmp/hyperos-3.0.316.0-CN-work/release && OUT=../../../outputs/hyperos-3.0.316.0-CN && gh release upload hyperos-3.0.316.0-CN-system --repo promikailamin/hyperos_haptic_ports --clobber \
+  odm.tar.zst mi_ext.tar.zst system-root-extras.tar.zst \
+  veux_3.0.316.0-CN_odm.img veux_3.0.316.0-CN_mi_ext.img \
+  "$OUT"/SHA256SUMS-binaries.txt "$OUT"/partition-images-SHA256SUMS.txt \
+  "$OUT"/system-SHA256SUMS.txt "$OUT"/system_ext-SHA256SUMS.txt "$OUT"/product-SHA256SUMS.txt \
+  "$OUT"/vendor-SHA256SUMS.txt "$OUT"/odm-SHA256SUMS.txt "$OUT"/mi_ext-SHA256SUMS.txt \
+  "$OUT"/system-root-extras-SHA256SUMS.txt \
+  "$OUT"/system-filelist.txt "$OUT"/system_ext-filelist.txt "$OUT"/product-filelist.txt \
+  "$OUT"/vendor-filelist.txt "$OUT"/odm-filelist.txt "$OUT"/mi_ext-filelist.txt \
+  "$OUT"/system-root-extras-filelist.txt \
+  "$OUT"/product.tar.zst-parts-SHA256SUMS.txt "$OUT"/product.tar.zst-SHA256SUMS.txt \
+  "$OUT"/MANIFEST.md 2>&1 | tee ../../../logs/hyperos-3.0.316.0-CN-release-upload-small.log | tail -20
+(no output)
+[0m
+[0m$ [0mgh release view hyperos-3.0.316.0-CN-system --repo promikailamin/hyperos_haptic_ports --json assets --jq '.assets[] | [.name, .size] | @tsv'
+MANIFEST.md	10334
+mi_ext-filelist.txt	6023
+mi_ext-SHA256SUMS.txt	4699
+mi_ext.tar.zst	107016
+odm-filelist.txt	3518
+odm-SHA256SUMS.txt	4783
+odm.tar.zst	471198
+partition-images-SHA256SUMS.txt	464
+product-filelist.txt	158505
+product-SHA256SUMS.txt	184337
+product.tar.zst-parts-SHA256SUMS.txt	180
+product.tar.zst-SHA256SUMS.txt	82
+SHA256SUMS-binaries.txt	1268
+system-filelist.txt	289946
+system-root-extras-filelist.txt	2322
+system-root-extras-SHA256SUMS.txt	84
+system-root-extras.tar.zst	1214
+system-SHA256SUMS.txt	384796
+system_ext-filelist.txt	269384
+system_ext-SHA256SUMS.txt	369137
+vendor-filelist.txt	286284
+vendor-SHA256SUMS.txt	404556
+veux_3.0.316.0-CN_mi_ext.img	1540096
+veux_3.0.316.0-CN_odm.img	3301376
+[0m
+[0m$ [0mcd .agent-work/tmp/hyperos-3.0.316.0-CN-work/release && LOG=../../../logs/hyperos-3.0.316.0-CN-release-upload-archives.log && : > "$LOG" && for f in product.tar.zst.part-00 product.tar.zst.part-01 system.tar.zst system_ext.tar.zst vendor.tar.zst; do echo "==> uploading $f ($(stat -c %s "$f") bytes) $(date -u +%FT%TZ)" | tee -a "$LOG"; ok=0; for try in 1 2 3; do if gh release upload hyperos-3.0.316.0-CN-system --repo promikailamin/hyperos_haptic_ports --clobber "$f" >>"$LOG" 2>&1; then ok=1; echo "    ok $f" | tee -a "$LOG"; break; fi; echo "    retry $try for $f" | tee -a "$LOG"; sleep 10; done; [ "$ok" = 1 ] || { echo "FAILED $f" | tee -a "$LOG"; exit 1; }; done; echo "DONE archives" | tee -a "$LOG"
+==> uploading product.tar.zst.part-00 (2097152000 bytes) 2026-12-15T08:52:06Z
+    ok product.tar.zst.part-00
+==> uploading product.tar.zst.part-01 (377260416 bytes) 2026-12-15T08:53:12Z
+    ok product.tar.zst.part-01
+==> uploading system.tar.zst (721858644 bytes) 2026-12-15T08:53:24Z
+    ok system.tar.zst
+==> uploading system_ext.tar.zst (611660557 bytes) 2026-12-15T08:53:45Z
+    ok system_ext.tar.zst
+==> uploading vendor.tar.zst (609823475 bytes) 2026-12-15T08:54:22Z
+    ok vendor.tar.zst
+DONE archives
+[0m
+[0m$ [0mcd .agent-work/tmp/hyperos-3.0.316.0-CN-work/release && LOG=../../../logs/hyperos-3.0.316.0-CN-release-upload-images.log && : > "$LOG" && for f in veux_3.0.316.0-CN_system.img veux_3.0.316.0-CN_system_ext.img veux_3.0.316.0-CN_vendor.img; do echo "==> uploading $f ($(stat -c %s "$f") bytes) $(date -u +%FT%TZ)" | tee -a "$LOG"; ok=0; for try in 1 2 3; do if gh release upload hyperos-3.0.316.0-CN-system --repo promikailamin/hyperos_haptic_ports --clobber "$f" >>"$LOG" 2>&1; then ok=1; echo "    ok $f" | tee -a "$LOG"; break; fi; echo "    retry $try for $f" | tee -a "$LOG"; sleep 10; done; [ "$ok" = 1 ] || { echo "FAILED $f" | tee -a "$LOG"; exit 1; }; done; echo "DONE images" | tee -a "$LOG"
+==> uploading veux_3.0.316.0-CN_system.img (1456746496 bytes) 2026-12-15T08:54:43Z
+    ok veux_3.0.316.0-CN_system.img
+==> uploading veux_3.0.316.0-CN_system_ext.img (1461755904 bytes) 2026-12-15T08:56:07Z
+    ok veux_3.0.316.0-CN_system_ext.img
+==> uploading veux_3.0.316.0-CN_vendor.img (1497980928 bytes) 2026-12-15T08:56:52Z
+    ok veux_3.0.316.0-CN_vendor.img
+DONE images
+[0m
+[0m$ [0mdf -h .; git status --short
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   95G   51G  66% /
+ M .agent-work/logs/opencode-output.log
+?? .agent-work/logs/hyperos-3.0.316.0-CN-release-create.log
+?? .agent-work/logs/hyperos-3.0.316.0-CN-release-upload-archives.log
+?? .agent-work/logs/hyperos-3.0.316.0-CN-release-upload-images.log
+?? .agent-work/logs/hyperos-3.0.316.0-CN-release-upload-small.log
+[0m
+[0m$ [0mgh release view hyperos-3.0.316.0-CN-system --repo promikailamin/hyperos_haptic_ports --json assets --jq '.assets[] | [.name, .size] | @tsv' | sort; echo "=== count/size ==="; gh release view hyperos-3.0.316.0-CN-system --repo promikailamin/hyperos_haptic_ports --json assets --jq '[.assets[].size] | add'
+MANIFEST.md	10334
+SHA256SUMS-binaries.txt	1268
+mi_ext-SHA256SUMS.txt	4699
+mi_ext-filelist.txt	6023
+mi_ext.tar.zst	107016
+odm-SHA256SUMS.txt	4783
+odm-filelist.txt	3518
+odm.tar.zst	471198
+partition-images-SHA256SUMS.txt	464
+product-SHA256SUMS.txt	184337
+product-filelist.txt	158505
+product.tar.zst-SHA256SUMS.txt	82
+product.tar.zst-parts-SHA256SUMS.txt	180
+product.tar.zst.part-00	2097152000
+product.tar.zst.part-01	377260416
+system-SHA256SUMS.txt	384796
+system-filelist.txt	289946
+system-root-extras-SHA256SUMS.txt	84
+system-root-extras-filelist.txt	2322
+system-root-extras.tar.zst	1214
+system.tar.zst	721858644
+system_ext-SHA256SUMS.txt	369137
+system_ext-filelist.txt	269384
+system_ext.tar.zst	611660557
+vendor-SHA256SUMS.txt	404556
+vendor-filelist.txt	286284
+vendor.tar.zst	609823475
+veux_3.0.316.0-CN_mi_ext.img	1540096
+veux_3.0.316.0-CN_odm.img	3301376
+veux_3.0.316.0-CN_system.img	1456746496
+veux_3.0.316.0-CN_system_ext.img	1461755904
+veux_3.0.316.0-CN_vendor.img	1497980928
+=== count/size ===
+8842040022
+[0m
